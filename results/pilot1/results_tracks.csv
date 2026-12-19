@@ -1,0 +1,2 @@
+tol_deg,vmax_deg_per_h,plate_triples,obs,ctrl_weighted,rot_null_mean,rot_null_sd,p_excess,rot_null_values
+0.003,60.0,170,13446.0,14927.908394000002,19980.0,3082.8489259125236,1.0,20223;20741;17604;15072;24973;23994;19287;17946

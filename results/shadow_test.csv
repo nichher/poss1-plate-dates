@@ -1,0 +1,3 @@
+times,radius_km,observed_in_umbra,rotation_null_mean,rotation_null_sd,ratio_obs_over_null,p_deficit_one_sided,plates_that_can_touch_umbra,reps
+published,42164,427,421.937,30.3288,1.012,0.5571,9,5000
+corrected,42164,310,329.0718,31.1183,0.942,0.3573,7,5000

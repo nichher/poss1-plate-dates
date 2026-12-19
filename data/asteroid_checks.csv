@@ -1,0 +1,32 @@
+plate,asteroid,V_mag,motion_deg_per_day,plate_in_svo_list,method,offset_arcsec_at_published_date,flux_rank_at_published_date,offset_arcsec_at_corrected_date,flux_rank_at_corrected_date,verdict,poss1_sigma_at_published_date,poss1_sigma_at_plus1d,dss2_sigma_at_published_date,dss2_sigma_at_plus1d
+XE485,7,8.4,0.19,True,A: nearest DSS source to Horizons position,43.9,1427.0,3.6,1.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE698,7,9.3,0.07,False,A: nearest DSS source to Horizons position,29.8,2129.0,2.7,7.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE682,14,9.4,0.23,False,A: nearest DSS source to Horizons position,15.2,2279.0,4.3,1.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE817,16,9.8,0.21,False,A: nearest DSS source to Horizons position,24.7,3570.0,3.4,2.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE415,16,9.8,0.21,True,A: nearest DSS source to Horizons position,5.8,960.0,4.9,2.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE614,20,9.8,0.15,True,A: nearest DSS source to Horizons position,14.6,1174.0,6.6,1.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE416,16,9.9,0.2,True,A: nearest DSS source to Horizons position,39.6,2495.0,4.7,2.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE688,39,10.0,0.21,False,A: nearest DSS source to Horizons position,24.4,7431.0,5.1,2.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE416,11,10.1,0.24,True,A: nearest DSS source to Horizons position,15.9,1982.0,3.8,4.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE620,3,10.2,0.18,True,A: nearest DSS source to Horizons position,42.9,2119.0,3.0,5.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE163,13,10.3,0.23,True,A: nearest DSS source to Horizons position,36.3,1360.0,5.2,7.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE363,14,10.5,0.13,True,A: nearest DSS source to Horizons position,4.0,11.0,4.0,11.0,asteroid at the published date (plate already correct; not shifted),,,,
+XE590,52,11.1,0.16,True,A: nearest DSS source to Horizons position,3.8,159.0,4.0,3.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE309,324,11.5,0.15,True,A: nearest DSS source to Horizons position,2.2,12.0,2.2,12.0,asteroid at the published date (plate already correct; not shifted),,,,
+XE414,32,11.5,0.23,True,A: nearest DSS source to Horizons position,53.5,441.0,3.6,6.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE703,17,11.6,0.08,False,A: nearest DSS source to Horizons position,52.0,441.0,1.5,5.0,"asteroid at the corrected (+1 day) position, not at the published/DSS-header date",,,,
+XE485,7,,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,asteroid at +1 day position (published date early),2.37,33.78,2.87,2.97
+XE415,16,,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,"trail at +1 day (43.6 sigma, absent on DSS2); published-date position holds a static source also present on DSS2",24.29,43.57,38.41,3.28
+XE614,20,,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,asteroid at +1 day position (published date early),2.44,42.57,5.09,3.27
+XE163,13,,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,not testable: DSS cutout was a neighbouring plate,1.79,1.49,2.54,4.23
+XE620,3,,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,asteroid at +1 day position (published date early),3.29,51.83,5.5,3.71
+XE363,14,,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,asteroid at published date (published date correct),34.61,9.72,2.47,11.22
+XE551,72,,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,asteroid at published date (published date correct),40.78,3.16,2.93,2.79
+XE473,65,,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,asteroid at published date (published date correct),52.62,2.83,3.4,2.59
+XE551,47,,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,asteroid at published date (published date correct),37.74,3.03,33.69,3.12
+XE464,385 Ilmatar (A894 EA),,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,asteroid at published date (HA log is off here; plate NOT shifted),40.97,2.89,2.33,2.61
+XE464,524 Fidelio (A904 ED),,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,"ambiguous (similar signal at both positions, also on DSS2); ignored",34.11,31.7,6.52,47.98
+XE468,270 Anahita (A887 TA),,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,asteroid at published date (plate NOT shifted),35.57,2.7,26.88,2.4
+XE468,659 Nestor (A908 FE),,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,asteroid at published date (plate NOT shifted),30.36,2.16,2.24,2.61
+XE471,274 Philagoria (A888 GA),,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,asteroid at published date (plate NOT shifted),26.32,2.98,2.54,3.76
+XE484,667 Denise (A908 OF),,,True,"B: peak sigma within 14 arcsec, POSS-I and DSS2",,,,,"asteroid at +1 day position (published date early; VI/25 typo plate, shifted)",28.73,41.43,5.86,1.9

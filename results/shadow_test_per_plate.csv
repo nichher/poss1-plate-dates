@@ -1,0 +1,17 @@
+times,plate,n_transients,observed,null_mean,null_sd,z
+published,XE355,8,0,0.07,0.255,-0.275
+published,XE356,102,33,13.099,10.107,1.969
+published,XE369,94,45,43.459,6.272,0.246
+published,XE413,158,16,13.905,8.469,0.247
+published,XE415,336,186,211.499,26.086,-0.977
+published,XE422,122,122,122.0,0.0,0.0
+published,XE472,13,6,8.634,2.299,-1.146
+published,XE475,473,16,3.464,4.736,2.647
+published,XE532,12,3,5.805,2.167,-1.295
+corrected,XE356,102,10,2.819,4.083,1.759
+corrected,XE369,94,43,40.041,6.562,0.451
+corrected,XE413,158,0,0.483,0.891,-0.542
+corrected,XE415,336,126,149.937,29.997,-0.798
+corrected,XE422,122,122,122.0,0.0,0.0
+corrected,XE472,13,6,8.678,2.319,-1.155
+corrected,XE532,12,3,5.114,2.071,-1.021

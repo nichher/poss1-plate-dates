@@ -42,7 +42,7 @@ for i in ha.index[dis]:
     ha.loc[i, "basis"] = "OVERRIDE by asteroid evidence"
 ok = ha.asteroid_says_shift.notna() & ~dis
 ha.loc[ok, "basis"] = ha.loc[ok, "basis"] + "; confirmed by asteroids"
-print(f"asteroid-decided plates: {int(ha.asteroid_says_shift.notna().sum())}; disagreements with the night-date rule: {int(dis.sum())}")
+print(f"plates decided by asteroid methods B and C: {int(ha.asteroid_says_shift.notna().sum())}; disagreements with the night-date rule: {int(dis.sum())}")
 
 svo_t = pd.to_datetime(ha.svo_time_utc)
 ha["corrected_time_utc"] = (svo_t + pd.to_timedelta(ha.shift_days, unit="D")).dt.strftime("%Y-%m-%d %H:%M:%S")

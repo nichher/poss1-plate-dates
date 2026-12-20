@@ -13,9 +13,11 @@ daily counts are rebuilt first and must equal the authors' file day for day. The
 corrected plate dates and every statistic is recomputed with the authors' own window flags. Tests: 2x2 chi-square of
 'any transient that day' vs 'day within +-1 day of a test'; relative risk with 95% CI; Mann-Whitney on daily counts;
 10,000 day-label shuffles (seed 42); 10,000 block shuffles (30/60/90 d); calendar-shift (circular) null that keeps both
-calendars intact; offsets -2..+2 days; and a negative-binomial GLM (alpha fixed at 1 as statsmodels does by default,
-and with alpha estimated) with UFOCAT, moon, cloud, precipitation covariates.
-Outputs: results/nuclear_rerun_tests.csv, results/nuclear_rerun_nb.csv, results/nuclear_rerun_nb_circular.csv
+calendars intact; offsets -2..+2 days; season-matched nulls; a post-hoc [0,+2] window; a local-evening date label;
+and a negative-binomial GLM (alpha fixed at 1 as statsmodels does by default, and with alpha estimated) with UFOCAT,
+moon, cloud, precipitation covariates (the file's cloud column and, if downloaded, the NOAA San Diego series).
+Outputs: results/nuclear_rerun_tests.csv, results/nuclear_rerun_sensitivity.csv, results/nuclear_rerun_nb.csv,
+         results/nuclear_rerun_nb_circular.csv
 Run time: a few minutes.
 """
 import os, sys, warnings
@@ -35,9 +37,11 @@ def counts_by_date(times, n):
     d = pd.to_datetime(times, format="ISO8601").dt.normalize()
     return pd.Series(n.values, index=d.values).groupby(level=0).sum().reindex(days, fill_value=0)
 
+NSHIFT = int(P.shift_days.sum())
+CORR = f"corrected UT dates ({NSHIFT} plates +1 day)"
 variants = {
     "published (SVO) dates": P.svo_published_time_utc,
-    "corrected dates (463 plates +1 day)": P.corrected_time_utc,
+    CORR: P.corrected_time_utc,
 }
 if "doherty_v2_new_ut" in P:
     variants["Doherty v2.0.0 NEW_UT"] = P.doherty_v2_new_ut
@@ -86,10 +90,55 @@ for lab, c in cnt.items():
     print(lab, "RR %.3f (%.2f-%.2f) p_chi2 %.4f p_shuffle %.4f p_calendar_shift %.3f" % (r, row["RR_lo"], row["RR_hi"], p, row["p_day_shuffle"], row["p_calendar_shift"]), flush=True)
 pd.DataFrame(rows).to_csv(os.path.join(RES, "nuclear_rerun_tests.csv"), index=False)
 
+# ---- sensitivity: season-matched nulls, a post-hoc [0,+2] window, and a local-evening ('night-of') date label ----
+# Season-matched nulls compare the +-1 day window with nearby days of the same season, which respects the Moon/weather
+# cycle of the observing schedule better than a whole-calendar shift. 'local band D': window days vs days 2..D days from
+# the nearest test (2x2 chi-square). 'shift 5-60': the window flags moved by 5..60 days either way (p = rank of observed).
+T_ = M.Nuclear_Testing_YN.astype(int).values == 1
+tdays = np.where(T_)[0]
+dist = np.array([np.min(np.abs(tdays - i)) for i in range(len(days))])
+w02 = np.zeros(len(days), bool)
+for k in (0, 1, 2):
+    w02[np.clip(tdays + k, 0, len(days) - 1)] = True
+sens_variants = dict(cnt)
+sens_variants["local evening ('night-of') date for every plate"] = counts_by_date(
+    (pd.to_datetime(P.corrected_time_utc) - pd.Timedelta(days=1)).dt.strftime("%Y-%m-%d %H:%M:%S"), P.n_transients)
+srows = []
+for lab, c in sens_variants.items():
+    has = c.values > 0
+    a, (c2, p, _, _) = table(has, W)
+    r = rr(has, W)
+    se = np.sqrt(1/a[1, 1] - 1/a[1].sum() + 1/a[0, 1] - 1/a[0].sum())
+    row = dict(timestamps=lab, RR=r, RR_lo=r*np.exp(-1.96*se), RR_hi=r*np.exp(1.96*se), p_chi2=p,
+               p_calendar_shift=np.mean(np.array([rr(has, np.roll(W, k)) for k in range(7, len(days) - 6)]) >= r))
+    for D in (7, 15, 30):
+        band = (dist >= 2) & (dist <= D)
+        row[f"RR_vs_local_band_2_{D}d"] = has[W].mean() / has[band].mean()
+        row[f"p_local_band_2_{D}d"] = chi2_contingency(np.array([[has[W].sum(), (~has[W]).sum()], [has[band].sum(), (~has[band]).sum()]]), correction=False)[1]
+    ks = [k for k in range(-60, 61) if abs(k) >= 5]
+    vals = np.array([rr(has, np.roll(W, k)) for k in ks])
+    row["p_shift_5_60d"] = (np.sum(vals >= r) + 1) / (len(vals) + 1)
+    # post-hoc window [test day, +2 days] (chosen after seeing the lag profile; reported only to show its size)
+    a2, (_, p2, _, _) = table(has, w02)
+    row["RR_window_0_to_plus2_posthoc"] = rr(has, w02)
+    row["p_chi2_window_0_to_plus2_posthoc"] = p2
+    row["p_calendar_shift_window_0_to_plus2_posthoc"] = np.mean(np.array([rr(has, np.roll(w02, k)) for k in range(7, len(days) - 6)]) >= rr(has, w02))
+    srows.append(row)
+SENS = pd.DataFrame(srows)
+SENS.to_csv(os.path.join(RES, "nuclear_rerun_sensitivity.csv"), index=False)
+print(SENS.round(4).T.to_string())
+
 # ---- negative-binomial models ----
 pp = M.precip_probability.astype(float)
 cov = pd.DataFrame({"U": M.Independent_UFOCAT_Sightings_Per_Date.astype(float), "M": M.moon_illumination.astype(float),
                     "C": M.cloud_cover_estimate.astype(float), "P": pp})
+# The file's cloud_cover_estimate is a monthly seasonal mean plus small seeded noise; Doherty's repo also holds the real
+# NOAA San Diego daily series, used here as an alternative covariate ("R").
+noaa = os.path.join(DL, "san_diego_daily_cloud_cover_1949_1957.csv")
+if os.path.exists(noaa):
+    sd = pd.read_csv(noaa, parse_dates=["date"]).set_index("date").cloud_cover
+    rc = sd.reindex(days).values.astype(float)
+    cov["R"] = np.where(np.isnan(rc), np.nanmean(rc), rc)
 cov = (cov - cov.mean()) / cov.std()      # precipitation is a seasonal probability (0.01-0.35), used continuously
 
 def nbfit(y, cols, est=False):
@@ -125,8 +174,11 @@ for lab, times in variants.items():
         n = P.n_transients if samp == "all" else pd.Series(sunlit[lab][0], index=P.index)
         y = counts_by_date(times, n).values
         for mlab, cols, est in [("GLM NB alpha=1 (statsmodels default), window+UFOCAT+moon+cloud+precip", ["U", "M", "C", "P"], False),
-                                ("NB alpha estimated, window+UFOCAT+moon+cloud+precip", ["U", "M", "C", "P"], True),
-                                ("GLM NB alpha=1, window only", [], False)]:
+                                ("NB alpha estimated, window+UFOCAT+moon+cloud+precip", ["U", "M", "C", "P"], True)]
+                               + ([("GLM NB alpha=1, window+UFOCAT+moon+NOAA cloud+precip", ["U", "M", "R", "P"], False),
+                                   ("NB alpha estimated, window+UFOCAT+moon+NOAA cloud+precip", ["U", "M", "R", "P"], True)] if "R" in cov else [])
+                               + [("NB alpha estimated, window only", [], True),
+                                  ("GLM NB alpha=1, window only", [], False)]:
             i, lo, hi, p, al = nbfit(y, cols, est)
             nbrows.append(dict(timestamps=lab, sample=samp, model=mlab, IRR=i, lo=lo, hi=hi, p=p, alpha=al,
                                n_in_shadow=sunlit[lab][1] if lab in sunlit else np.nan))
@@ -138,7 +190,7 @@ def irr_a1(y, w):
     X = np.column_stack([np.ones(len(w)), w.astype(float), cov[["U", "M", "C", "P"]].values])
     return np.exp(sm.GLM(y, X, family=sm.families.NegativeBinomial(alpha=1.0)).fit().params[1])
 out = []
-for lab in ("published (SVO) dates", "corrected dates (463 plates +1 day)"):
+for lab in ("published (SVO) dates", CORR):
     y = cnt[lab].values
     obs = irr_a1(y, W)
     null = np.array([irr_a1(y, np.roll(W, k)) for k in range(7, len(days) - 6, 3)])

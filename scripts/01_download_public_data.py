@@ -5,7 +5,8 @@
   * SVO 'vanish-bruehl26' list: per-plate UT start time (as published) and number of transients
         (optionally with --positions: every transient position, needed only for 06_shadow_test.py)
   * Doherty's public repo VASCO-ML (pinned commit): merged_validation_data_2.csv (Bruehl & Villarroel's daily file)
-        and vasco_catalog_v2.0.0.csv (his corrected NEW_UT times)
+        and vasco_catalog_v2.0.0.csv (his corrected NEW_UT times), plus san_diego_daily_cloud_cover_1949_1957.csv
+        (the NOAA San Diego cloud series, used as an alternative covariate in 05)
 
 Usage:  python scripts/01_download_public_data.py [--positions] [--skip-doherty]
 Takes a few minutes (635 small queries to SVO).
@@ -62,7 +63,7 @@ print("SVO plates:", len(pl), "transients:", pl.n_transients.sum())
 
 # 3. Doherty's public files (pinned commit)
 if not args.skip_doherty:
-    for f in ("merged_validation_data_2.csv", "vasco_catalog_v2.0.0.csv"):
+    for f in ("merged_validation_data_2.csv", "vasco_catalog_v2.0.0.csv", "san_diego_daily_cloud_cover_1949_1957.csv"):
         out = os.path.join(DL, f)
         if not os.path.exists(out):
             print("downloading", f)

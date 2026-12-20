@@ -2,12 +2,15 @@
 """Build data/plate_times_corrected.csv: one row per plate with the published time, the corrected UT and the evidence.
 
 Rule (see README):
-  * a plate is shifted by +1 day when the logged start hour angle fits the published time only after adding one day
-    (hour-angle residual of the published time = -3.94 +- 1.8 min of time);
-  * the asteroid test overrides the hour angle where they disagree: XE464, XE468, XE471 (and XE472, exposed on the
-    same nights) have the asteroid at the PUBLISHED date, so they are not shifted (their logged hour angle is off by a day);
-  * XE026 has a marginal hour-angle residual (-1.98 min) but follows the VI/25 night-date convention exactly, so it is shifted;
-  * plates whose hour angle fits the published time (all of 1953, a few others) stay as published.
+  * VI/25 night-date rule: the SVO/DSS date equals the VI/25 night date ('Obs', the local evening date at Palomar)
+    while the SVO time of day is UT (= VI/25 local start + 8 h). Where the SVO date equals the VI/25 night date, the true
+    UT date is one day later, so the plate is shifted by +1 day. Where the SVO date is already the UT date (all of 1953
+    and some 1949 and 1957 plates), it is left as published.
+  * For the few plates whose VI/25 date has a typo (VI/25 date not 0 or 1 day from SVO), the hour-angle test decides.
+  * Asteroids override the rule if they disagree. On all decisive asteroid plates (28 plates, three independent checks,
+    including 1949, 1953 and 1957 controls) the rule and the asteroids agree, so no override is currently needed.
+  * The hour-angle test (02) is reported for each plate but is NOT the primary basis: the logged VI/25 hour angle is off
+    by one sidereal day on at least 5 plates whose date is otherwise known (XE464, XE468, XE471, XE472, XE584).
 
 Inputs : results/hour_angle_check.csv (02), data/asteroid_checks.csv, optionally downloads/vasco_catalog_v2.0.0.csv
 Output : data/plate_times_corrected.csv
@@ -20,28 +23,33 @@ from common import *
 ha = pd.read_csv(os.path.join(RES, "hour_angle_check.csv"))
 ast = pd.read_csv(os.path.join(DATA, "asteroid_checks.csv"))
 
-UNSHIFT = {"XE464": "asteroids (385 Ilmatar, 270 Anahita, 659 Nestor, 274 Philagoria) are at the published date on XE464/468/471; XE472 taken the same nights. Logged hour angle is off by a day on these 1949 plates",
-           "XE468": "asteroid at published date", "XE471": "asteroid at published date", "XE472": "same nights as XE464-471; not independently tested"}
-FORCE_SHIFT = {"XE026": "hour-angle residual marginal (-1.98 min) but VI/25 night-date convention fits (+1.76 min)"}
+# decisive asteroid verdicts per plate (methods B and C; method A agrees but is a nearest-source test)
+dec = ast[ast.method.str[:1].isin(["B", "C"])].copy()
+dec["says"] = np.where(dec.verdict.str.contains(r"\+1 day"), 1, np.where(dec.verdict.str.startswith("asteroid at published"), 0, -1))
+dec = dec[dec.says >= 0].groupby("plate").says.agg(["min", "max"])
+assert (dec["min"] == dec["max"]).all(), "a plate has asteroids at both dates"
+AST = dec["min"]
 
-ha["shift_days"] = (ha.ha_class == "svo_1day_early").astype(int)
-ha["basis"] = np.where(ha.ha_class == "svo_ok", "hour angle fits published time",
-               np.where(ha.ha_class == "svo_1day_early", "hour angle fits only after +1 day", "hour angle unclear"))
-for p, why in UNSHIFT.items():
-    i = ha.name == p
-    ha.loc[i, "shift_days"] = 0
-    ha.loc[i, "basis"] = "OVERRIDE (not shifted): " + why
-for p, why in FORCE_SHIFT.items():
-    i = ha.name == p
-    ha.loc[i, "shift_days"] = 1
-    ha.loc[i, "basis"] = "OVERRIDE (shifted): " + why
+dd = ha.vi25_date_minus_svo_days.round(0)
+ha["shift_days"] = np.where(dd == 1, 1, np.where(dd == 0, 0, (ha.ha_class == "svo_1day_early").astype(int)))
+ha["basis"] = np.where(dd == 1, "VI/25 night date = SVO date (SVO date is the local evening date; UT date is +1 day)",
+              np.where(dd == 0, "SVO date is already the UT date of the VI/25 night (not shifted)",
+                       "VI/25 date typo; decided by the hour angle"))
+ha["asteroid_says_shift"] = ha.name.map(AST)
+dis = ha.asteroid_says_shift.notna() & (ha.asteroid_says_shift != ha.shift_days)
+for i in ha.index[dis]:
+    ha.loc[i, "shift_days"] = int(ha.loc[i, "asteroid_says_shift"])
+    ha.loc[i, "basis"] = "OVERRIDE by asteroid evidence"
+ok = ha.asteroid_says_shift.notna() & ~dis
+ha.loc[ok, "basis"] = ha.loc[ok, "basis"] + "; confirmed by asteroids"
+print(f"asteroid-decided plates: {int(ha.asteroid_says_shift.notna().sum())}; disagreements with the night-date rule: {int(dis.sum())}")
 
 svo_t = pd.to_datetime(ha.svo_time_utc)
 ha["corrected_time_utc"] = (svo_t + pd.to_timedelta(ha.shift_days, unit="D")).dt.strftime("%Y-%m-%d %H:%M:%S")
 
 # asteroid evidence summary per plate
 def summary(p):
-    g = ast[(ast.plate == p) & (ast.method.str.startswith("B"))]
+    g = ast[(ast.plate == p) & (ast.method.str[:1].isin(["B", "C"]))]
     s = []
     for _, r in g.iterrows():
         if r.verdict.startswith("not testable") or r.verdict.startswith("ambiguous"):
@@ -65,7 +73,7 @@ if os.path.exists(v2p):
 
 out = ha.rename(columns={"name": "plate", "svo_time_utc": "svo_published_time_utc", "res_svo_min": "ha_residual_published_min",
                          "res_corrected_min": "ha_residual_corrected_min"})
-cols = ["plate", "year", "svo_published_time_utc", "corrected_time_utc", "shift_days", "basis", "ha_class",
+cols = ["plate", "year", "svo_published_time_utc", "corrected_time_utc", "shift_days", "basis", "ha_class", "vi25_date_minus_svo_days",
         "ha_residual_published_min", "ha_residual_corrected_min", "vi25_night_date", "vi25_local_start_pst",
         "vi25_start_hour_angle", "vi25_hour_angle_ew", "vi25_exposure_min", "asteroid_check", "n_transients"]
 if "doherty_v2_new_ut" in out:

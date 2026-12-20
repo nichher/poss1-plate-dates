@@ -1,6 +1,6 @@
 # POSS-I plate dates in the VASCO / SVO transient list
 
-**Short version.** For about 470 of the 635 POSS-I plates in the public SVO list `vanish-bruehl26` (474 plates, about 80% of the 107,875 transients), the published UT start time is **one day early**. The time of day is UT, but the date is the local "night of" date at Palomar. This repository is an **independent confirmation** of the correction that D. Doherty already published in VASCO catalogue v2.0.0 (`NEW_UT`, 2026-12-10). It adds per-plate evidence from asteroids recorded on the plates, and it reruns Bruehl & Villarroel (2025) with corrected dates. On correct UT dates their pre-specified ±1-day nuclear-test window is no longer significant (RR 1.20, 95% CI 0.89–1.60, p ≈ 0.2, against the published RR 1.45, p = 0.008). The association is much weaker and fragile. It is not disproved.
+**Short version.** For about 470 of the 635 POSS-I plates in the public SVO list `vanish-bruehl26` (474 plates, about 80% of the 107,875 transients), the published UT start time is **one day early**. The time of day is UT, but the date is the local "night of" date at Palomar. This repository is an **independent confirmation** of the correction that D. Doherty already published in VASCO catalogue v2.0.0 (`NEW_UT`, 2026-12-10). It adds per-plate evidence from asteroids recorded on the plates, and it reruns Bruehl & Villarroel (2025) with corrected dates. On correct UT dates their pre-specified ±1-day nuclear-test window is no longer significant (RR 1.20, 95% CI 0.89–1.60, p ≈ 0.2, against the published RR 1.45, p = 0.008). The association is much weaker and fragile. It is not disproved. Separately, a test of the geostationary belt on 52 POSS-I plates finds no sign of flashes from objects there ("Geostationary-belt test (60 plates)" below).
 
 Author: Nicholas Hernandez (ORCID [0009-0006-0642-0016](https://orcid.org/0009-0006-0642-0016)).
 This work was prepared with an AI research assistant (Claude, Anthropic), which wrote and ran most of the code and drafts. An independent re-analysis with separate code checked the main numbers (see "Independent check" below). Nothing here has been peer reviewed. **Please check it** and tell me where it is wrong (open an issue).
@@ -129,7 +129,7 @@ To run: `python scripts/01_download_public_data.py --positions`, then `scripts/0
 ## Method note (low power): Earth shadow and geostationary belt
 
 * **Earth shadow** (`scripts/06_shadow_test.py`, `results/shadow_test.csv`; variants in `results/shadow_exploration/`). Our own implementation finds no significant umbra deficit with either set of times. It is not a reproduction of the published method, and it says nothing about Villarroel et al.'s shadow claim. It finds no deficit even with the original times: 427 transients in the umbra vs about 445 ± 43 expected, p 0.38. It also rests on only 7–9 plates, including two that were disputed, so it is low power.
-* **Geostationary belt** (`results/belt_pilot/`, code in `reference/belt_pilot/`). No published VASCO list reaches the belt. I built candidate lists from DSS scans of 8 belt plates and 5 control plates and found no excess along the belt. This is a small exploratory pilot, not a one-command reproduction.
+* **Geostationary belt.** The 8-plate pilot that was here has been superseded by the 60-plate test in "Geostationary-belt test (60 plates)" below; its files were removed (they remain in the git history).
 * **Earlier orbital-signature pilot** (`results/pilot1/`, code in `reference/pilot1_orbital_signatures/`): exploratory, with null results.
 
 ## Further patterns (added 2026-12-20)
@@ -188,6 +188,101 @@ Doherty's `VASCO-ML` repository (README and `STATISTICAL_METHODS.md`, pinned com
 
 `scripts/13_kp_year_check.py` → `results/kp_year_check.csv`. Cann 2026 (arXiv:2604.04950) reports a Kp dose-response for transient days; in an approximation of that method (not Cann's pipeline), the Kp association disappears once calendar year is controlled for (Kp OR per unit 0.92, p 0.13 published; 0.99, p 0.88 corrected), consistent with survey intensity varying with the solar cycle.
 
+## Geostationary-belt test (60 plates)
+
+Added 2026-12-20. This replaces the 8-plate pilot that was described in an earlier version of this README. Code in `scripts/belt/`, results in `results/belt/`. It is a test on independent candidate lists built from the DSS scans, not on the VASCO/SVO list.
+
+**Short version.** There is no sign of a population of flashes in the geostationary (GEO) belt on the 52 testable belt plates. In the narrow strip where a stationary object would have to appear (±0.05° about the belt), the two fair tests give 0.90–1.04 of the expected count, with p (for an excess) of 0.53–0.96 at the four clean candidate levels. There is no excess of candidate pairs lined up along the belt, and no deficit of candidates where the belt lies in Earth's shadow. Along the way we found a plate-frame effect that makes a simple rotation null give false "belt" excesses of 4–15%.
+
+### Why the belt, and prior work
+
+* Villarroel et al. proposed that some POSS-I transients could be sunlight glints from objects in geosynchronous orbit, and that two signatures would point that way: several point-like transients aligned along a line within one exposure, and a deficit of transients inside Earth's shadow (Villarroel et al. 2022, Acta Astronautica 194:106, "A glint in the eye"; Villarroel et al. 2025, PASP 137:104504, "Aligned, multiple-transient events in the First Palomar Sky Survey"). The 2025 paper shortlists candidate alignments of 3–5 transients and reports a deficit of transients in Earth's shadow at 42,164 km (about 22σ against hemispheric shadow coverage and about 7.6σ against a plate-based coverage estimate). This test builds on their idea.
+* Seen from Palomar, the geostationary belt lies at topocentric Dec −5.1° to −5.4°. The published transient lists stop short of it: Solano et al. (2022, used by Villarroel et al. 2025) reaches Dec −3.3° and the SVO list `vanish-bruehl26` reaches −3.15°. As far as we found, no published analysis has tested the belt plates themselves. Hayes (arXiv:2604.04810) swept the full POSS-I footprint, which includes these plates; its abstract reports no belt test.
+* So this test is complementary to Villarroel et al. It looks where a stationary population would have to be, with our own candidate lists. It does not test their shadow result, which uses different plates and a different list.
+
+### What was done
+
+* **Plates** (`scripts/belt/b1_plate_list.py` → `results/belt/plates.csv`). All 60 POSS-I red (E) plates whose centre is in the −6° row (J2000 Dec −8.5° to −3.5°); the belt crosses every one. Controls: 20 plates near Dec 0° with no belt in the field.
+* **Excluded plates.** The 8 belt plates at Galactic latitude |b| < 10° (XE660–663, XE689–692) are excluded. In those crowded fields almost every detection lies within 5″ of some Gaia or Pan-STARRS star by chance, so the fraction left unmatched falls from about 9% to 0.2–1.8% (about 0 on XE691) and the method cannot find candidates there. That leaves **52 belt plates**.
+* **Candidates** (`b2_extract_plates.py`, `b3_build_candidates.py`). Per plate, 37 DSS cutouts of 60′, detection, positions from the plate's own DSS plate solution, rejection of anything within 5″ of Gaia DR3 or Pan-STARRS1 DR1, a mask around bright stars and a tile-edge cut. Analysis disc: 2.9° radius (about 26 deg² per plate). Nested levels:
+
+  | level | definition | candidates on the 52 belt plates |
+  |---|---|---|
+  | `loose` | no catalogue counterpart | 225,857 |
+  | `strict` | + isolated, round, peak S/N ≥ 8, FWHM 1.5–5 px | 50,686 |
+  | `strict_ir` | + no AllWISE source within 5″ | 47,094 |
+  | `vasco_like` | + S/N ≥ 25, FWHM 2–6 px | 17,314 |
+  | `vasco_like_noblue` | + nothing on the same-night POSS-I blue plate within 5″ (one exposure only, like VASCO's transients) | 9,216 |
+
+* **Check against VASCO** (`b9_validate_xe615.py`, `results/belt/validation_xe615.csv`). On control plate XE615, 121 of the 127 SVO transients inside the disc have one of our `loose` candidates within 3″ (95%). The clean levels keep 62–73% of them (`vasco_like_noblue` 79, 62%). Our clean lists are 3–5 times denser than VASCO's on this plate, because we did not repeat their SuperCOSMOS comparison and visual vetting. Most of our extra candidates are presumably plate defects. That lowers sensitivity, but it does not bias the matched tests below.
+* **Belt geometry.** For each candidate, Δ = Dec (of date) − Dec of the belt at the candidate's hour angle at mid-exposure (topocentric, Palomar). The plates were taken within about 20° of the meridian, where the belt is nearly flat, so the unknown time of a flash within the exposure moves the computed belt by less than 0.03° (typically under 0.01°).
+* **Times: corrected UT dates.** The belt test uses the corrected times of this repository: UT start = VI/25 night date + 1 day, at the local start time + 8 h (see "The rule used"). A one-day error would move the computed belt by less than 0.005°, but it would move the Earth-shadow position by about 1°. The DSS header dates of these plates follow the same pattern as in the main analysis: 52 of the 72 plates carry a date one day before the corrected UT date, 19 (from 1953 and 1957) carry the UT date, and one (XE666) has a wrong year. Known asteroids confirm the dates: in our first run, 29 cases had a numbered asteroid (1–1500, JPL Horizons) predicted inside one of 13 of these plates at both dates. In 21 of them one of our detections lies within 2″ of the prediction at the corrected time (on 10 plates, 6 of them belt plates); in none of them at one day earlier (`results/belt/asteroid_timecheck.csv`; the Horizons query script of that run is not part of this release). Compared with the times used in our first, local run (date chosen from the logged hour angle), one analysed belt plate (XE683) and two controls (XE584, XE587) moved by one day; XE584 is asteroid-confirmed in the main analysis.
+
+### Results
+
+**(a) No excess in the belt strip.** Observed vs expected candidates with |Δ| < 0.05°, summed over the 52 plates (p for an excess):
+
+| level | sideband test | matched-position test | rotation null (biased, see below) |
+|---|---|---|---|
+| `strict` | 1033 / 1098.5 = 0.94 (p 0.96) | 1033 / 1040.9 = 0.99 (p 0.58) | 1033 / 1008.5 = 1.02 (p 0.25) |
+| `strict_ir` | 958 / 1016.9 = 0.94 (p 0.96) | 957 / 965.4 = 0.99 (p 0.59) | 958 / 937.0 = 1.02 (p 0.27) |
+| `vasco_like` | 356 / 366.5 = 0.97 (p 0.69) | 347 / 349.2 = 0.99 (p 0.54) | 356 / 343.4 = 1.04 (p 0.26) |
+| `vasco_like_noblue` | 185 / 206.2 = 0.90 (p 0.91) | 181 / 182.5 = 0.99 (p 0.53) | 185 / 176.2 = 1.05 (p 0.26) |
+| `loose` (mostly defects) | 4936 / 4913.6 = 1.005 (p 0.41) | 4925 / 4745.8 = 1.04 (p 0.07) | 4936 / 4565.5 = 1.08 (p 0.002) |
+
+* **Sideband test** (`b5_sideband.py`, `results_sideband.csv`): the belt strip against strips 0.10–0.30° to either side on the same plate, scaled by the geometry of that plate. This removes broad structure in the plate.
+* **Matched-position test** (`b6_matched.py`, `results_matched.csv`): the belt strip against the same strip of the plate frame on plates and parts of plates that do not contain the belt. It uses a straight east–west chord through the belt crossing, so its counts differ slightly from the curved-belt counts.
+* The `strict` and `strict_ir` sideband ratios of 0.94 are a mild deficit (one-sided p 0.04 for a deficit), not seen in the matched test.
+
+**Sensitivity.** The ±0.05° strip covers 29.2 deg² over the 52 plates. At 95%, the sideband test would detect an extra 23.7 `vasco_like_noblue` candidates (0.8 per deg² of belt) or 32.1 `vasco_like` candidates (1.1 per deg²). That is about **one extra flash per deg²**, roughly a quarter of the average density of the published VASCO transients (about 4–5 per deg²). Allowing for the 62–63% of VASCO transients that these two levels recover, the limit on VASCO-like flashes is about 1.3–1.8 per deg², roughly a third. A belt population as dense as the whole VASCO population is excluded.
+
+**Orbits covered.** The ±0.05° and ±0.15° strips test stationary or nearly stationary objects (inclination ≲ 0.1°). The ±0.5° band, compared with the same plate strip on the control plates (`b7_broad_control.py`, `results_broad_control.csv`), reaches inclinations up to about 0.4°; there the ratios are 1.00 (`strict`), 1.01 (`vasco_like`) and 1.02 (`vasco_like_noblue`). Objects on more inclined geosynchronous orbits cross the belt plates only briefly and are not tested.
+
+**(b) No excess of pairs aligned along the belt** (`b8_pairs_profile.py`, `results_pairs_conditional.csv`). Pairs of candidates inside the strip whose belt offsets agree within 3″, against the number expected for uniformly placed candidates given each plate's strip count. The four clean levels give 0.90–1.33 of expected at ±0.05°, ±0.15° and ±0.5°. The lowest p is 0.07 (`vasco_like`, ±0.05°: 33 pairs vs 24.9); all others have p ≥ 0.37. The `loose` level shows a 2–4% excess (p ≤ 0.0001 in the wider bands), as expected from line-like scratches and emulsion streaks. The unconditional pair counts in `results_band.csv` are inflated by the plate-frame effect and should not be used.
+
+**(c) No Earth-shadow deficit** (`b4_rotation_tests.py`, `results_shadow_belt.csv`). Four belt plates have part of the belt inside Earth's shadow at GEO distance. Candidates are kept fixed and the shadow mask is rotated about the plate centre (500 rotations).
+
+| plate | share of candidates in shadow | in shadow, observed / expected | p (deficit), all levels |
+|---|---|---|---|
+| XE701 (1953-09-06 UT) | 86% | `strict` 1046 / 1058.0, `vasco_like` 328 / 332.2, `vasco_like_noblue` 180 / 186.9 | 0.11–0.33 |
+| XE673 (1954-03-07 UT) | 22% | `vasco_like` 161 / 182.8 | 0.14–0.28 |
+| XE671, XE674 | 1–3% | small counts | 0.22–0.99 |
+
+XE701 is almost entirely in shadow, yet its candidate counts are ordinary: `vasco_like` 380 (65th percentile of the 52 belt plates), `vasco_like_noblue` 215 (71st percentile). Glints of sunlight would be missing on this plate; they are not. With only one strongly shadowed plate, this part of the test is weak.
+
+### Methods caution: the plate-frame strip
+
+* **The effect.** In our candidate lists, candidates are more common in a broad east–west strip through the middle of every plate, whether or not the belt is there. On the 25 plates whose belt crosses within 0.5° of the plate centre, the counts across ±0.8° of the belt run at a median 1.08 (`strict`), 1.11 (`vasco_like`) and 1.20 (`vasco_like_noblue`) times the rotation null, with individual 0.05° bins up to about 1.5. On the other 27 plates the same profile is 0.97–1.02. There is no peak at the belt itself: the two bins at Δ ≈ 0 are 1.27 and 1.25 for `vasco_like_noblue` on the central plates, no higher than their neighbours (`results/belt/profile.csv`). The cause is unknown (emulsion, plate holder, scanning or the DSS mosaic).
+* **Why it matters.** A null test that only rotates the band about the plate centre moves the band out of that strip, so it under-predicts counts on plates whose belt runs through the middle. In the ±0.15° and ±0.5° bands it gives false excesses of 4–15% at every level (p 0.001–0.10; `results_band.csv`). For example, the ±0.5° `vasco_like_noblue` band has 2,050 candidates against 1,779 from rotations (1.15, p 0.001). The sideband and matched-position tests remove these excesses: ±0.15° sideband ratios are 0.99–1.01 (p ≥ 0.28), and the ±0.5° band is 1.00–1.02 of the same strip on the control plates. The ±0.15° matched test still shows 1.04–1.12 (`vasco_like_noblue` 615 vs 549.9, p 0.015), but the excess is absent in the ±0.05° strip where a stationary object would have to be and absent against the local sidebands, so it is broad plate structure, not a belt signal.
+* **Bearing on other work.** Rotation- or position-based alignment tests on these plates need to control for this, for example with sidebands or matched plate positions. Two published nulls assume a uniform density of candidates across each plate: Villarroel et al. (2025) estimate the expected Earth-shadow fraction from 180 points spread uniformly over each plate (they also repeat the test without transients more than 2° from the plate centre), and Doherty (arXiv:2605.01190) compares alignments with sources scattered uniformly within each plate's RA/Dec bounding box. We found the strip in our own candidate lists, not in the VASCO list, and have not tested whether it is present there or whether it would change those results. It may matter for whole-plate comparisons; small-box tests such as the 10–30′ alignment boxes of Villarroel et al. (2025) are less exposed to a structure of this width.
+
+### Reproducing it
+
+From a fresh clone, the analysis steps run from the committed per-plate candidate tables in about 15 minutes:
+
+```
+python -I scripts/01_download_public_data.py --positions --skip-doherty   # VI/25 plate log and SVO positions (~10 min)
+python -I scripts/belt/b1_plate_list.py         # plate list and corrected UT times -> results/belt/plates.csv
+python -I scripts/belt/b4_rotation_tests.py     # ~10 min: rotation null, per-plate table, Earth shadow
+python -I scripts/belt/b5_sideband.py           # ~2 min
+python -I scripts/belt/b6_matched.py            # <1 min
+python -I scripts/belt/b7_broad_control.py      # <1 min
+python -I scripts/belt/b8_pairs_profile.py      # ~2 min
+python -I scripts/belt/b9_validate_xe615.py     # needs the --positions download
+```
+
+The candidate tables themselves (`results/belt/candidates.csv.gz`, 305,147 rows: plate, position, level; `results/belt/plate_summary.csv`) are rebuilt from the scans with `b2_extract_plates.py --jobs 8` and then `b3_build_candidates.py`. Step 2 downloads about 1.3 GB per plate of DSS cutouts and VizieR catalogue tiles (deleted after use) and keeps about 4.5 MB of tables per plate in the git-ignored `belt_work/`. It took about 6 hours with 8 parallel workers and is network-bound.
+
+**What was checked.** In a fresh clone (run with `python -I`), steps 1 and 4–9 reproduce every file they write in `results/belt/` (`plates.csv`, `matched_raw.csv.gz`, `profile.csv`, `validation_xe615.csv` and all `results_*.csv`) byte for byte from the committed candidate tables. Step 2 was not rerun in full for this release. Spot checks reproduced one complete tile of XE669 exactly (detections, catalogue matches, AllWISE) and the blue-plate pass on XE683 exactly. The blue-plate tables of 10 early plates came from an earlier version of the code, so they were regenerated with this code before the candidate tables were built. The numbers here are from that final run; they differ from our first local run by at most a few hundredths in any ratio, mainly through the blue-plate regeneration and the XE683 date.
+
+### Limits
+
+* Our candidate lists are diluted by plate defects compared with VASCO's vetted list. That lowers sensitivity but does not bias the matched tests.
+* Galactic-plane belt plates (8 of 60) cannot be tested with this method.
+* Only XE701 tests the Earth shadow strongly.
+* The test covers stationary or nearly stationary orbits (inclination ≲ 0.4°), not geosynchronous orbits in general.
+* Third-party data (DSS scans, Gaia DR3, Pan-STARRS1, AllWISE, VizieR VI/25, JPL Horizons) are downloaded by the scripts and not redistributed. The committed tables contain only our own measurements.
+
 ## What is NOT claimed
 
 * That the VASCO transients are or are not real, or are or are not related to nuclear tests, satellites or anything else. The only claims are about the date labels and about how the published statistics depend on them.
@@ -195,6 +290,7 @@ Doherty's `VASCO-ML` repository (README and `STATISTICAL_METHODS.md`, pinned com
 * That the original authors made a careless error. The date convention is not documented in the DSS header, and the SVO list inherited it.
 * That the one-day offset was first found here. Doherty's v2.0.0 correction came first.
 * Asteroid evidence covers 23 SVO plates. The others rest on the VI/25 night-date rule, which the asteroids support without exception so far.
+* That no POSS-I transient is a glint from an orbiting object. The belt test covers only stationary or nearly stationary orbits on the belt plates, with our own candidate lists, down to about a quarter of the VASCO transient density.
 * Not peer reviewed. AI-assisted, with the conclusions reviewed by me.
 
 ## Data and code layout
@@ -213,8 +309,9 @@ Doherty's `VASCO-ML` repository (README and `STATISTICAL_METHODS.md`, pinned com
 | `scripts/07_fetch_dss_headers.py` | DSS header keywords per plate → `downloads/dss_headers/` (git-ignored) |
 | `scripts/08`–`13` | "Further patterns" section: schedule-only test, convention blocks, strict-date trace, concentration, plate properties, Kp/year |
 | `results/schedule_only_*.csv`, `date_convention_*.csv`, `doherty_strict_dates_trace.csv`, `concentration_*.csv`, `plate_property_spearman.csv`, `plate_window_regression.csv`, `kp_year_check.csv` | their outputs |
-| `results/pilot1/`, `results/belt_pilot/`, `results/shadow_exploration/` | earlier exploratory runs |
-| `reference/` | analysis code as it was run for the earlier pilots (machine-specific paths replaced by `./work`; not one-command reproducible) |
+| `scripts/belt/`, `results/belt/` | geostationary-belt test (60 plates): code, candidate tables and results |
+| `results/pilot1/`, `results/shadow_exploration/` | earlier exploratory runs |
+| `reference/` | analysis code as it was run for the earlier exploratory pilots (machine-specific paths replaced by `./work`; not one-command reproducible) |
 
 Third-party data are not redistributed. Sources:
 * SVO `vanish-bruehl26` (https://svocats.cab.inta-csic.es/vanish-bruehl26/)
@@ -232,6 +329,11 @@ Please follow each source's terms and acknowledgement requests. Requires Python 
 * Watters et al. 2026, arXiv:2601.21946 (PASA)
 * Cann 2026, arXiv:2604.04950 (geomagnetic activity)
 * Villarroel et al. 2026 (response), arXiv:2602.15171
+* Villarroel et al. 2022, Acta Astronautica 194:106 ("A glint in the eye": method for aligned transients and GEO glints)
+* Villarroel et al. 2025, PASP 137:104504 (aligned multiple-transient events; Earth-shadow deficit)
+* Solano et al. 2022, MNRAS 515:1380 (5,399-source POSS-I vanishing-object list)
+* Doherty 2026, arXiv:2605.01190 (linear alignments among high-confidence candidates)
+* Hayes 2026, arXiv:2604.04810 (independent full-footprint candidate catalogue)
 
 ## Cite
 

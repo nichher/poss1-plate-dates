@@ -1,6 +1,6 @@
 import sys, os, numpy as np, pandas as pd, warnings, glob
 warnings.filterwarnings('ignore')
-sys.path.insert(0,'../belt_pilot/scripts')
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))  # dssio.py: copy kept from the retired belt pilot
 import dssio
 from astropy.io import fits
 from scipy.interpolate import CubicSpline

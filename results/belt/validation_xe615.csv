@@ -1,0 +1,6 @@
+level,svo_transients_in_disc,recovered_within_3arcsec,our_candidates_in_disc,recovered_frac
+loose,127,121,6549,0.953
+strict,127,93,2113,0.732
+strict_ir,127,83,1965,0.654
+vasco_like,127,80,590,0.63
+vasco_like_noblue,127,79,382,0.622

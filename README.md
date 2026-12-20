@@ -3,7 +3,7 @@
 **Short version.** For about 470 of the 635 POSS-I plates in the public SVO list `vanish-bruehl26` (474 plates, about 80% of the 107,875 transients), the published UT start time is **one day early**. The time of day is UT, but the date is the local "night of" date at Palomar. This repository is an **independent confirmation** of the correction that D. Doherty already published in VASCO catalogue v2.0.0 (`NEW_UT`, 2026-12-10). It adds per-plate evidence from asteroids recorded on the plates, and it reruns Bruehl & Villarroel (2025) with corrected dates. On correct UT dates their pre-specified ±1-day nuclear-test window is no longer significant (RR 1.20, 95% CI 0.89–1.60, p ≈ 0.2, against the published RR 1.45, p = 0.008). The association is much weaker and fragile. It is not disproved.
 
 Author: Nicholas Hernandez (ORCID [0009-0006-0642-0016](https://orcid.org/0009-0006-0642-0016)).
-This work was prepared with an AI research assistant (Claude, Anthropic), which wrote and ran most of the code and drafts. I have reviewed the conclusions. An independent re-analysis with separate code checked the main numbers (see "Independent check" below). Nothing here has been peer reviewed. **Please check it** and tell me where it is wrong (open an issue).
+This work was prepared with an AI research assistant (Claude, Anthropic), which wrote and ran most of the code and drafts. An independent re-analysis with separate code checked the main numbers (see "Independent check" below). Nothing here has been peer reviewed. **Please check it** and tell me where it is wrong (open an issue).
 
 ## Credit: the correction came first from Doherty's v2.0.0
 

@@ -132,6 +132,62 @@ To run: `python scripts/01_download_public_data.py --positions`, then `scripts/0
 * **Geostationary belt** (`results/belt_pilot/`, code in `reference/belt_pilot/`). No published VASCO list reaches the belt. I built candidate lists from DSS scans of 8 belt plates and 5 control plates and found no excess along the belt. This is a small exploratory pilot, not a one-command reproduction.
 * **Earlier orbital-signature pilot** (`results/pilot1/`, code in `reference/pilot1_orbital_signatures/`): exploratory, with null results.
 
+## Further patterns (added 2026-12-20)
+
+These are follow-up checks made after the main analysis above. Each is labelled **post hoc** where it was chosen after seeing the data. None of them is a confirmatory test, and none of them changes the plate-date correction. Scripts `07`–`13` reproduce every number here from public downloads (`python scripts/01_download_public_data.py --positions`, then `python scripts/07_fetch_dss_headers.py`, then any of `08`–`13`; each runs in seconds except 07, which takes a minute or two).
+
+### 1. The observing calendar alone gives the same result and the same lag peak (post hoc)
+
+`scripts/08_schedule_only_test.py` → `results/schedule_only_test.csv`, `results/schedule_only_lags.csv`
+
+This uses **no transient data**: only the VI/25 observing nights (plates not fully in the south, as in Watters et al.) against the authors' own ±1-day window flags. A day counts as "observed" if any such plate was taken.
+
+| day label for the same nights | observing days in window | RR (95% CI) | χ² p | calendar-shift p | peak lag (RR) |
+|---|---|---|---|---|---|
+| night-of date (VI/25 `Obs`) | 52 | 1.36 (1.03–1.79) | 0.030 | 0.085 | +1 day (1.66) |
+| UT date (night-of date + 1 day) | 46 | 1.17 (0.88–1.57) | 0.29 | 0.23 | +2 days (1.65) |
+
+* **Prior work.** Watters et al. 2026 (arXiv:2601.21946, §6.3) first made this schedule-only comparison and reported RR 1.35, p 0.03, concluding that the observing schedule itself is correlated with the test dates. The first row reproduces their number (313 observing days here, 312 in theirs). Bruehl & Villarroel (2025) reported that the transient excess peaks one day after a test.
+* **What is added here.** The schedule-only result depends on the day label in the same way the transient result does. With night-of dates it is RR 1.36, p 0.030, with its lag peak at +1 day. With UT dates it is RR 1.17, p 0.29, with the peak at +2 days. The transient counts behave the same way (peak RR 1.68 at +1 on published dates, 1.68 at +2 on corrected dates; see above).
+* **Bearing on both sides.** For the original paper: the "+1 day after a test" peak is already present in the calendar of observing nights, before any transient is counted. For the critique: the statement that the schedule is significantly correlated with the tests holds with night-of dates but not with UT dates. Its broader point, that the transient test largely tracks the observing schedule, is unaffected, because the two move together under either label.
+* **Caveat.** This was chosen after seeing the transient lag profiles. It rests on exact reproductions of published numbers, not on a new p-value.
+
+### 2. The date convention runs in calendar blocks
+
+`scripts/09_date_convention_blocks.py` → `results/date_convention_runs.csv`, `results/date_convention_exceptions.csv`, `results/date_convention_crosstabs.csv`
+
+Sorted by night date, the 635 plates form only 12 runs of the two conventions (216 runs in DSS scan order):
+
+* **UT date (already correct):** 1949-11-18 to 11-24 (the first 5 survey plates); 1953-01-08 to 1954-01-04 (148 plates through the night of 1954-01-02, then 4 more on 1954-01-04); 1957-04-27 (2 plates).
+* **Night-of date (one day early as UT):** 1949-12-21 to 1952-12-21, 1954-01-27 to 1956-06-02, and 1957-12-19.
+* **Plates that break a block:** XE217 (a known VI/25 date typo); **XE389** (1951-06-27), an isolated UT-dated plate whose hour angle is unclear (residual 25 min); **XE113** (1954-01-03), the only night-dated plate inside the 1953 block (hour angle favours the shift, but hour angles are not an independent clock here). Neither has an asteroid test yet. **XE389 and XE113 are open asteroid checks**, and the most useful next ones.
+* DSS scan order, DSS plate grade and `SCANNUM` do not predict the convention. The pattern looks tied to periods of the observing log or to how they were transcribed, not to the plates or scans. That is speculation; there is no observer or logbook field to test.
+
+### 3. A trace of the convention in a published pipeline (neutral note)
+
+`scripts/10_strict_date_trace.py` → `results/doherty_strict_dates_trace.csv`
+
+Doherty's `VASCO-ML` repository (README and `STATISTICAL_METHODS.md`, pinned commit) restricts its ML decile analysis to 370 "strict" POSS-I observation dates (`poss_i_observing_dates_strict.csv`), leaving out "7,942 on 34 dates outside the strict list". Matching the published SVO plate dates against that list reproduces those numbers exactly: 34 dates, 7,942 transients, 74 plates. **72 of the 74 plates are the UT-dated plates** of section 2 (62 from 1953, 5 from 1949, 4 from 1954, 1 from 1951). The other 2 are the 1957-12-19 plates, which fall after the end of the list. The remaining 89 UT-dated plates are kept only because their UT date happens to be another listed observing night. The strict list is exactly the set of 370 VI/25 observing (night-of) dates, so a plate whose published date is a UT date falls outside it unless that UT date is also an observing night. This is a comparison of public files, not of Doherty's code. It is offered as a cross-check, not as a criticism.
+
+### 4. Concentration: no single plate dominates, but the result is fragile
+
+`scripts/11_concentration.py` → `results/concentration_summary.csv`, `results/concentration_count_drops.csv`, `results/concentration_lopo_*.csv`, `results/concentration_lono_*.csv`
+
+* **The published binary test** ("any transient that day", RR 1.45, p 0.008) is not carried by any one plate or night. Leaving out any single plate gives RR 1.42–1.45 (p 0.008–0.013); leaving out any single observing day gives RR 1.42–1.45 (p 0.008–0.012). But dropping the **5 most influential of the 54 in-window observing days** makes it non-significant (p > 0.05), and 19 bring the RR to 1. Because the outcome is binary per day, each in-window day carries the same weight. On corrected dates the test is already non-significant and stays so under every single-plate or single-day removal (p 0.23–0.30).
+* **Count-based effects** (mean transients per day in vs out of the window; the IRR family) are carried by about **5 large plates**: XE435 (1,218 transients), XE429 (850), XE499 (799), XE296 (752) and XE497 (607). Removing them moves the mean-count ratio from 1.60 to 1.26 on published dates and from 1.31 to **0.99** on corrected dates (not a pre-stated step). Four of the five are at Galactic latitude 51–79°. With the negative-binomial dispersion estimated, none of the count effects is significant (p 0.31 published, 0.55 corrected), while the same data with dispersion fixed at 1 give p < 1e-4. This is the same point as the NB note above.
+* The leave-one-out ranges and fragility counts are descriptive. No extra p-values are claimed.
+
+### 5. Galactic latitude drives transients per plate, but not the window effect
+
+`scripts/12_plate_properties.py` → `results/plate_property_spearman.csv`, `results/plate_window_regression.csv`
+
+* **Pre-stated family**: Spearman correlation of transients per plate with 12 plate properties, Holm-corrected. The strongest by far is **|Galactic latitude|** (ρ = +0.55, Holm p < 1e-4); star density (SAO stars on the plate) is the same effect (ρ = −0.43). Median transients per plate rise from 36 at |b| < 10° to 200 at |b| > 60°. Year (ρ = +0.16) and Moon altitude at mid-exposure (ρ = +0.13) are weak but survive Holm. Seeing, exposure, plate grade, scan order, local hour, Sun altitude, Moon illumination and field altitude do not. A latitude dependence is expected for any search for sources with no catalogue counterpart, since crowded fields suppress such candidates; it is reported here as a property of the list, not as a new discovery.
+* **Confound check.** Plate-level regression of log(transients) on the window indicator: published dates ×1.22 (p 0.043) raw, ×1.17 (p 0.070) adjusted for the properties and year; corrected dates ×1.11 (p 0.36) raw, ×1.12 (p 0.27) adjusted. The plate properties neither create nor hide the window effect. The date labelling moves it more than any covariate does.
+
+### 6. Geomagnetic activity (post hoc, approximate)
+
+`scripts/13_kp_year_check.py` → `results/kp_year_check.csv`. Cann 2026 (arXiv:2604.04950) reports a Kp dose-response for transient days; in an approximation of that method (not Cann's pipeline), the Kp association disappears once calendar year is controlled for (Kp OR per unit 0.92, p 0.13 published; 0.99, p 0.88 corrected), consistent with survey intensity varying with the solar cycle.
+
 ## What is NOT claimed
 
 * That the VASCO transients are or are not real, or are or are not related to nuclear tests, satellites or anything else. The only claims are about the date labels and about how the published statistics depend on them.
@@ -154,6 +210,9 @@ To run: `python scripts/01_download_public_data.py --positions`, then `scripts/0
 | `scripts/05_nuclear_rerun.py` | nuclear-window reruns → `results/nuclear_rerun_*.csv` |
 | `scripts/06_shadow_test.py` | Earth-shadow method note → `results/shadow_test*.csv` |
 | `results/nuclear_variants_referee_check.csv` | the independent referee's final numbers |
+| `scripts/07_fetch_dss_headers.py` | DSS header keywords per plate → `downloads/dss_headers/` (git-ignored) |
+| `scripts/08`–`13` | "Further patterns" section: schedule-only test, convention blocks, strict-date trace, concentration, plate properties, Kp/year |
+| `results/schedule_only_*.csv`, `date_convention_*.csv`, `doherty_strict_dates_trace.csv`, `concentration_*.csv`, `plate_property_spearman.csv`, `plate_window_regression.csv`, `kp_year_check.csv` | their outputs |
 | `results/pilot1/`, `results/belt_pilot/`, `results/shadow_exploration/` | earlier exploratory runs |
 | `reference/` | analysis code as it was run for the earlier pilots (machine-specific paths replaced by `./work`; not one-command reproducible) |
 
@@ -170,7 +229,8 @@ Please follow each source's terms and acknowledgement requests. Requires Python 
 
 * Bruehl & Villarroel 2025, Sci Rep 15:34125 (nuclear-test association)
 * Doherty 2026, arXiv:2604.00056, and `VASCO-ML` v2.0.0 (corrected times)
-* Watters et al. 2026, arXiv:2601.21946
+* Watters et al. 2026, arXiv:2601.21946 (PASA)
+* Cann 2026, arXiv:2604.04950 (geomagnetic activity)
 * Villarroel et al. 2026 (response), arXiv:2602.15171
 
 ## Cite

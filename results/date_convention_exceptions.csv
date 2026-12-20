@@ -1,0 +1,4 @@
+plate,vi25_night_date,svo_published_time_utc,corrected_time_utc,shift_days,basis,ha_class,ha_residual_published_min,ha_residual_corrected_min,asteroid_check
+XE217,1950-05-15,1952-08-22 05:31:48,1952-08-22 05:31:48,0,VI/25 date typo; decided by the hour angle,unclear,417.52,421.46,
+XE389,1951-06-27,1951-06-28 07:00:00,1951-06-28 07:00:00,0,SVO date is already the UT date of the VI/25 night (not shifted),unclear,24.82,28.77,
+XE113,1954-01-03,1954-01-03 02:07:12,1954-01-04 02:07:12,1,VI/25 night date = SVO date (SVO date is the local evening date; UT date is +1 day),svo_1day_early,-3.7,0.24,

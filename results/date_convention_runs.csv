@@ -1,0 +1,13 @@
+first_night,last_night,convention,plates,first_plate,last_plate
+1949-11-18,1949-11-24,UT date (correct),5,XE464,XE363
+1949-12-21,1950-05-14,night-of date (UT date = +1 day),38,XE295,XE385
+1950-05-15,1950-05-15,UT date (correct),1,XE217,XE217
+1950-05-15,1951-04-07,night-of date (UT date = +1 day),54,XE269,XE506
+1951-06-27,1951-06-27,UT date (correct),1,XE389,XE389
+1951-07-04,1952-12-21,night-of date (UT date = +1 day),113,XE388,XE159
+1953-01-08,1954-01-02,UT date (correct),148,XE417,XE473
+1954-01-03,1954-01-03,night-of date (UT date = +1 day),1,XE113,XE113
+1954-01-04,1954-01-04,UT date (correct),4,XE083,XE092
+1954-01-27,1956-06-02,night-of date (UT date = +1 day),266,XE082,XE272
+1957-04-27,1957-04-27,UT date (correct),2,XE554,XE621
+1957-12-19,1957-12-19,night-of date (UT date = +1 day),2,XE115,XE198

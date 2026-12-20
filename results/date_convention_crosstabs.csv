@@ -1,0 +1,9 @@
+variable,level,shift0,shift1
+runs_in_night_date_order,,12,
+runs_in_PLATEID_order,,216,
+PLTGRADE,0,0,2
+PLTGRADE,1,123,344
+PLTGRADE,2,5,26
+PLTGRADE,blank,33,102
+SCANNUM,00,158,468
+SCANNUM,01,3,6

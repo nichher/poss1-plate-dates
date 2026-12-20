@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these plate-time corrections or scripts, please cite this repository."
-title: "POSS-I plate dates in the VASCO/SVO transient list: a one-day error, its evidence, and its effect on published tests"
+title: "POSS-I plate dates in the VASCO/SVO transient list: independent confirmation of the one-day offset and its effect on published tests"
 type: software
 authors:
   - family-names: Hernandez
@@ -10,10 +10,11 @@ repository-code: "https://github.com/nichher/poss1-plate-dates"
 license: MIT
 date-released: "2026-12-19"
 abstract: >-
-  Evidence that the UT start dates published for 463 of 635 POSS-I plates in the SVO "vanish-bruehl26" list are one day
-  early, per-plate corrected times, scripts to verify the claim with a single asteroid on a single plate, and reruns of
-  the published nuclear-test association and Earth-shadow tests with the corrected dates. Prepared with an AI research
-  assistant (Claude, Anthropic); all results should be independently checked.
+  Independent confirmation, with per-plate asteroid evidence, that the UT start dates published for about 470 of 635
+  POSS-I plates (474 by the VI/25 night-date rule) in the SVO "vanish-bruehl26" list are one day early, agreeing with
+  the correction already released in VASCO catalogue v2.0.0 (NEW_UT, D. Doherty, 2026-12-10). Includes per-plate
+  corrected times, a one-asteroid verification script, and reruns of the published nuclear-test association with
+  corrected dates. Prepared with an AI research assistant (Claude, Anthropic); conclusions reviewed by the author.
 keywords:
   - POSS-I
   - VASCO

@@ -166,6 +166,12 @@ if os.path.isdir(posdir) and len(os.listdir(posdir)) >= 600:
         sunlit[lab] = (P.n_transients.values - nsh.reindex(P.plate).fillna(0).values, int(shadow.sum()))
         print(f"{lab}: {int(shadow.sum())} of {len(T)} transients within 8.5 deg of the antisolar point")
 
+MODELS = [("GLM NB alpha=1 (statsmodels default), window+UFOCAT+moon+cloud+precip", ["U", "M", "C", "P"], False),
+          ("NB alpha estimated, window+UFOCAT+moon+cloud+precip", ["U", "M", "C", "P"], True)]
+if "R" in cov:
+    MODELS += [("GLM NB alpha=1, window+UFOCAT+moon+NOAA cloud+precip", ["U", "M", "R", "P"], False),
+               ("NB alpha estimated, window+UFOCAT+moon+NOAA cloud+precip", ["U", "M", "R", "P"], True)]
+MODELS += [("NB alpha estimated, window only", [], True), ("GLM NB alpha=1, window only", [], False)]
 nbrows = []
 for lab, times in variants.items():
     for samp in ("all", "sunlit only"):
@@ -173,12 +179,7 @@ for lab, times in variants.items():
             continue
         n = P.n_transients if samp == "all" else pd.Series(sunlit[lab][0], index=P.index)
         y = counts_by_date(times, n).values
-        for mlab, cols, est in [("GLM NB alpha=1 (statsmodels default), window+UFOCAT+moon+cloud+precip", ["U", "M", "C", "P"], False),
-                                ("NB alpha estimated, window+UFOCAT+moon+cloud+precip", ["U", "M", "C", "P"], True)]
-                               + ([("GLM NB alpha=1, window+UFOCAT+moon+NOAA cloud+precip", ["U", "M", "R", "P"], False),
-                                   ("NB alpha estimated, window+UFOCAT+moon+NOAA cloud+precip", ["U", "M", "R", "P"], True)] if "R" in cov else [])
-                               + [("NB alpha estimated, window only", [], True),
-                                  ("GLM NB alpha=1, window only", [], False)]:
+        for mlab, cols, est in MODELS:
             i, lo, hi, p, al = nbfit(y, cols, est)
             nbrows.append(dict(timestamps=lab, sample=samp, model=mlab, IRR=i, lo=lo, hi=hi, p=p, alpha=al,
                                n_in_shadow=sunlit[lab][1] if lab in sunlit else np.nan))

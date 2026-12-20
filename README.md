@@ -1,25 +1,53 @@
 # POSS-I plate dates in the VASCO / SVO transient list
 
-**Short version.** For 463 of the 635 POSS-I plates in the public SVO list `vanish-bruehl26` (80% of the 107,875 transients), the published UT start time is **one day too early**. The time of day is right; the date is the evening date of the observing night, not the UT date. Plates from 1953 are already correct. This repository gives the corrected time for every plate, the evidence for each, scripts to check it yourself in about a minute, and reruns of the published nuclear-test and Earth-shadow analyses with corrected dates.
+**Short version.** For about 470 of the 635 POSS-I plates in the public SVO list `vanish-bruehl26` (474 plates, about 80% of the 107,875 transients), the published UT start time is **one day early**. The time of day is UT, but the date is the local "night of" date at Palomar. This repository is an **independent confirmation** of the correction that D. Doherty already published in VASCO catalogue v2.0.0 (`NEW_UT`, 2026-12-10). It adds per-plate evidence from asteroids recorded on the plates, and it reruns Bruehl & Villarroel (2025) with corrected dates. On correct UT dates their pre-specified ±1-day nuclear-test window is no longer significant (RR 1.20, 95% CI 0.89–1.60, p ≈ 0.2, against the published RR 1.45, p = 0.008). The association is much weaker and fragile. It is not disproved.
 
 Author: Nicholas Hernandez (ORCID [0009-0006-0642-0016](https://orcid.org/0009-0006-0642-0016)).
-This work was prepared with an AI research assistant (Claude, Anthropic), which wrote and ran most of the code and drafts. I have not had it checked by an astronomer. **Please check it** and tell me where it is wrong (open an issue).
+This work was prepared with an AI research assistant (Claude, Anthropic), which wrote and ran most of the code and drafts. I have reviewed the conclusions. An independent re-analysis with separate code checked the main numbers (see "Independent check" below). Nothing here has been peer reviewed. **Please check it** and tell me where it is wrong (open an issue).
 
-Status: independent check pending / see "What is NOT claimed". Nothing here has been peer reviewed.
+## Credit: the correction came first from Doherty's v2.0.0
 
-## Credit: this was already noticed upstream
+D. Doherty's public repository `dca-doherty/VASCO-ML` released `vasco_catalog_v2.0.0.csv` on 2026-12-10. Its `NEW_UT` column "replaces the plate observation times of v1.x with corrected values", and its README says that date-based analyses should use the v2.0.0 times. That is the earlier fix, and it should be cited as such. This repository does not claim to have found the error first.
 
-D. Doherty's public repository `dca-doherty/VASCO-ML` released `vasco_catalog_v2.0.0.csv` on 2026-12-10 with a `NEW_UT` column that "replaces the plate observation times of v1.x with corrected values". I found the one-day error independently, before finding that file. My corrected times agree with `NEW_UT` within 30 minutes for 615 of 635 plates (details below). Doherty's correction came first and should be cited as the earlier fix. What this repository adds: the per-plate evidence (hour angle plus asteroids), a few plates where I disagree with v2.0.0, and reruns of the published analyses on the authors' own daily file.
+What this repository adds:
+* independent evidence for the direction and mechanism of the offset, plate by plate, led by asteroid positions;
+* a per-plate table that agrees with `NEW_UT` on the date of every plate except five where v2.0.0 carries a VI/25 typo;
+* the quantified effect on the Bruehl & Villarroel (2025) result, which used the old times.
 
-## What was found
+## What the plate times are
 
-* The SVO/DSS time is `DATE-OBS` from the STScI DSS headers. That header carries the date of the observing **night** (the local evening date at Palomar) with a **UT** time of day. Palomar used PST (UT-8) and every plate started between dusk and dawn, so the true UT date is the night date + 1 day. Treated as a UT timestamp, the published time is a day early.
-* Example: plate XE615 is listed at 1955-04-20 06:09 UT. It was exposed at 22:09 PST on the evening of 20 April, i.e. 1955-04-21 06:09 UT.
-* Plates affected, by year (shifted / total): 1949 1/6, 1950 83/84, 1951 65/69, 1952 52/53, **1953 0/146**, 1954 130/139, 1955 116/119, 1956 15/15, 1957 1/4. Why 1953 differs is unknown.
-* Two independent kinds of evidence, which do not depend on each other:
-  1. **Logged hour angle.** The Palomar plate log (VizieR VI/25) gives each plate's start hour angle. Recomputing sidereal time minus plate RA at the published time leaves a residual of -3.7 minutes of time (median over shifted plates; one day of drift is 3.94 min). With +1 day the median residual is +0.25 min. Classification of the 635 plates: 466 fit only after +1 day, 155 fit as published, 14 unclear.
-  2. **Asteroids on the plates.** A bright asteroid moves 0.07 to 0.24 degrees per day, so its position on the plate fixes the date without using the hour angle. In 16 plate/asteroid pairs, 14 have the asteroid at the corrected position and nothing at the published one; the other 2 are plates that need no correction. A second method (peak significance on the POSS-I scan, with the second-epoch DSS2 scan as a check that the moving object is absent) agrees. Details: `data/asteroid_checks.csv`.
-* The final rule (script 04): shift a plate if its hour angle fits only after +1 day, with the asteroid result overriding the hour angle where they disagree (four 1949 plates stay unshifted) and one marginal plate (XE026) shifted. That gives 463 plates.
+* **Mechanism.** The SVO time is the DSS header `DATE-OBS`. For 474 plates, its date equals the night date in the Palomar plate log (VizieR VI/25, column `Obs`), which is the local evening date. Its time of day equals the VI/25 local start time + 8 h, which is UT (Palomar used PST = UT−8; this holds for 626 of 635 plates, with no daylight-saving offsets). Every plate started between dusk and dawn, so the true UT date is one day after the night date. Read as a UT timestamp, the published time is a day early.
+* **Example.** XE615 is listed at 1955-04-20 06:09 UT. It was exposed at 22:09 PST on the evening of 20 April, which is 1955-04-21 06:09 UT.
+* **Not one rule per year.** The offset has to be decided plate by plate. Shifted plates by year (shifted / total): 1949 1/6, 1950 84/84, 1951 68/69, 1952 52/53, 1953 0/146, 1954 133/139, 1955 119/119, 1956 15/15, 1957 2/4. Asteroids show plates with a correct SVO date in 1949 (XE363, XE464, XE468, XE471, XE472), 1953 (XE307, XE309, XE526, XE551), 1954 (XE473) and 1957 (XE554). Why some plates carry the UT date and others the night date is unknown.
+* **Alternatives ruled out** (by the independent check): a daylight-saving or time-zone error (it would leave 60-minute residuals, which are not seen); truncation to a noon-based (Julian) day (plates starting at or after 12:00 UT are also early); and the local calendar date at the start of the exposure (plates started after local midnight are also early).
+
+### Evidence 1: asteroids on the plates (primary)
+
+A bright asteroid moves 0.07–0.24° per day, so its position on the plate fixes the date without using any log. A detection counts as the asteroid only if the POSS-I scan shows a strong source at the predicted position **and** the second-epoch scan (POSS-II, 1990s) shows nothing there, so it is not a static star.
+
+Three independent checks (two of mine, one by the independent referee with its own tool chain: JPL `sb_ident`, POSS-I ≥ 15σ within 20″ and POSS-II < 8σ) give decisive results on 28 plates, 23 of them in the SVO list. **The VI/25 night-date rule agrees with the asteroids on all 23. No plate shows an asteroid at both dates.**
+
+The referee's 7 new plates, none tested before:
+
+| plate | year | night-date rule says | asteroid result |
+|---|---|---|---|
+| XE307 | 1953 | SVO date correct | 648 Pippa at the SVO date (65σ; POSS-II 4.9σ). The +1 d position is a static star. |
+| XE526 | 1953 | SVO date correct | 852 Wladilena at the SVO date (66σ; POSS-II 2.4σ) |
+| XE472 | 1949 | SVO date correct | 1336 Zeelandia and 1594 Danjon at the SVO date (40σ, 34σ; POSS-II ≤ 3σ). Nothing at +1 d. |
+| XE554 | 1957 | SVO date correct | 136 Austria and 1117 Reginita at the SVO date (74σ, 66σ). Nothing at +1 d. |
+| XE369 | 1951 | early | 1188 Gothlandia, 1343 Nicole and 2383 Bradley at +1 d (37–41σ; POSS-II ≤ 2.7σ). Nothing at the SVO date. |
+| XE584 | 1951 | early | 684 Hildburg and 1117 Reginita at +1 d (40σ, 50σ). Nothing at the SVO date. |
+| XE613 | 1952 | early | 46 Hestia and 49 Pales at +1 d (66σ, 61σ) |
+
+Inconclusive: XE305, XE417 (crowded field) and XE253. For XE474, DSS served the neighbouring plate. All rows, including the inconclusive ones, are in `data/asteroid_checks.csv` (method C).
+
+### Evidence 2: logged hour angle (secondary)
+
+VI/25 also gives each plate's start hour angle. Sidereal time at Palomar at the published time, minus the plate RA, misses the logged hour angle by a median −3.7 minutes of time on the shifted plates (one day of drift is 3.94 min). With +1 day the median is +0.25 min. This test is weaker than the asteroids: the logged hour angle is off by one sidereal day on at least 5 plates whose date is known from asteroids (XE464, XE468, XE471, XE472 and XE584). So the VI/25 hour angles look partly computed or transcribed, and they are not an independent clock. They are reported in the table but are not the basis of the correction.
+
+### The rule used (script 04)
+
+Shift a plate by +1 day where the SVO date equals the VI/25 night date. Leave it where the SVO date is already the UT date. For the 3 plates where the VI/25 date has a typo, use the hour angle. Asteroid evidence overrides the rule where they disagree; currently they never disagree. Result: **474 plates shifted**, 88,478 of 107,875 transients.
 
 ## Verify it yourself in a few minutes (one asteroid, one plate)
 
@@ -30,96 +58,120 @@ python scripts/01_download_public_data.py --skip-doherty   # ~10 min: VizieR VI/
 python scripts/03_asteroid_check.py --plate XE485 --asteroid 7 --dss2
 ```
 
-Expected output (about 30 seconds): asteroid 7 Iris is predicted by JPL Horizons at two positions 0.19 degrees apart, one for the published time and one for +1 day. On the POSS-I scan the +1 day position holds the brightest trailed source on the cutout (peak 33.8 sigma, 1 arcsec from the prediction, flux rank 1) and the published-time position holds nothing (2.4 sigma). The DSS2 (1990s) scan shows nothing at either position, as it should for a moving object. The script also checks that the cutout is really plate XE485. Try a 1953 plate (for example `--plate XE551 --asteroid 72`): there the asteroid is at the published date.
-
-To check it with no code: DSS header `DATE-OBS` for XE485 is `1951-12-26T09:40:00`. Sidereal time at Palomar at that UT minus the plate RA (in VI/25) does not equal the logged start hour angle; one day later it does.
+Expected output (about 30 seconds): JPL Horizons predicts asteroid 7 Iris at two positions 0.19° apart, one for the published time and one for +1 day. On the POSS-I scan, the +1-day position holds the brightest trailed source on the cutout (peak 33.8σ, 1″ from the prediction). The published-time position holds nothing (2.4σ). The DSS2 (1990s) scan shows nothing at either position, as expected for a moving object. The script also checks that the cutout really is plate XE485. Try a plate whose SVO date is correct, for example `--plate XE551 --asteroid 72`: there the asteroid is at the published date.
 
 ## Corrected times
 
-`data/plate_times_corrected.csv`: one row per plate: published time, corrected UT, basis for the decision, hour-angle residuals before and after, VI/25 values, asteroid evidence, and a comparison with Doherty's `NEW_UT`. Column descriptions are in `data/README.md`.
+`data/plate_times_corrected.csv` has one row per plate: published time, corrected UT, basis, VI/25 values, hour-angle residuals, asteroid evidence and a comparison with Doherty's `NEW_UT`.
 
-Where I differ from Doherty's `NEW_UT` (20 plates):
-* 10 plates where v2.0.0 adds a day and I do not (XE055, XE115, XE135, XE305, XE321, XE451, XE562, XE584, XE587, XE636). The hour-angle test is unclear or fits the published time for these, so I left them. v2.0.0 may be right; I did not find independent evidence either way.
-* XE098 and XE498 (v2.0.0 has a wrong month or year, probably copied from typos in VI/25), XE128, XE217, XE603 (year typos in VI/25 copied into v2.0.0), and XE274, XE342, XE400, XE484, XE176 (one-hour differences). Check the table before using either version for these.
-* 1949 plates XE464, XE468, XE471, XE472: I leave them unshifted because asteroids sit at the published date.
-
-Five plates are shifted on the hour angle alone because their VI/25 entries have typos (XE098, XE274, XE342, XE498), plus XE484, which an asteroid confirms. XE026 is marginal.
+Comparison with v2.0.0 `NEW_UT`:
+* On the calendar date, v2.0.0 shifts 471 plates by exactly +1 day, and this table shifts the same 471. The five disagreements are VI/25 date typos that v2.0.0 copies:
+  * XE098 and XE498: v2.0.0 moves them by a month; here they get +1 day.
+  * XE128: v2.0.0 has the wrong year; here it gets +1 day.
+  * XE217 and XE603: v2.0.0 has the wrong year; here they are left as published.
+* On the time of day, XE176, XE274, XE342, XE400 and XE484 differ by one hour.
+* Check the table before using either version for these ten plates.
 
 ## Effect on the published nuclear-test association
 
-Bruehl & Villarroel (2025, Sci Rep 15:34125) and Doherty (2026, arXiv:2604.00056) find more transients on days within one day of an atmospheric nuclear test. The authors' own daily file (`merged_validation_data_2.csv` in Doherty's public repo) uses the published dates: its daily transient counts equal counts rebuilt from the SVO list on all 2,718 days. Rerunning with the authors' own test-window flags (124 test days, 347 window days):
+Bruehl & Villarroel (2025, Sci Rep 15:34125) and Doherty (2026, arXiv:2604.00056) find more transients on days within one day of an atmospheric nuclear test. The authors' daily file (`merged_validation_data_2.csv` in Doherty's public repo) uses the published dates: its daily counts equal counts rebuilt from the SVO list on all 2,718 days. The table below reruns their tests with their own test list and window flags (124 test days, 347 window days), changing only the plate dates (`scripts/05_nuclear_rerun.py`, `results/nuclear_rerun_tests.csv`, `results/nuclear_rerun_sensitivity.csv`):
 
-| statistic | published | rerun, published dates | rerun, corrected dates (463 plates) | with Doherty's `NEW_UT` |
+| statistic | published | rerun, published dates | rerun, corrected UT dates (474 plates) | Doherty v2.0.0 `NEW_UT` |
 |---|---|---|---|---|
-| relative risk, window +-1 day (95% CI) | 1.45 (1.10-1.90) | 1.447 (1.10-1.90) | 1.21 (0.91-1.62) | 1.20 (0.90-1.61) |
-| chi-square p | 0.008 | 0.0084 | 0.20 | 0.23 |
-| Mann-Whitney p | 0.007 | 0.007 | 0.18 | 0.21 |
-| day-label shuffle p | 0.006 | 0.008 | 0.11 | 0.13 |
-| block shuffle 30/60/90 days p | .036/.034/.053 | .036/.037/.051 | .18/.17/.18 | .20/.19/.21 |
-| calendar-shift null p | not reported | 0.049 | 0.19 | 0.21 |
-| "1 day after a test": RR (p) | 1.68 (sig.) | 1.68 (0.010) | 1.13 (0.61) | 1.15 (0.57) |
-| "2 days after a test": RR (p) | n.s. | 1.14 (0.58) | 1.66 (0.011) | 1.69 (0.009) |
+| relative risk, window ±1 day (95% CI) | 1.45 (1.10–1.90) | 1.45 (1.10–1.90) | **1.20 (0.89–1.60)** | 1.20 (0.90–1.61) |
+| χ² p | 0.008 | 0.008 | **0.24** | 0.23 |
+| Mann–Whitney p | 0.007 | 0.007 | 0.22 | 0.21 |
+| day-label shuffle p | 0.006 | 0.008 | 0.14 | 0.13 |
+| block shuffle 30/60/90 days p | .036/.034/.053 | .036/.037/.051 | .20/.19/.20 | .20/.19/.21 |
+| calendar-shift null p | not reported | 0.049 | 0.21 | 0.21 |
+| "1 day after a test": RR (p) | 1.68 (sig.) | 1.68 (0.010) | 1.14 (0.58) | 1.15 (0.57) |
+| "2 days after a test": RR (p) | n.s. | 1.14 (0.58) | 1.68 (0.010) | 1.69 (0.009) |
 
-Reading it: the published numbers reproduce exactly, so the rerun is faithful to the authors' method. With corrected dates the main window test weakens (relative risk 1.45 to about 1.2, p from 0.008 to about 0.2 by the authors' own tests) and is no longer significant at the usual threshold. **It does not vanish and it is not explained away**: the confidence interval still contains the original relative risk of 1.45, the point estimate is still above 1, and the result depends on the date convention and on the null used. The best description is "fragile and not robust", not "absent". The excess that was at "1 day after" moves to "2 days after" (the same observing nights, relabelled); with five offsets tested one at p = 0.011 is weak evidence and no mechanism for a two-day lag has been proposed. Numbers: `results/nuclear_rerun_tests.csv`.
+The published numbers reproduce exactly. Our block-shuffle p-values are close to Doherty's reported values but not identical, because his block implementation is not public.
 
-### Sensitivity to the date convention and the null (window +-1 day; authors' flags)
+**Reading it.** On correct UT dates, the pre-specified ±1-day test is no longer significant (RR 1.20, CI 0.89–1.60, p ≈ 0.2). The published p = 0.008 does not survive the date correction: it depends on a one-day labelling choice that the paper did not specify. The evidence is much weaker, but it is not disproved. Some residual excess remains:
 
-Rows 1-3 are reproduced by `scripts/05_nuclear_rerun.py`. Rows 4-7 are from a second, independent check by a separate analysis run (provisional; its code is not in this repository, numbers in `results/nuclear_variants_independent_check.csv`). "Local-season null" compares the window with equally wide windows placed at other times of the same season (+-7, 15, 30 days), which respects the Moon/weather cycle better than a whole-calendar shift.
+* **Season-matched nulls.** These are stricter than the authors' tests. They compare the window with nearby days of the same season, which respects the Moon and weather cycle of the observing schedule. Corrected dates give p 0.03–0.09: window vs days 2–30 days from a test p 0.034, 2–15 days p 0.075, window shifted by 5–60 days p 0.088. The published dates give p 0.0002–0.009.
+* **A "+2 day" lag.** On corrected dates, "2 days after a test" gives RR 1.68, p 0.010. This is post hoc: it is one of 5–6 lags examined, and no mechanism for a two-day lag has been proposed. A window of [0, +2] days, chosen after seeing the lag profile, gives RR 1.38, χ² p 0.023, calendar-shift p 0.070.
+* **Local-night labelling.** Labelling every plate with its local evening ("night-of") date, which some will call the natural night label, gives RR 1.39, χ² p 0.02, calendar-shift p 0.07. A night-of date is not a UT date, and the published file mixes the two conventions.
 
-| date set | RR (95% CI) | chi-square p | calendar-shift p | local-season null p (+-15 d / +-30 d) |
+**Why a ±1-day window does not protect against a one-day error (the edge-day mechanism).** A tolerant window makes a statistic insensitive to timing errors only if the signal is spread across the window. Here the whole excess sits on one edge day, "+1 day after a test" (RR 1.68, while −1, 0 and +2 are 1.29, 1.37 and 1.14). Relabelling about 80% of observing nights by +1 day is equivalent to asking the old data about lags [−2, 0] instead of [−1, +1]. The +1 spike becomes a +2 spike, made of the same nights, and leaves the window. So p moves from 0.008 to about 0.2 under a one-day relabelling. That fragility is itself the main finding.
+
+**Robustness to ambiguous plates.** About 18 plates are ambiguous between methods. Leaving all of them unshifted gives RR 1.28, p 0.088. Assigning them at random (2,000 draws) gives p 0.08–0.24 (5–95%), never below 0.05.
+
+### Independent check
+
+An independent referee re-analysis built its own plate table, asteroid test and statistics from the SVO list, VI/25 and the authors' daily file, using separate code that is not in this repository. Its verdict was "survives with changes", and this README follows its requested wording. Its final numbers for every date convention and null are in `results/nuclear_variants_referee_check.csv`. They agree with `scripts/05_nuclear_rerun.py` where the two overlap (RR 1.195, χ² p 0.236 for 474 plates; season-matched and post-hoc values identical). Permutation p-values differ in the second decimal because of different random draws.
+
+| date set (window ±1 day) | RR (95% CI) | χ² p | calendar-shift p | season-matched p (2–15 d / 2–30 d / shift 5–60 d) |
 |---|---|---|---|---|
-| published (SVO) dates | 1.45 (1.10-1.90) | 0.008 | 0.049 | 0.0005 / 0.0002 |
-| corrected, 463 plates (this repo) | 1.21 (0.91-1.62) | 0.20 | 0.19 | 0.054 / 0.023 (independent run) |
-| Doherty `NEW_UT` | 1.20 (0.90-1.61) | 0.23 | 0.21 | 0.067 / 0.031 |
-| corrected, 474 plates (VI/25 date rule, independent run) | 1.20 (0.89-1.60) | 0.24 | 0.21 | 0.075 / 0.034 |
-| corrected, hour-angle-confirmed plates only (460) | 1.28 (0.97-1.69) | 0.088 | 0.13 | 0.021 / 0.007 |
-| consistent local-evening date for every plate ("night-of" convention) | 1.39 (1.05-1.83) | 0.022 | 0.070 | not given |
-| local start date (calendar date at Palomar at exposure start) | 1.16 (0.88-1.52) | 0.30 | 0.26 | not given |
+| published (SVO) dates | 1.45 (1.10–1.90) | 0.008 | 0.050 | 0.0005 / 0.0002 / 0.009 |
+| UT, night-date rule + asteroids (474 = this repo) | 1.20 (0.89–1.60) | 0.24 | 0.21 | 0.075 / 0.034 / 0.088 |
+| UT, Doherty v2.0.0 `NEW_UT` | 1.20 (0.90–1.61) | 0.23 | 0.21 | 0.067 / 0.031 / 0.071 |
+| UT, hour-angle-only set (460) | 1.28 (0.97–1.69) | 0.088 | 0.13 | 0.021 / 0.007 / 0.018 |
+| UT, 18 disputed plates unshifted (worst case) | 1.28 | 0.088 | 0.13 | – |
+| local evening ("night-of") date for every plate | 1.39 (1.05–1.83) | 0.022 | 0.070 | – |
+| local calendar date at exposure start | 1.16 (0.88–1.52) | 0.30 | 0.26 | – |
 
-So: depending on which corrected set and which null, the p-value ranges from about 0.007 to 0.3. Corrections weaken the association in every row, but under the local-season nulls and under the hour-angle-only set it stays nominally significant. A single "p after correction" would overstate how settled this is. A date convention in which the published "night-of" date is used consistently is itself a coherent choice (row 6) and gives a result close to the original; but a night-of date is not a UT date, so it is not what the papers state they used.
+### Negative-binomial model (Doherty 2026)
 
-Negative-binomial model (`results/nuclear_rerun_nb.csv`): Doherty reports an incidence rate ratio of 1.80. With statsmodels' default dispersion (alpha fixed at 1) and the covariates in the authors' file I get 2.08 on the published dates, not 1.80, so I do not reproduce his exact number (his analysis code is not public). With corrected dates the same model gives 1.48 (1.31-1.67): still above 1 and nominally significant if alpha is fixed at 1. The data are extremely overdispersed (fitted alpha about 54); with alpha estimated the effect is p = 0.059 on the published dates and p = 0.33 corrected. The cloud-cover column in the authors' file looks like a smoothed proxy (a monthly mean plus small noise); in the independent run, replacing it with the real San Diego cloud series that sits in the same repository gives p = 0.023 on the published dates (alpha estimated) and p = 0.32 corrected. A calendar-shift null for the alpha = 1 model gives p = 0.040 (published) and 0.14 (corrected). The "sunlit-only" model: using his stated rule (within 8.5 degrees of the geocentric antisolar point) only 450 of 107,875 transients are in the shadow (349 with corrected dates) and dropping them changes nothing (2.08 vs 2.08), so I cannot reproduce his reported 3.98 and do not know what was done there.
+Results are in `results/nuclear_rerun_nb.csv`.
 
-Important caveat that applies to every version: "at least one transient on a day" is almost the same as "POSS-I observed that night", because every plate has transients. These tests mostly ask whether Palomar's observing nights, which follow the Moon and the weather, line up with test dates. Even with the published dates the calendar-shift null gives only p = 0.049.
+* **The NB confidence interval.** Doherty reports IRR 1.80 (1.60–2.03). Its width is consistent with a dispersion fixed at 1, which is the statsmodels GLM default. The fitted dispersion is about 54, so a dispersion of 1 understates the uncertainty. With his covariates and the dispersion fixed at 1, I get 2.08 (1.85–2.34) on the published dates, not 1.80. His analysis code is not public.
+* **Corrected dates.** With the dispersion estimated, corrected dates give p ≈ 0.3: p 0.32 with the file's cloud column, and p 0.33 with the NOAA series.
+* **Cloud covariate.** The `cloud_cover_estimate` column in the daily file appears to be synthetic: it equals a monthly seasonal mean plus small random noise. Doherty's repository also holds the real NOAA San Diego daily series. With the real series and the dispersion estimated, the original dates give p 0.023. On corrected dates the result is about 0.32 with either series. The estimated-dispersion p on the original dates swings with the choice of covariates (with no covariates it is 0.31), so I do not quote a single value for it.
+* **The "sunlit-only" model.** I could not reproduce the sunlit-only IRR of 3.98 from the stated rule. Only about 450 of 107,875 transients lie within 8.5° of the geocentric antisolar point (349 with corrected dates), and dropping them leaves the IRR unchanged (2.08). I would welcome a correction if I have misread the method.
 
-Run: `python scripts/01_download_public_data.py --positions` then `python scripts/02_hour_angle_check.py`, `04_build_corrected_table.py`, `05_nuclear_rerun.py` (a few minutes).
+**Caveat for every version.** "At least one transient on a day" is almost the same as "POSS-I observed that night", because every plate has transients. These tests mostly ask whether Palomar's observing nights, which follow the Moon and the weather, line up with test dates.
 
-## Earth shadow and geostationary belt: nulls
+To run: `python scripts/01_download_public_data.py --positions`, then `scripts/02_hour_angle_check.py`, `04_build_corrected_table.py` and `05_nuclear_rerun.py` (about a minute after the downloads).
 
-* **Earth shadow** (`scripts/06_shadow_test.py`, `results/shadow_test.csv`). Something sunlit at geostationary distance (42,164 km) should be invisible inside Earth's umbra. Count transients whose line of sight crosses the umbra at that distance and compare with the same plate patterns rotated about the plate centre (5,000 rotations). Published dates: 427 observed vs 422 +- 30 expected (no deficit). Corrected dates: 310 vs 329 +- 31 (ratio 0.94, one-sided p = 0.36). No significant deficit either way. The date fix changes which plates are in the shadow (for example XE415 goes from 186 to 126 transients) but not the conclusion. Only 7-9 plates touch the umbra at this distance, so the test is weak: it could only see a deficit of roughly 20% or more. Altitude and radius variants from the earlier exploration (`results/shadow_exploration/`) are all p = 0.08 to 0.46.
-* **Geostationary belt** (`docs/belt_pilot.md`, `results/belt_pilot/`). No published VASCO list reaches the belt (declination about -5.2 degrees from Palomar; the lists stop 2 degrees north). I built my own candidate lists from the public DSS scans of 8 belt plates and 5 control plates. No excess of candidates along the belt (ratios 0.92-1.07, p 0.18-0.87 at cleanliness levels resembling real VASCO transients), no excess of aligned pairs, and no shadow deficit on the one plate that is 86% inside the shadow. One marginal p = 0.03 in the dirtiest candidate level, among about 30 comparisons, spread evenly along the strip. This is a small test (8 of 60 belt plates) with candidate lists about 4x denser than VASCO's. The code in `reference/belt_pilot/` is the analysis as it was run; it is not a one-command reproduction (it needs about 330 MB of intermediate tables and many DSS/Gaia/Pan-STARRS downloads).
-* **First orbital-signature pilot** (`docs/pilot1.md`): same-object links across plates, favoured hour angles, and exposure-aware rates around test dates. All null against fair nulls. The nuclear rate-ratio result was rerun with corrected dates and is unchanged (same day: 1.10, p 0.37 published; 1.15, p 0.30 corrected; +-1 day: 1.02 both).
+## Method note (low power): Earth shadow and geostationary belt
+
+* **Earth shadow** (`scripts/06_shadow_test.py`, `results/shadow_test.csv`; variants in `results/shadow_exploration/`). Our own implementation finds no significant umbra deficit with either set of times. It is not a reproduction of the published method, and it says nothing about Villarroel et al.'s shadow claim. It finds no deficit even with the original times: 427 transients in the umbra vs about 445 ± 43 expected, p 0.38. It also rests on only 7–9 plates, including two that were disputed, so it is low power.
+* **Geostationary belt** (`results/belt_pilot/`, code in `reference/belt_pilot/`). No published VASCO list reaches the belt. I built candidate lists from DSS scans of 8 belt plates and 5 control plates and found no excess along the belt. This is a small exploratory pilot, not a one-command reproduction.
+* **Earlier orbital-signature pilot** (`results/pilot1/`, code in `reference/pilot1_orbital_signatures/`): exploratory, with null results.
 
 ## What is NOT claimed
 
-* Not claimed: that the VASCO transients are or are not real, or are or are not related to nuclear tests, satellites or anything else. The only claim is about the date labels and about how the published statistics depend on them.
-* Not claimed: that the authors of the original papers made a careless error. The date convention is not documented in the DSS header, and the SVO list inherited it.
-* Not claimed: that nuclear-test dates are unrelated to the transients, or that the association is explained away. Corrected dates weaken it and make it fragile (it depends on the date convention and the null), but the relative risk stays above 1 with a wide interval.
-* The hour-angle test uses the VI/25 log as a proxy for the original logbooks. If those hour angles had been computed from the dates by the compilers the test would be circular; that is why the asteroid test matters. Both agree.
-* The asteroid tests cover 16 plate/asteroid pairs by one method and about 15 by another, not all plates. Most plates rest on the hour angle alone.
-* 10 plates where Doherty's v2.0.0 shifts and I do not remain undecided; 1953 is unexplained; VI/25 has typos on several plates (listed in the table).
-* The Moon-phase check was inconclusive and is not used (`reference/datecheck_exploratory/`).
-* Shadow and belt nulls are low power.
-* Not peer reviewed; AI-assisted.
+* That the VASCO transients are or are not real, or are or are not related to nuclear tests, satellites or anything else. The only claims are about the date labels and about how the published statistics depend on them.
+* That the association has been disproved or explained away. Corrected dates make it much weaker and fragile, and a residual excess remains under some nulls.
+* That the original authors made a careless error. The date convention is not documented in the DSS header, and the SVO list inherited it.
+* That the one-day offset was first found here. Doherty's v2.0.0 correction came first.
+* Asteroid evidence covers 23 SVO plates. The others rest on the VI/25 night-date rule, which the asteroids support without exception so far.
+* Not peer reviewed. AI-assisted, with the conclusions reviewed by me.
 
 ## Data and code layout
 
 | path | what |
 |---|---|
-| `data/plate_times_corrected.csv` | the corrected time for each of 635 plates, with evidence |
-| `data/asteroid_checks.csv` | asteroid tests (two methods), including plates not shifted |
-| `scripts/01_download_public_data.py` | downloads VI/25, SVO per-plate times (and positions with `--positions`), Doherty's two files (pinned commit) into `downloads/` (git-ignored) |
-| `scripts/02_hour_angle_check.py` | hour-angle residuals -> `results/hour_angle_check.csv` |
+| `data/plate_times_corrected.csv` | the corrected time for each of the 635 plates, with evidence |
+| `data/asteroid_checks.csv` | asteroid tests (methods A, B and C), including plates not shifted and inconclusive cases |
+| `scripts/01_download_public_data.py` | downloads VI/25, SVO per-plate times (positions with `--positions`) and Doherty's files (pinned commit) into `downloads/` (git-ignored) |
+| `scripts/02_hour_angle_check.py` | hour-angle residuals → `results/hour_angle_check.csv` |
 | `scripts/03_asteroid_check.py` | one-plate, one-asteroid check |
 | `scripts/04_build_corrected_table.py` | builds `data/plate_times_corrected.csv` |
-| `scripts/05_nuclear_rerun.py` | nuclear-window reruns -> `results/nuclear_rerun_*.csv` |
-| `scripts/06_shadow_test.py` | Earth-shadow test -> `results/shadow_test*.csv` |
-| `results/` | all tables; `pilot1/`, `belt_pilot/`, `shadow_exploration/` are earlier runs |
+| `scripts/05_nuclear_rerun.py` | nuclear-window reruns → `results/nuclear_rerun_*.csv` |
+| `scripts/06_shadow_test.py` | Earth-shadow method note → `results/shadow_test*.csv` |
+| `results/nuclear_variants_referee_check.csv` | the independent referee's final numbers |
+| `results/pilot1/`, `results/belt_pilot/`, `results/shadow_exploration/` | earlier exploratory runs |
 | `reference/` | analysis code as it was run for the earlier pilots (machine-specific paths replaced by `./work`; not one-command reproducible) |
 
-Third-party data are not redistributed. Sources: SVO `vanish-bruehl26` (https://svocats.cab.inta-csic.es/vanish-bruehl26/), VizieR VI/25 (Palomar plate data), STScI Digitized Sky Survey (cutouts), JPL Horizons, and Doherty's `VASCO-ML` repository at a pinned commit. Please follow each source's terms and acknowledgement requests.
+Third-party data are not redistributed. Sources:
+* SVO `vanish-bruehl26` (https://svocats.cab.inta-csic.es/vanish-bruehl26/)
+* VizieR VI/25 (Palomar plate data)
+* STScI Digitized Sky Survey (cutouts)
+* JPL Horizons and `sb_ident`
+* Doherty's `VASCO-ML` repository, at a pinned commit
 
-Python 3.10+ with the packages in `requirements.txt`. The nuclear and shadow scripts take minutes; the downloads take about ten minutes. Results were generated 2026-12-19. Small differences in the shadow null from run to run (random rotations) are expected; the published/corrected observed counts (427 / 310) are exact.
+Please follow each source's terms and acknowledgement requests. Requires Python 3.10+ with the packages in `requirements.txt`. Results were generated on 2026-12-19.
+
+## Related work
+
+* Bruehl & Villarroel 2025, Sci Rep 15:34125 (nuclear-test association)
+* Doherty 2026, arXiv:2604.00056, and `VASCO-ML` v2.0.0 (corrected times)
+* Watters et al. 2026, arXiv:2601.21946
+* Villarroel et al. 2026 (response), arXiv:2602.15171
 
 ## Cite
 
@@ -127,4 +179,4 @@ See `CITATION.cff`. Please also cite the SVO archive, the VASCO papers whose dat
 
 ## Contact
 
-Open an issue on this repository.
+Open an issue on this repository, or email nicholascraighernandez@gmail.com.

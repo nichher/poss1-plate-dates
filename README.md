@@ -128,7 +128,7 @@ To run: `python scripts/01_download_public_data.py --positions`, then `scripts/0
 
 ## Method note (low power): Earth shadow and geostationary belt
 
-* **Earth shadow** (`scripts/06_shadow_test.py`, `results/shadow_test.csv`; variants in `results/shadow_exploration/`). Our own implementation finds no significant umbra deficit with either set of times. It is not a reproduction of the published method, and it says nothing about Villarroel et al.'s shadow claim. It finds no deficit even with the original times: 427 transients in the umbra vs about 445 ± 43 expected, p 0.38. It also rests on only 7–9 plates, including two that were disputed, so it is low power.
+* **Earth shadow** (`scripts/06_shadow_test.py`, `results/shadow_test.csv`; variants in `results/shadow_exploration/`). Our rotation null keeps each plate's transient count fixed, so it tests only for a deficit *within* plates (fewer transients in the shadowed part of a plate than elsewhere on it). It cannot detect plate-wide suppression, which the published test also measures (thanks to B. Villarroel for pointing this out). It finds no within-plate deficit with either set of times (427 vs ~422–445 expected, original times; 310 vs 329, corrected). The pooled test of Villarroel et al. (2025), run on the same list, gives a ~40% deficit with either set of times (31–47%; 7.6σ with Poisson errors at the original start times, matching theirs). Resampling plates instead of transients gives 1.0–1.6σ, because only 5–8 plates touch the umbra. Most of the pooled deficit comes from two plates with about a dozen transients each (XE472, XE532). See `results/shadow_recheck/` (write-up, tables, code, and notes on the related literature).
 * **Geostationary belt.** The 8-plate pilot that was here has been superseded by the 60-plate test in "Geostationary-belt test (60 plates)" below; its files were removed (they remain in the git history).
 * **Earlier orbital-signature pilot** (`results/pilot1/`, code in `reference/pilot1_orbital_signatures/`): exploratory, with null results.
 
@@ -192,7 +192,7 @@ Doherty's `VASCO-ML` repository (README and `STATISTICAL_METHODS.md`, pinned com
 
 Added 2026-12-20. This replaces the 8-plate pilot that was described in an earlier version of this README. Code in `scripts/belt/`, results in `results/belt/`. It is a test on independent candidate lists built from the DSS scans, not on the VASCO/SVO list.
 
-**Short version.** There is no sign of a population of flashes in the geostationary (GEO) belt on the 52 testable belt plates. In the narrow strip where a stationary object would have to appear (±0.05° about the belt), the two fair tests give 0.90–1.04 of the expected count, with p (for an excess) of 0.53–0.96 at the four clean candidate levels. There is no excess of candidate pairs lined up along the belt, and no deficit of candidates where the belt lies in Earth's shadow. Along the way we found a plate-frame effect that makes a simple rotation null give false "belt" excesses of 4–15%.
+**Short version.** There is no sign of a population of flashes in the geostationary (GEO) belt on the 52 testable belt plates. In the narrow strip where a stationary object would have to appear (±0.05° about the belt), the two fair tests give 0.90–1.04 of the expected count, with p (for an excess) of 0.53–0.96 at the four clean candidate levels. There is no excess of candidate pairs lined up along the belt, and no within-plate shadow deficit on the four plates where the belt is shadowed (a pooled-control version gives no deficit either, but rests on 2–3 plates). Along the way we found a plate-frame effect that makes a simple rotation null give false "belt" excesses of 4–15%.
 
 ### Why the belt, and prior work
 
@@ -240,7 +240,7 @@ Added 2026-12-20. This replaces the 8-plate pilot that was described in an earli
 
 **(b) No excess of pairs aligned along the belt** (`b8_pairs_profile.py`, `results_pairs_conditional.csv`). Pairs of candidates inside the strip whose belt offsets agree within 3″, against the number expected for uniformly placed candidates given each plate's strip count. The four clean levels give 0.90–1.33 of expected at ±0.05°, ±0.15° and ±0.5°. The lowest p is 0.07 (`vasco_like`, ±0.05°: 33 pairs vs 24.9); all others have p ≥ 0.37. The `loose` level shows a 2–4% excess (p ≤ 0.0001 in the wider bands), as expected from line-like scratches and emulsion streaks. The unconditional pair counts in `results_band.csv` are inflated by the plate-frame effect and should not be used.
 
-**(c) No Earth-shadow deficit** (`b4_rotation_tests.py`, `results_shadow_belt.csv`). Four belt plates have part of the belt inside Earth's shadow at GEO distance. Candidates are kept fixed and the shadow mask is rotated about the plate centre (500 rotations).
+**(c) No within-plate Earth-shadow deficit** (`b4_rotation_tests.py`, `results_shadow_belt.csv`). Four belt plates have part of the belt inside Earth's shadow at GEO distance. Candidates are kept fixed and the shadow mask is rotated about the plate centre (500 rotations).
 
 | plate | share of candidates in shadow | in shadow, observed / expected | p (deficit), all levels |
 |---|---|---|---|
@@ -249,6 +249,8 @@ Added 2026-12-20. This replaces the 8-plate pilot that was described in an earli
 | XE671, XE674 | 1–3% | small counts | 0.22–0.99 |
 
 XE701 is almost entirely in shadow, yet its candidate counts are ordinary: `vasco_like` 380 (65th percentile of the 52 belt plates), `vasco_like_noblue` 215 (71st percentile). Glints of sunlight would be missing on this plate; they are not. With only one strongly shadowed plate, this part of the test is weak.
+
+This rotation test cannot see suppression across a whole plate. The plate-level check is XE701's count (65th–71st percentile); a pooled-control comparison over the 52 plates gives a shadow/control ratio of 1.09–1.32 (no deficit), but it is carried by 2–3 plates (`results/shadow_recheck/pooled_shadow_belt.csv`).
 
 ### Methods caution: the plate-frame strip
 
@@ -305,6 +307,7 @@ The candidate tables themselves (`results/belt/candidates.csv.gz`, 305,147 rows:
 | `scripts/04_build_corrected_table.py` | builds `data/plate_times_corrected.csv` |
 | `scripts/05_nuclear_rerun.py` | nuclear-window reruns → `results/nuclear_rerun_*.csv` |
 | `scripts/06_shadow_test.py` | Earth-shadow method note → `results/shadow_test*.csv` |
+| `scripts/shadow_recheck/` | pooled-control Earth-shadow recheck → `results/shadow_recheck/` |
 | `results/nuclear_variants_referee_check.csv` | the independent referee's final numbers |
 | `scripts/07_fetch_dss_headers.py` | DSS header keywords per plate → `downloads/dss_headers/` (git-ignored) |
 | `scripts/08`–`13` | "Further patterns" section: schedule-only test, convention blocks, strict-date trace, concentration, plate properties, Kp/year |

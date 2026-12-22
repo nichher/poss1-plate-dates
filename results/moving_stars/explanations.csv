@@ -1,0 +1,6 @@
+explanation,stars,in_list
+no correction at all (every star here should survive),35630,3
+"radius too small (long movers, any direction)",538,1
+"wrong Gaia epoch, 2000 for 2016",259,1
+cos(Dec) applied twice,525,1
+missing cos(Dec) in RA,2625,1141

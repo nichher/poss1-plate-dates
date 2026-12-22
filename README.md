@@ -192,6 +192,8 @@ Doherty's `VASCO-ML` repository (README and `STATISTICAL_METHODS.md`, pinned com
 
 Added 2026-12-20. This replaces the 8-plate pilot that was described in an earlier version of this README. Code in `scripts/belt/`, results in `results/belt/`. It is a test on independent candidate lists built from the DSS scans, not on the VASCO/SVO list.
 
+> **Correction, 2026-12-21.** The candidate lists below contain ordinary stars that moved more than 5″ since the 1950s (7–51% of each level). With them removed, no conclusion changes. New numbers: "Correction" at the end of this section.
+
 **Short version.** There is no sign of a population of flashes in the geostationary (GEO) belt on the 52 testable belt plates. In the narrow strip where a stationary object would have to appear (±0.05° about the belt), the two fair tests give 0.90–1.04 of the expected count, with p (for an excess) of 0.53–0.96 at the four clean candidate levels. There is no excess of candidate pairs lined up along the belt, and no within-plate shadow deficit on the four plates where the belt is shadowed (a pooled-control version gives no deficit either, but rests on 2–3 plates). Along the way we found a plate-frame effect that makes a simple rotation null give false "belt" excesses of 4–15%.
 
 ### Why the belt, and prior work
@@ -214,7 +216,7 @@ Added 2026-12-20. This replaces the 8-plate pilot that was described in an earli
   | `vasco_like` | + S/N ≥ 25, FWHM 2–6 px | 17,314 |
   | `vasco_like_noblue` | + nothing on the same-night POSS-I blue plate within 5″ (one exposure only, like VASCO's transients) | 9,216 |
 
-* **Check against VASCO** (`b9_validate_xe615.py`, `results/belt/validation_xe615.csv`). On control plate XE615, 121 of the 127 SVO transients inside the disc have one of our `loose` candidates within 3″ (95%). The clean levels keep 62–73% of them (`vasco_like_noblue` 79, 62%). Our clean lists are 3–5 times denser than VASCO's on this plate, because we did not repeat their SuperCOSMOS comparison and visual vetting. Most of our extra candidates are presumably plate defects. That lowers sensitivity, but it does not bias the matched tests below.
+* **Check against VASCO** (`b9_validate_xe615.py`, `results/belt/validation_xe615.csv`). On control plate XE615, 121 of the 127 SVO transients inside the disc have one of our `loose` candidates within 3″ (95%). The clean levels keep 62–73% of them (`vasco_like_noblue` 79, 62%). Our clean lists are 3–5 times denser than VASCO's on this plate, because we did not repeat their SuperCOSMOS comparison and visual vetting. Many of our extra candidates are stars that moved since the 1950s (half of the `vasco_like` level); the rest are presumably plate defects (see the correction at the end of this section). That lowers sensitivity, but it does not bias the matched tests below.
 * **Belt geometry.** For each candidate, Δ = Dec (of date) − Dec of the belt at the candidate's hour angle at mid-exposure (topocentric, Palomar). The plates were taken within about 20° of the meridian, where the belt is nearly flat, so the unknown time of a flash within the exposure moves the computed belt by less than 0.03° (typically under 0.01°).
 * **Times: corrected UT dates.** The belt test uses the corrected times of this repository: UT start = VI/25 night date + 1 day, at the local start time + 8 h (see "The rule used"). A one-day error would move the computed belt by less than 0.005°, but it would move the Earth-shadow position by about 1°. The DSS header dates of these plates follow the same pattern as in the main analysis: 52 of the 72 plates carry a date one day before the corrected UT date, 19 (from 1953 and 1957) carry the UT date, and one (XE666) has a wrong year. Known asteroids confirm the dates: in our first run, 29 cases had a numbered asteroid (1–1500, JPL Horizons) predicted inside one of 13 of these plates at both dates. In 21 of them one of our detections lies within 2″ of the prediction at the corrected time (on 10 plates, 6 of them belt plates); in none of them at one day earlier (`results/belt/asteroid_timecheck.csv`; the Horizons query script of that run is not part of this release). Compared with the times used in our first, local run (date chosen from the logged hour angle), one analysed belt plate (XE683) and two controls (XE584, XE587) moved by one day; XE584 is asteroid-confirmed in the main analysis.
 
@@ -284,6 +286,102 @@ The candidate tables themselves (`results/belt/candidates.csv.gz`, 305,147 rows:
 * Only XE701 tests the Earth shadow strongly.
 * The test covers stationary or nearly stationary orbits (inclination ≲ 0.4°), not geosynchronous orbits in general.
 * Third-party data (DSS scans, Gaia DR3, Pan-STARRS1, AllWISE, VizieR VI/25, JPL Horizons) are downloaded by the scripts and not redistributed. The committed tables contain only our own measurements.
+
+### Correction (2026-12-21): moved stars in the candidate lists
+
+**What was wrong.** We matched candidates to Gaia and Pan-STARRS at today's star positions. A star that has moved more than 5″ since the 1950s therefore counted as "unmatched". Many of our candidates were such stars. Moving Gaia stars (proper motion above 20 mas/yr, G < 20.5) back to each plate's date finds them:
+
+| level | candidates on the 52 belt plates | moved stars | per plate, median (range) | control: motions reversed |
+|---|---|---|---|---|
+| `loose` | 225,857 | 7.1% | 6% (2–26) | 0.1% |
+| `strict` | 50,686 | 25% | 25% (10–59) | 0.0% |
+| `strict_ir` | 47,094 | 23% | 22% (9–57) | 0.0% |
+| `vasco_like` | 17,314 | **51%** | 51% (25–82) | 0.0% |
+| `vasco_like_noblue` | 9,216 | 10% | 9% (2–56) | 0.0% |
+
+The blue-plate check had already removed most of them from the last level. We had described the extra candidates as "presumably plate defects". For `vasco_like`, half were stars.
+
+**What changes.** We removed these stars and reran every step with nothing else altered. **No conclusion changes.**
+
+| test | level | before | after |
+|---|---|---|---|
+| belt strip ±0.05°, sideband | `strict` | 0.94 (p 0.96) | 0.91 (p 0.99) |
+| | `vasco_like` | 0.97 (p 0.69) | 0.90 (p 0.90) |
+| | `vasco_like_noblue` | 0.90 (p 0.91) | 0.89 (p 0.93) |
+| belt strip ±0.05°, matched position | `strict` | 0.99 (p 0.58) | 0.98 (p 0.64) |
+| | `vasco_like` | 0.99 (p 0.54) | 1.02 (p 0.40) |
+| | `vasco_like_noblue` | 0.99 (p 0.53) | 1.01 (p 0.45) |
+| aligned pairs ±0.05° | `vasco_like` | 33 vs 24.9 (p 0.07) | 7 vs 6.8 (p 0.53) |
+| | `vasco_like_noblue` | 8 vs 7.3 (p 0.45) | 6 vs 6.1 (p 0.57) |
+| within-plate shadow, XE701 | `vasco_like` | 328 vs 332.2 (p 0.33) | 159 vs 165.3 (p 0.28) |
+| pooled shadow/control ratio | five levels | 1.11–1.32 | 1.04–1.16 |
+
+* The one low pair p-value (0.07) was produced by stars.
+* The sideband test is now more sensitive for `vasco_like`: it would detect 24.5 extra candidates (0.8 per deg²) instead of 32.1 (1.1 per deg²).
+* XE701 still has ordinary counts: `vasco_like` 191 (65th percentile), `vasco_like_noblue` 189 (69th).
+* The broad plate-frame strip is still there and is slightly stronger (for `vasco_like` on the central plates, a median 1.22 times the rotation null, was 1.11). It is not caused by stars. Because of it, the ±0.15° matched test now shows an excess for `vasco_like` as well (1.14, p 0.007; was 1.04, p 0.14). As before, that excess is absent in the ±0.05° strip and against the local sidebands (1.02, p 0.31).
+* The mild `strict` deficit in the ±0.05° sideband test is a little stronger (one-sided p 0.01 for a deficit, was 0.04). The matched test does not show it, and we do not interpret it.
+
+Files: `results/belt_moved_stars_removed/` (side-by-side tables `side_by_side_*.csv`, cleaned candidates, per-plate fractions). Code: `scripts/belt/b3b_remove_moved_stars.py`, then steps 4–8 unchanged. The pooled numbers use the corrected dates.
+
+## Moved stars in the public transient list (added 2026-12-21, post hoc)
+
+**Short version.** At least 2.5% of the 107,875 entries in the SVO list `vanish-bruehl26` are ordinary stars that have moved since the 1950s. They are concentrated at high declination: about 22% of the entries above Dec 75°, and 9 of 58,446 below Dec 30°. The pattern strongly suggests that the cos(Dec) factor was left out of the right-ascension part of the proper-motion correction. We infer this from the list alone and found no public code for that step, so it is not proven. The machine-learning cut of Bruehl et al. (2026) removes most of these stars. Removing all of them changes no conclusion here.
+
+**How it was measured** (`python -I scripts/moving_stars/run_moving_stars.py`, about 15 minutes; tables in `results/moving_stars/`). Gaia DR3 stars with proper motion above 45 mas/yr and G < 20.5 were moved back to each plate's date and matched to the list.
+
+| match radius | entries matched | proper motions reversed | list shifted by 40″ | net share (95%, plate bootstrap) |
+|---|---|---|---|---|
+| 2″ | 2,556 | 3 | 10 | 2.37% (1.90–2.89) |
+| **3″** | **2,695** | **7** | **20** | **2.49% (1.98–3.08)** |
+| 5″ | 2,749 | 27 | 54 | 2.52% (2.06–3.09) |
+
+* **By declination.** Dec 30–45°: 0.7%. 45–55°: 3.1%. 55–65°: 5.3%. 65–75°: 13%. Above 75°: 22%. On a few plates it is a third to a half (XE006, XE020).
+* **Second catalogue.** Of 60 flagged entries drawn at random at Dec > 55°, 56 also match a moving star in PPMXL, a catalogue made without Gaia. Of 60 unflagged entries, 8 do. UCAC4, which stops near magnitude 16, gives 29 and 1.
+* **Older lists.** The same stars are in the original lists: 78 of the 5,399 entries of Solano et al. (2022) (12% above Dec 55°), and 1,757 of the 171,753 in `vanish-neowise`. So the cause predates `vanish-bruehl26`.
+
+**Why it looks like cos(Dec).** If right ascension is corrected without that factor, the star is misplaced by |RA motion| × (1 − cos Dec). Taking Gaia stars of G 13.5–17.5 that moved more than 6″, on plates at Dec > 30°:
+
+| error such a mistake would leave | stars | in the list |
+|---|---|---|
+| under 4″ | 35,630 | 3 (0.01%) |
+| 4.5–5″ | 1,258 | 5% |
+| 5–5.5″ | 935 | 20% |
+| over 6″ | 2,625 | 43% |
+
+The step sits at the list's own 5″ match radius. Other explanations fail on the same stars. With no correction at all, a radius that is too small, a wrong Gaia epoch (2000 for 2016) or cos(Dec) applied twice, stars should also survive where the table shows almost none (`explanations.csv`).
+
+**With the total motion held fixed** (`stratified_check.py`, separate code; `stratified_by_dec.csv`, `stratified_controls.csv`). Among stars that all moved 12–20″, the same step appears in each declination band:
+
+| predicted error | Dec 45–60° | Dec 60–75° | Dec above 75° |
+|---|---|---|---|
+| under 4.5″ | 0 of 1,091 | 0 of 421 | 0 of 112 |
+| 4.5–5″ | 4% | 6% | 1 of 9 |
+| 5–6″ | 29% | 32% | 6 of 20 |
+| 6–8″ | 46% | 44% | 57% |
+
+Two controls show no step: putting the factor on the Dec motion instead, and shuffling the RA motions between stars. Of 2,309 stars with an RA error under 3″ for which the factor on the Dec motion would give more than 5″, none is in the list.
+
+**The ML probability helps.** The median probability of the moved stars is 0.16, against 0.31 for the rest. A cut at 0.5 keeps 13% of them (33% of the others), and a cut at 0.7 keeps 4.5% (18%). What remains of the list then contains 1.0% and 0.7% moved stars instead of 2.5%. This is to the credit of the authors' classifier.
+
+**Effect on the results in this repository** (`shadow_rerun.csv`; `scripts/moving_stars/rerun_round3.py`):
+
+| result | full list | without the 2,695 |
+|---|---|---|
+| ±1-day nuclear window, corrected dates, RR (95% CI) | 1.20 (0.89–1.60), p 0.24 | unchanged |
+| probability-weighted nuclear test, published dates, ratio | 1.84, p 0.025 | 1.83, p 0.026 |
+| same, corrected dates | 1.54, p 0.087 | 1.53, p 0.091 |
+| shadow ratio at GEO, all plates | 0.58, swap p 0.16 | 0.59, p 0.18 |
+| shadow ratio in RA 100–250°, Dec > 3°: 15,000 km | 0.53, p 0.002 | 0.55, p 0.005 |
+| same, 20,200 km | 0.41, p 0.002 | 0.42, p 0.004 |
+| same, GEO | 0.50, p 0.066 | 0.52, p 0.087 |
+| same, planned test over all 18 altitudes | p 0.12 | p 0.16 |
+
+The daily test does not move because it only asks whether a day has any transient. None of the five GEO umbra plates contains a moved star.
+
+**Prior work.** Watters et al. (arXiv:2601.21946, §3.3.2) already noted that 12 of 540 entries they inspected in the Solano et al. list look like stars with large proper motion. Solano et al. removed high-proper-motion stars both by the Gaia correction and by a later check, and Bruehl et al. describe such stars as removed. We found no earlier report of the declination pattern or of a possible cause.
+
+**Limits.** Stars slower than 45 mas/yr or fainter than G 20.5 were not tested, so 2.5% is a lower limit. The test says nothing about the other 97.5% of the list.
 
 ## What is NOT claimed
 

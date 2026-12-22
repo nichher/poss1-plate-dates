@@ -327,7 +327,7 @@ Files: `results/belt_moved_stars_removed/` (side-by-side tables `side_by_side_*.
 
 ## Two glass copies compared (added 2026-12-22, preregistered tests)
 
-The two public scans of the red plates come from different glass copies. About 82% of the list's marks (ordinary stars removed) are on both copies and about 17% on only one, so those 17% are flaws of a copy. A mark on both is still not proof of light from the sky, because both copies share one intermediate positive. The both-copy marks show no dip in Earth's shadow (ratio 1.52, p = 0.99 for a deficit) and no rise at nuclear-test dates (0.97, p = 0.59; inconclusive by the rule set beforehand). Plan: [`prereg/second_copy/`](prereg/second_copy/). Results: [`results/second_copy/`](results/second_copy/).
+The two public scans of the red plates come from different glass copies. About 82% of the list's marks (ordinary stars removed) are on both copies and about 17% on only one. Those 17% look like flaws of one copy, though a small share of real marks lost in copying cannot be ruled out. A mark on both is still not proof of light from the sky, because both copies share one intermediate positive. Relative to one-copy marks, the both-copy marks show no dip in Earth's shadow (ratio 1.52, p = 0.99 for a deficit) and no rise at nuclear-test dates (0.97, p = 0.59; inconclusive by the rule set beforehand). Both-copy marks counted alone agree: shadow 1.19 (p = 0.82), test dates 1.09 after adjustment (p about 0.2; post hoc). Plan: [`prereg/second_copy/`](prereg/second_copy/). Results: [`results/second_copy/`](results/second_copy/).
 
 ## Misplaced ordinary stars in the public list (added 2026-12-22, post hoc)
 

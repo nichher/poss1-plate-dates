@@ -1,16 +1,19 @@
 # Are the marks on both glass copies? (added 2026-12-22)
 
-The STScI (DSS) and SuperCOSMOS scans of the POSS-I red plates were made from two different glass copies. A mark on only one copy was not on the original plate.
+The STScI (DSS) and SuperCOSMOS scans of the POSS-I red plates were made from two different glass copies. A mark on only one copy most likely was not on the original plate.
 
 1. **About 82 of every 100 marks on the public list are on both copies** (81-84), after removing known ordinary stars.
-2. **About 17 of every 100 are on one copy only.** They are flaws, dust or scan errors of that copy, not light from the sky.
+2. **About 17 of every 100 are on one copy only.** In a pixel check of 373 of them, 356 (95%) show nothing on the second copy, where a typical mark should have stood out at about 31 sigma. That is what flaws, dust or scan errors of one copy look like. A small share of real marks lost in copying cannot be ruled out.
 3. **"On both copies" is not proof of light from the sky.** Both copies come from one shared intermediate positive, so a flaw there shows on both.
 4. **A figure of about 40% unconfirmed (49,139 of 122,820 rows) is mostly missing coverage.** The second scan stops short of the plate edge. Where it covers, about 19% are unconfirmed.
-5. **Marks on both copies do not show the claimed dip in Earth's shadow or the claimed rise at nuclear-test dates** (preregistered, run once). The date result is inconclusive by the rule set beforehand.
+5. **We find no dip in Earth's shadow and no significant rise at nuclear-test dates for marks on both copies.** The preregistered test compares both-copy with one-copy marks. A follow-up on both-copy counts alone, added after an outside review, agrees (section 5b). The date result is inconclusive, not a disproof.
+6. **The list's machine-learning probability hardly predicts whether a mark is on both copies:** 80-85% in every tenth, 85% in the highest and 84% in the lowest.
 
 **[post hoc]** marks what was decided after seeing data. The work was done with AI assistance (Claude) and is not peer reviewed.
 
 ## 1. Result
+
+Counts: 99,763 clean rows = 98,549 covered by the second scan (81,332 on both copies, 17,217 on one) + 1,214 not covered. The raw share is 82.5%; 82.4% is after removing chance matches. Ranges in this section are 95%, from resampling whole plates.
 
 | sample | marks | counterpart on copy 2, chance removed (95% range over plates) |
 |---|---|---|
@@ -90,6 +93,39 @@ Effect = both-copy marks per one-copy mark, inside against outside. The one-side
 * The 90% ranges held the true value in only 83-87% of simulated runs, so they are somewhat too narrow. The p-values do not depend on them.
 * False alarms on 150 shuffles were 2.7% (shadow) and 8.0% (dates) for a nominal 5%; a separate 1,000-run simulation gave 3.9% for dates.
 * This was not a blind test of the total counts, which were already known.
+
+**Notes.** 608 of 635 plates have at least 10 usable marks; the others are left out, as planned. The columns `lo95` and `hi95` in `confirmed_tests.csv` are the 5th and 95th percentiles: one-sided 95% limits, or a central 90% range. The control group is assumed, not proven, to contain no real events. If some real marks are lost on the second copy, the ratio test loses power.
+
+## 5b. Follow-up after an outside review [post hoc]
+
+A reviewer (GPT, prompted by the author) pointed out that a ratio of both-copy to one-copy marks could hide a rise that affects both kinds. It also asked for a null that keeps real calendar spacing. Both were fair points. The definitions were written in `followup/followup.py` before it ran. A first attempt stopped before any date result, because some nights lie outside the test-day file; they were then counted as outside the window, as in the preregistered run.
+
+Effect = inside / outside the +-1 day window. One-sided p for a rise.
+
+| statistic, corrected dates | effect | p, shifts along nights | p, shifts along calendar days | p, season-matched |
+|---|---|---|---|---|
+| both / one copy (preregistered statistic) | 0.97 | 0.59 | 0.57 | 0.66 |
+| both-copy marks per plate | 1.02 | 0.49 | 0.46 | 0.76 |
+| **same, adjusted for sky position, exposure and year** | **1.09** | 0.20 | 0.23 | 0.22 |
+| same, top fifth of machine-learning probability | 1.07 | 0.37 | 0.37 | 0.43 |
+| one-copy marks, adjusted (control) | 1.00 | 0.48 | 0.49 | 0.45 |
+| share of all days with a both-copy mark | 1.29 | - | 0.16 | 0.24 |
+
+* On the published dates the adjusted effect is 1.16 (p 0.09-0.11) and the share of days is 1.56 (p 0.047 by calendar days, 0.09 season-matched). So the day-share statistic weakens on corrected dates, as it did for the full list.
+* The day-share statistic mostly measures on which days plates were taken, not how many marks a plate has.
+* Nothing is significant on corrected dates. A modest rise is not excluded.
+* **Shadow, both-copy marks in the top fifth of probability:** ratio 1.45 at 15,000 km, p 0.90 for a deficit.
+
+| tenth of machine-learning probability | on both copies |
+|---|---|
+| 1 (lowest) | 83.7% |
+| 2-4 | 82.6-82.9% |
+| 5-6 | 81.9-82.2% |
+| 7-8 | 80.1-81.4% |
+| 9 | 82.7% |
+| 10 (highest) | 85.1% |
+
+The same review said that the checksum of `test_windows.csv` belongs to an empty file. It does not: the two begin with the same four characters but differ after that (empty file `e3b0c442...`, ours `e3b0e78b...`). A fresh clone passes `sha256sum -c` for all ten files.
 
 ## 6. Changes and failures
 

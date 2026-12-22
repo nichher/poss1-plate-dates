@@ -1,0 +1,28 @@
+copy2  prob_min  prob_max  counterpart  no counterpart  not covered  both_share
+tenth                                                                          
+1         0.013     0.071         8284            1614           79       0.837
+2         0.071     0.104         8140            1715          121       0.826
+3         0.104     0.149         8177            1684          115       0.829
+4         0.149     0.216         8135            1700          141       0.827
+5         0.216     0.308         8093            1753          131       0.822
+6         0.308     0.417         8056            1777          143       0.819
+7         0.417     0.541         7879            1954          143       0.801
+8         0.541     0.671         8016            1835          125       0.814
+9         0.671     0.784         8123            1705          148       0.827
+10        0.784     0.973         8429            1480           68       0.851
+    dates stat  nights  inside  effect  p_nights  p_days  p_season
+corrected    A     301      44   0.969     0.587   0.573     0.660
+corrected   B0     301      44   1.017     0.488   0.464     0.759
+corrected   B1     301      44   1.093     0.201   0.231     0.217
+corrected   B2     301      44   1.072     0.369   0.368     0.429
+corrected   S1     301      44   1.001     0.478   0.489     0.453
+corrected    D     308      45   1.285       NaN   0.159     0.236
+published    A     301      52   1.007     0.505   0.472     0.557
+published   B0     301      52   1.116     0.246   0.283     0.627
+published   B1     301      52   1.155     0.106   0.110     0.094
+published   B2     301      52   1.155     0.205   0.235     0.278
+published   S1     301      52   1.029     0.358   0.370     0.325
+published    D     308      53   1.562       NaN   0.047     0.094
+shifts: days 2895 season 211
+SHADOW 15000 km top fifth both-copy ratio 1.453 p 0.9043
+SHADOW 15000 km all both-copy ratio 1.194 p 0.8196

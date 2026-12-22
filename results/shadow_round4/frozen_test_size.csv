@@ -1,0 +1,23 @@
+sample,donors,alt,deficit,P_p05,P_p01,median_ratio,sd_ln_ratio,P_excess05
+new E,any far plate (no RA structure),10000,0,0.045,0.009,1.006,0.2259,0.051
+new E,within 10 deg RA,10000,0,0.016,0.0015,1.079,0.1729,0.0965
+new E,10 deg RA and similar |b|,10000,0,0.0565,0.007,0.9755,0.1821,0.0345
+new E,"10 deg RA, Dec<20",10000,0,0.015,0.001,1.074,0.1761,0.0845
+new E,any far plate (no RA structure),15000,0,0.0415,0.01,0.9992,0.2784,0.05
+new E,within 10 deg RA,15000,0,0.0295,0.004,1.033,0.1867,0.0615
+new E,10 deg RA and similar |b|,15000,0,0.054,0.01,0.9686,0.2049,0.0335
+new E,"10 deg RA, Dec<20",15000,0,0.026,0.003,1.047,0.2019,0.0645
+new E,any far plate (no RA structure),20200,0,0.053,0.013,1.006,0.336,0.0485
+new E,within 10 deg RA,20200,0,0.0285,0.0055,1.034,0.2136,0.059
+new E,10 deg RA and similar |b|,20200,0,0.0575,0.01,0.9367,0.223,0.0245
+new E,"10 deg RA, Dec<20",20200,0,0.0305,0.003,1.006,0.2296,0.038
+new E,any far plate (no RA structure),35786,0,0.042,0.0075,1.04,0.5508,0.056
+new E,within 10 deg RA,35786,0,0.0445,0.009,1.042,0.3588,0.05
+new E,10 deg RA and similar |b|,35786,0,0.015,0,1.064,0.3009,0.0345
+new E,"10 deg RA, Dec<20",35786,0,0.017,0.0015,1.172,0.3412,0.0755
+O region,any far plate (no RA structure),15000,0,0.052,0.011,1.008,0.4761,0.0495
+O region,within 10 deg RA,15000,0,0.0365,0.008,1.058,0.307,0.082
+new E,within 10 deg RA,15000,0.4,0.771,0.456,0.6231,0.1822,0
+O region,within 10 deg RA,15000,0.4,0.396,0.142,0.634,0.3095,0.001
+new E,within 10 deg RA,15000,0.4,0.408,0.164,0.75,0.1867,0
+O region,within 10 deg RA,15000,0.4,0.211,0.055,0.7614,0.3036,0.005

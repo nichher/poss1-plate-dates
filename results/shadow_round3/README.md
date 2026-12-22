@@ -1,5 +1,18 @@
 # Earth-shadow round 3: power, altitude, ML threshold, plate quality, and the 2026 nuclear test (2026-12-21)
 
+> **Corrected on 2026-12-21; read this first.** Points 4 and 5 below, the "leans mildly towards a deficit" remark in section A, the p-values without RA matching in section B and the "Consequence" ratios in section D are superseded. The text below is left as first published. New numbers: `results/shadow_round4/README.md`.
+>
+> An outside review by another AI system, checked here by recomputing, found one error and two weak points in our round 3 notes.
+>
+> * **Our error.** In the comparison with plates at the same right ascension (RA), we multiplied each plate's total count by its shadowed area instead of counting the transients actually in shadow (337 instead of 300). The full-list ratio at geosynchronous altitude is **0.88–0.92, not 0.95–1.02**, with a 95% range of roughly 0.3–1.8. We wrote that the deficit "disappears" at the same RA. That was too strong: most of it is accounted for by RA, and what is left is too uncertain to call either way. At 15,000 km the ratio is 1.01–1.06 (we gave 1.07–1.13), so there is no full-list deficit there.
+> * **A weak test.** Our planned test over 18 altitudes gave p = 0.12 in the region RA 100–250°, Dec > 3°. That p-value is valid, but the test has little power. At geosynchronous altitude it could not have reached p < 0.05 even with no transients in shadow at all. It should not be read as evidence against a deficit.
+> * **Plates are not interchangeable.** Our plate swaps ignored the strong dependence of counts on RA, which made p-values too small, including the 0.016 of the rank-based test. With swaps only between plates at similar RA (25° bins), the rank-based test gives **p = 0.06**, or 0.10–0.11 without the 2,695 moved stars. Other bin choices give 0.09–0.21 (0.11–0.29 without those stars). All of these are post hoc.
+> * **Also withdrawn:** our remark that a ratio of 0.58 "leans mildly towards a deficit". When RA is matched, surveys with no shadow effect give a ratio that low 45% of the time.
+>
+> **Where this leaves the result.** The full list gives no evidence of a shadow deficit. In the authors' region a deficit remains near 15,000–20,000 km, on 5–10 plates: a ratio of about 0.45–0.65 against plates at similar RA, with p about 0.01–0.03 at a single altitude. It is not significant once all 18 altitudes are allowed for, and the region was chosen on this same list. It is a hint, not a detection and not a refutation. The pre-registered test on new plates is unchanged; it already compares plates within RA bins and uses one main altitude.
+>
+> Two more sparse strips should have been mentioned: RA 280–320° (median 39–46 transients per plate) and RA 80–100° (59). Both lie near the Galactic plane.
+
 Follow-up to `results/shadow_recheck/`, prompted by comments from B. Villarroel and S. Bruehl. "She" and "her" below refer to B. Villarroel.
 
 Plan and decision rules: `plan.md`, written before the results (one amendment, marked there). Items marked **[post hoc]** were decided after seeing results. Default setting: corrected UT times, mid-exposure, topocentric umbra, uniform control of 180 points per plate.

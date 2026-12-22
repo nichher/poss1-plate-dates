@@ -2,6 +2,13 @@
 
 **Short version.** For about 470 of the 635 POSS-I plates in the public SVO list `vanish-bruehl26` (474 plates, about 80% of the 107,875 transients), the published UT start time is **one day early**. The time of day is UT, but the date is the local "night of" date at Palomar. This repository is an **independent confirmation** of the correction that D. Doherty already published in VASCO catalogue v2.0.0 (`NEW_UT`, 2026-12-10). It adds per-plate evidence from asteroids recorded on the plates, and it reruns Bruehl & Villarroel (2025) with corrected dates. On correct UT dates their pre-specified ±1-day nuclear-test window is no longer significant (RR 1.20, 95% CI 0.89–1.60, p ≈ 0.2, against the published RR 1.45, p = 0.008). The association is much weaker and fragile. It is not disproved. At least 7% of the list are ordinary stars: 4,840 listed at the wrong position and 2,695 that moved ("Misplaced ordinary stars" and "Moved stars" below). Separately, a test of the geostationary belt on 52 POSS-I plates finds no sign of flashes from objects there ("Geostationary-belt test (60 plates)" below).
 
+**Also in this repository (added 20-22 December 2026):**
+
+* **Ordinary stars in the list:** 2,695 that moved between the two surveys and 4,840 listed at wrong positions, about 7% of all entries.
+* **Two glass copies:** about 82% of the remaining marks are on both copies of the plates, about 17% on only one.
+* **Earth-shadow and test-date checks, some preregistered:** no shadow deficit over the whole sky and no significant excess at test dates. Several of these tests are inconclusive, and a hint of a deficit in the original authors' region remains open.
+* **What did not work:** tests with too little power, an unusable set of German plates, and corrections of our own earlier statements.
+
 Author: Nicholas Hernandez (ORCID [0009-0006-0642-0016](https://orcid.org/0009-0006-0642-0016)).
 This work was prepared with an AI research assistant (Claude, Anthropic), which wrote and ran most of the code and drafts. An independent re-analysis with separate code checked the main numbers (see "Independent check" below). Nothing here has been peer reviewed. **Please check it** and tell me where it is wrong (open an issue).
 
@@ -404,7 +411,7 @@ We also tried older plates from Germany (Hamburg 1 m reflector, 1913-1939). The 
 
 ## What is NOT claimed
 
-* That the VASCO transients are or are not real, or are or are not related to nuclear tests, satellites or anything else. The only claims are about the date labels and about how the published statistics depend on them.
+* That the VASCO transients are or are not real, or are or are not related to nuclear tests, satellites or anything else. The claims are about the date labels, about which entries are ordinary stars or appear on only one glass copy, and about how the published statistics depend on these.
 * That the association has been disproved or explained away. Corrected dates make it much weaker and fragile, and a residual excess remains under some nulls.
 * That the original authors made a careless error. The date convention is not documented in the DSS header, and the SVO list inherited it.
 * That the one-day offset was first found here. Doherty's v2.0.0 correction came first.

@@ -325,6 +325,10 @@ The blue-plate check had already removed most of them from the last level. We ha
 
 Files: `results/belt_moved_stars_removed/` (side-by-side tables `side_by_side_*.csv`, cleaned candidates, per-plate fractions). Code: `scripts/belt/b3b_remove_moved_stars.py`, then steps 4–8 unchanged. The pooled numbers use the corrected dates.
 
+## Two glass copies compared (added 2026-12-22, preregistered tests)
+
+The two public scans of the red plates come from different glass copies. About 82% of the list's marks (ordinary stars removed) are on both copies and about 17% on only one, so those 17% are flaws of a copy. A mark on both is still not proof of light from the sky, because both copies share one intermediate positive. The both-copy marks show no dip in Earth's shadow (ratio 1.52, p = 0.99 for a deficit) and no rise at nuclear-test dates (0.97, p = 0.59; inconclusive by the rule set beforehand). Plan: [`prereg/second_copy/`](prereg/second_copy/). Results: [`results/second_copy/`](results/second_copy/).
+
 ## Misplaced ordinary stars in the public list (added 2026-12-22, post hoc)
 
 **At least 4,840 of the 107,875 entries (4.5%) are ordinary stars listed at the wrong position**, on 17 plates. 3,618 of them are on XE524, the plate with the most entries. The likely cause is a poor plate solution in the ESO copy of the Digitized Sky Survey, which the list was built from. With the 2,695 moved stars below, at least 7,535 entries (7.0%) are ordinary stars.

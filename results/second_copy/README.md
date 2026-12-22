@@ -1,0 +1,111 @@
+# Are the marks on both glass copies? (added 2026-12-22)
+
+The STScI (DSS) and SuperCOSMOS scans of the POSS-I red plates were made from two different glass copies. A mark on only one copy was not on the original plate.
+
+1. **About 82 of every 100 marks on the public list are on both copies** (81-84), after removing known ordinary stars.
+2. **About 17 of every 100 are on one copy only.** They are flaws, dust or scan errors of that copy, not light from the sky.
+3. **"On both copies" is not proof of light from the sky.** Both copies come from one shared intermediate positive, so a flaw there shows on both.
+4. **A figure of about 40% unconfirmed (49,139 of 122,820 rows) is mostly missing coverage.** The second scan stops short of the plate edge. Where it covers, about 19% are unconfirmed.
+5. **Marks on both copies do not show the claimed dip in Earth's shadow or the claimed rise at nuclear-test dates** (preregistered, run once). The date result is inconclusive by the rule set beforehand.
+
+**[post hoc]** marks what was decided after seeing data. The work was done with AI assistance (Claude) and is not peer reviewed.
+
+## 1. Result
+
+| sample | marks | counterpart on copy 2, chance removed (95% range over plates) |
+|---|---|---|
+| **clean public list** | 98,549 | **82.4% (81.1-83.5)** |
+| clean list, each plate counted equally (one mark per plate) | 634 | 77.8% (74.6-81.0) |
+| pilot, 14 plates (12 chosen for their many moved stars) | 3,167 | 87.7% with pixels, 11.1% absent, 1.2% undecided |
+| 9 random plates, own star registration (2 also in the pilot) | 1,296 | 76.2% raw |
+| our own new red marks, S/N >= 30, 50 plates near Dec -12 | 2,809 | 82.5% (78.9-85.8) |
+
+* **Clean list** = 107,875 rows minus 2,695 moved stars, 4,840 misplaced stars and 577 suspect rows = 99,763. Of these, 81,332 have a counterpart, 17,217 do not, 1,214 are not covered by the second scan.
+* **Absent means absent.** For a random 400 of the marks without a counterpart we measured the pixels of copy 2. 373 could be measured: 356 (95%) show nothing (median 0.1 sigma where about 31 was expected), 9 are there after all, 8 cannot be decided.
+* The pilot contains none of the 17 plates with misplaced stars, so its number did not need correcting.
+
+## 2. Controls
+
+| control | expected | found |
+|---|---|---|
+| ordinary stars, same brightness, same plates | at least 95% | 99.7% |
+| moved stars in the list | at least 90% | 99.2% |
+| misplaced stars in the list (17 plates) | high | 99.8% |
+| moving stars on our own new plates | high | 99.9% |
+| shifted positions | below 10% | 0.8% |
+| marks matched to a different plate | low | 1.8% |
+| light spots on scan A (cannot be sources), pixels | none | 0 of 155 |
+| blank places, pixels | none | 1 of 114 |
+| XE325 marks with published positions (6 of the nine) | all | 6 of 6, S/N 8-43 |
+
+* **By eye:** 80 image pairs, labels hidden, 40 per class: 80 of 80 agree. The AI agent that wrote the code also did the scoring.
+* **Second code path:** 82.5% raw against 83.1% at 2.5", same verdict on 99.2% of marks. At 1.5" it gives 79.8% against 82.5%, because its offsets are coarser.
+
+## 3. What differs between the two kinds
+
+* **Hardly anything visible on our scan.** Brightness, width and roundness have nearly the same medians. By brightness the share is 80-84%, rising to 91% for the brightest tenth.
+* **SVO probability:** 83, 83, 82, 81 and 84% from the lowest to the highest fifth.
+* **Place on the plate:** 79% near the centre, 84% at 2.5-2.8 deg.
+* **Crowded plates:** 72% on plates with up to 50 marks, 91% on plates with more than 400. So the plates with very many marks have them on the original or the shared positive.
+* **Year:** 75% in 1953, 80-89% in the other years with more than 1,000 marks. Description only.
+* **The 5,399-row list (Solano et al. 2022):** 97.6%, because it was filtered on this same scan. The large list shows no sign of such a filter.
+
+## 4. The outside "two in five"
+
+* We repeated their catalogue query and got exactly their number: 49,139 of 122,820 rows (40.0%).
+* **Edge of the second scan [post hoc].** It ends about 3.1 deg from the centre on each side; their list goes on to the rim. We measured the true edge on 51 random plates (9 more failed on the server):
+
+| rows | share of rows | unconfirmed |
+|---|---|---|
+| inside the second scan | 76% | **19.2% (16.4-22.4)** |
+| beyond its edge | 24% | 94.8% |
+
+* Rows beyond the edge make up 61% of all their unconfirmed rows. Their own coverage check could not see this, because sources from neighbouring plates fill the area.
+* **Neighbouring plates:** keeping plates apart changes the figure by about one point (34.9% to 35.7% on 555 plates). That idea is not the explanation.
+* **Position errors above 5":** they explain 171 of about 34,000 unconfirmed rows, all on the 17 bad plates and mostly on XE296. Not the explanation either.
+* **Our list is hardly affected.** We checked all 14,608 marks more than 2.85 deg out: 7 lie beyond the edge and 6 could not be checked.
+
+## 5. Shadow and date tests (preregistered, run once)
+
+The plan, inputs and scripts were made public first (`prereg/second_copy/`, commit 6281c99, 2026-12-22 15:51:44 UTC). The one real run started at 15:51:54 UTC. Output: `real_run.txt`, `confirmed_tests.csv`; second script: `real_run_second.txt`.
+
+Effect = both-copy marks per one-copy mark, inside against outside. The one-sided p-values test the claimed direction: a deficit in the shadow, an excess at test dates.
+
+| test | plates or nights (inside) | effect | 90% range | p | Holm p |
+|---|---|---|---|---|---|
+| **Primary 1: shadow, 15,000 km** | 608 (37) | **1.52** | 1.19-1.92 | 0.99 | 1.00 |
+| **Primary 2: nuclear-test dates, +-1 day, corrected** | 301 (44) | **0.97** | 0.84-1.12 | 0.59 | 1.00 |
+| shadow, 10,000 km | 608 (62) | 1.23 | 1.03-1.49 | 0.95 | 1.00 |
+| shadow, 20,200 km | 608 (24) | 1.73 | 1.26-2.41 | 0.99 | 1.00 |
+| shadow, 35,786 km | 608 (6) | 1.50 | 1.05-3.51 | 0.78 | 1.00 |
+| shadow, 15,000 km, RA 100-250, Dec > 3 | 239 (10) | 0.69 | 0.48-0.93 | 0.13 | 0.78 |
+| shadow, 15,000 km, both-copy marks alone | 608 (37) | 1.19 | 0.86-1.67 | 0.82 | 1.00 |
+| test dates, published | 301 (52) | 1.01 | 0.87-1.17 | 0.51 | 1.00 |
+| control: shadow, one-copy marks alone | 608 (37) | 0.79 | 0.59-1.07 | 0.08 | - |
+
+**Read by the rules fixed beforehand:**
+* **Shadow: no deficit.** p is above 0.05 and the lower limit is above 0.80. By the preregistered rule this counts against a 40% deficit, if at least half of the both-copy marks are the claimed kind of flash. If fewer are, the test cannot say.
+* **Nuclear-test dates: no excess.** By the preregistered rule this is inconclusive, not a disproof.
+* **The shadow ratio went the other way (1.52).** This is not claimed as an effect. It was not a planned outcome, both kinds of marks contribute (0.79 and 1.19) and neither is significant alone. The likely reading is that plates differ in the number of copy flaws in ways the test does not model, so the ratio carries extra scatter.
+* The 90% ranges held the true value in only 83-87% of simulated runs, so they are somewhat too narrow. The p-values do not depend on them.
+* False alarms on 150 shuffles were 2.7% (shadow) and 8.0% (dates) for a nominal 5%; a separate 1,000-run simulation gave 3.9% for dates.
+* This was not a blind test of the total counts, which were already known.
+
+## 6. Changes and failures
+
+* **[post hoc]** Marks without their own detection on our scan use the list position plus the plate offset.
+* **[post hoc]** One linear offset per plate failed on plates with a bad coordinate solution, so the full list uses a local offset from neighbouring marks. Shifted controls went through the same fit. This is how the misplaced stars on XE524 were found.
+* **[post hoc]** Coverage rules: gaps between our download boxes, and the edge of the second scan.
+* Full-list expected brightness uses the published `red_aperture_flux`. Asteroids were not tested: no ready list with positions.
+* XE259 is not in the second scan (316 rows). About 760 rows near Dec +2.5 were not fetched, because they fall in the service's southern half.
+* Of 101 candidate new plates of ours, 51 give no result: the service timed out or has no usable scan near Dec -18.
+* VI/25 plate numbers are one lower than the scan label on 84 of those 101 plates. We used the label. Dates are not affected.
+
+## 7. Limits
+
+* The share is for this list only. It does not say how many both-copy marks are real light.
+* "Absent" was checked on pixels for a sample, not for all 17,217.
+* A mark counted as present may differ in shape between the copies; we did not test that.
+
+## Files
+Every row's status by list id is in `prereg/second_copy/copy2_status_v2.csv.gz`; counts per plate are in `prereg/second_copy/per_plate_counts_v2.csv`. Here: test output, measured edges of the second scan on 51 plates, and the blind eye check.

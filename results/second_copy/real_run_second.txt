@@ -1,0 +1,2 @@
+SHADOW plates 608 umbra 37 ratio 1.5226 p 0.9881
+DATES nights 301 in window 44 ratio 0.9693 p 0.5870

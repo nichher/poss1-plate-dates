@@ -1,0 +1,33 @@
+name: extra-plates-extract
+on:
+  push:
+    branches: [extra-plates]
+    paths: ["scripts/extra_plates/queue.csv"]
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas scipy astropy requests
+      - name: extract (blind; prints no counts)
+        run: |
+          mkdir -p out
+          python -I scripts/extra_plates/run_shard.py scripts/extra_plates/queue.csv ${{ matrix.shard }} 12 out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cands-${{ github.run_id }}-${{ matrix.shard }}
+          path: |
+            out/*.csv.gz
+            out/*.json
+          retention-days: 90

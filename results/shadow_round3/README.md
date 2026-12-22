@@ -111,6 +111,7 @@ Doherty's public VASCO-ML repository has the code, probabilities, test list and 
 | corrected | + 12 missing US tests | 21 / 276 | 1.48 | 0.080 | 0.059 |
 
 * **Reading.** The excess shrinks but does not vanish. By the plan's rule (p < 0.05) it does not survive the date correction. This is weaker evidence, not a disproof.
+* **Added 2026-12-22.** Without the misplaced ordinary stars (`results/misplaced_stars`) this p becomes 0.060 (0.063 also without the moved stars). Removing only plate XE524 gives 0.041, so "does not survive" depends on how the list is cleaned. The calendar-shift p stays at 0.11 to 0.15.
 * **Part of the change is the date list, not the dates [post hoc].** The paper's 370 dates include 94 with no listed transients, counted as zero. On 53 of them only fields south of the equator were logged, which the list barely covers. Published dates without those 94 give 1.53, p 0.056. Corrected dates with them kept give 1.63–1.73, p 0.058–0.070.
 * **Lags.** The peak at −1 day (2.57, p 0.028) falls to 0.29 (p 0.96) with corrected dates. The largest ratios are then on the test day (1.90, p 0.054) and the day after (2.05, p 0.044). The paper's reading that the effect is strongest just before a test depends on the date label.
 * **Test list.** `nuclear_tests_1949_1957.csv` lacks the 11 Upshot–Knothole tests of 1953 and Teapot MET (1955-04-15). Adding them barely changes the result.

@@ -1,6 +1,6 @@
 # POSS-I plate dates in the VASCO / SVO transient list
 
-**Short version.** For about 470 of the 635 POSS-I plates in the public SVO list `vanish-bruehl26` (474 plates, about 80% of the 107,875 transients), the published UT start time is **one day early**. The time of day is UT, but the date is the local "night of" date at Palomar. This repository is an **independent confirmation** of the correction that D. Doherty already published in VASCO catalogue v2.0.0 (`NEW_UT`, 2026-12-10). It adds per-plate evidence from asteroids recorded on the plates, and it reruns Bruehl & Villarroel (2025) with corrected dates. On correct UT dates their pre-specified ±1-day nuclear-test window is no longer significant (RR 1.20, 95% CI 0.89–1.60, p ≈ 0.2, against the published RR 1.45, p = 0.008). The association is much weaker and fragile. It is not disproved. Separately, a test of the geostationary belt on 52 POSS-I plates finds no sign of flashes from objects there ("Geostationary-belt test (60 plates)" below).
+**Short version.** For about 470 of the 635 POSS-I plates in the public SVO list `vanish-bruehl26` (474 plates, about 80% of the 107,875 transients), the published UT start time is **one day early**. The time of day is UT, but the date is the local "night of" date at Palomar. This repository is an **independent confirmation** of the correction that D. Doherty already published in VASCO catalogue v2.0.0 (`NEW_UT`, 2026-12-10). It adds per-plate evidence from asteroids recorded on the plates, and it reruns Bruehl & Villarroel (2025) with corrected dates. On correct UT dates their pre-specified ±1-day nuclear-test window is no longer significant (RR 1.20, 95% CI 0.89–1.60, p ≈ 0.2, against the published RR 1.45, p = 0.008). The association is much weaker and fragile. It is not disproved. At least 7% of the list are ordinary stars: 4,840 listed at the wrong position and 2,695 that moved ("Misplaced ordinary stars" and "Moved stars" below). Separately, a test of the geostationary belt on 52 POSS-I plates finds no sign of flashes from objects there ("Geostationary-belt test (60 plates)" below).
 
 Author: Nicholas Hernandez (ORCID [0009-0006-0642-0016](https://orcid.org/0009-0006-0642-0016)).
 This work was prepared with an AI research assistant (Claude, Anthropic), which wrote and ran most of the code and drafts. An independent re-analysis with separate code checked the main numbers (see "Independent check" below). Nothing here has been peer reviewed. **Please check it** and tell me where it is wrong (open an issue).
@@ -176,6 +176,7 @@ Doherty's `VASCO-ML` repository (README and `STATISTICAL_METHODS.md`, pinned com
 * **The published binary test** ("any transient that day", RR 1.45, p 0.008) is not carried by any one plate or night. Leaving out any single plate gives RR 1.42–1.45 (p 0.008–0.013); leaving out any single observing day gives RR 1.42–1.45 (p 0.008–0.012). But dropping the **5 most influential of the 54 in-window observing days** makes it non-significant (p > 0.05), and 19 bring the RR to 1. Because the outcome is binary per day, each in-window day carries the same weight. On corrected dates the test is already non-significant and stays so under every single-plate or single-day removal (p 0.23–0.30).
 * **Count-based effects** (mean transients per day in vs out of the window; the IRR family) are carried by about **5 large plates**: XE435 (1,218 transients), XE429 (850), XE499 (799), XE296 (752) and XE497 (607). Removing them moves the mean-count ratio from 1.60 to 1.26 on published dates and from 1.31 to **0.99** on corrected dates (not a pre-stated step). Four of the five are at Galactic latitude 51–79°. With the negative-binomial dispersion estimated, none of the count effects is significant (p 0.31 published, 0.55 corrected), while the same data with dispersion fixed at 1 give p < 1e-4. This is the same point as the NB note above.
 * The leave-one-out ranges and fragility counts are descriptive. No extra p-values are claimed.
+* **Correction (2026-12-22).** 442 of the 752 entries on XE296 are misplaced ordinary stars, so it no longer belongs among the five largest window plates (XE261 takes its place). Without the misplaced stars the mean-count ratio with five plates removed is 1.31 on published dates instead of 1.26, and 1.00 to 1.04 on corrected dates instead of 0.99, depending on which stars are removed. The reading is the same.
 
 ### 5. Galactic latitude drives transients per plate, but not the window effect
 
@@ -323,6 +324,14 @@ The blue-plate check had already removed most of them from the last level. We ha
 * The mild `strict` deficit in the ±0.05° sideband test is a little stronger (one-sided p 0.01 for a deficit, was 0.04). The matched test does not show it, and we do not interpret it.
 
 Files: `results/belt_moved_stars_removed/` (side-by-side tables `side_by_side_*.csv`, cleaned candidates, per-plate fractions). Code: `scripts/belt/b3b_remove_moved_stars.py`, then steps 4–8 unchanged. The pooled numbers use the corrected dates.
+
+## Misplaced ordinary stars in the public list (added 2026-12-22, post hoc)
+
+**At least 4,840 of the 107,875 entries (4.5%) are ordinary stars listed at the wrong position**, on 17 plates. 3,618 of them are on XE524, the plate with the most entries. The likely cause is a poor plate solution in the ESO copy of the Digitized Sky Survey, which the list was built from. With the 2,695 moved stars below, at least 7,535 entries (7.0%) are ordinary stars.
+
+![Eight entries from XE524: at the listed position the later photo is empty, and the star sits a few arcseconds away](results/misplaced_stars/vanished_stars_still_there.png)
+
+The main nuclear-test and Earth-shadow results do not change. One secondary test moves towards the published claim: the probability-weighted 2026 test on corrected dates goes from p 0.087 to 0.060 without these stars (0.041 if only XE524 is removed). Evidence, corrected positions, limits and all before/after values: [`results/misplaced_stars`](results/misplaced_stars/README.md).
 
 ## Moved stars in the public transient list (added 2026-12-21, post hoc)
 

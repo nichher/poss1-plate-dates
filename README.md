@@ -383,6 +383,12 @@ The daily test does not move because it only asks whether a day has any transien
 
 **Limits.** Stars slower than 45 mas/yr or fainter than G 20.5 were not tested, so 2.5% is a lower limit. The test says nothing about the other 97.5% of the list.
 
+## Earth-shadow test on plates outside the public list (added 2026-12-22)
+
+We wrote down and published a test plan (`prereg/extra_plates/`, commit b3252a0), then counted unexplained star-like marks on 144 POSS-I red plates that the public list does not use, 30 of them in Earth's shadow at 15,000 km. **The result is inconclusive:** shadowed plates have 0.92 times the marks of sunlit ones (one-sided 95% limits 0.78–1.11, p 0.25). That neither supports a shadow deficit nor rules out a modest one. All six secondary tests are also non-significant. In the region of Villarroel et al. (RA 100–250°, Dec > 3°) no unused red plate reaches the shadow. The blue plates there give 0.95 (0.58–2.03), too uncertain to use. Details, limits and files: `results/extra_plates/README.md`.
+
+We also tried older plates from Germany (Hamburg 1 m reflector, 1913-1939). The archive's source lists turned out to be unsuitable, so no shadowed plate was examined: `results/german_plates/README.md`.
+
 ## What is NOT claimed
 
 * That the VASCO transients are or are not real, or are or are not related to nuclear tests, satellites or anything else. The only claims are about the date labels and about how the published statistics depend on them.

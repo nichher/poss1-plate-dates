@@ -1,0 +1,5 @@
+scatter,CV,SE_ratio,phi_needed_d20,phi_needed_d40,phi_needed_d60
+observed scatter,2.15,0.262,3.26,1.63,1.09
+worst plate dropped,0.96,0.117,1.45,0.73,0.48
+counts capped at 3x median,0.79,0.096,1.19,0.6,0.4
+Poisson floor (ideal matching),0.21,0.026,0.33,0.16,0.11

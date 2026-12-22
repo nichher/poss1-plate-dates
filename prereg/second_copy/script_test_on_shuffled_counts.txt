@@ -1,0 +1,24 @@
+null 150 runs
+                                      test  share_p05  median_effect  mean_n_in
+0              P1 shadow 15000 km, ln(B/S)      0.027          0.974     38.267
+1  P2 test dates +-1 d, corrected, ln(B/S)      0.080          1.017     45.307
+2               S shadow 10000 km, ln(B/S)      0.040          0.992     63.180
+3               S shadow 20200 km, ln(B/S)      0.013          0.990     25.853
+4               S shadow 35786 km, ln(B/S)      0.047          1.000      5.747
+5      S shadow 15000 km, RA 100-250 Dec>3      0.053          1.063      9.573
+6               S shadow 15000 km, ln(1+B)      0.033          1.022     38.267
+7                  S test dates, published      0.060          1.016     53.213
+8         CONTROL shadow 15000 km, ln(1+S)      0.013          1.043     38.267
+  90% interval contains the truth: shadow 0.86 dates 0.83
+injected 0.4 / 0.45 60 runs
+                                      test  share_p05  median_effect  mean_n_in
+0              P1 shadow 15000 km, ln(B/S)      0.783          0.608     37.617
+1  P2 test dates +-1 d, corrected, ln(B/S)      0.917          1.454     45.517
+2               S shadow 10000 km, ln(B/S)      0.533          0.777     62.650
+3               S shadow 20200 km, ln(B/S)      0.650          0.559     25.350
+4               S shadow 35786 km, ln(B/S)      0.250          0.539      5.733
+5      S shadow 15000 km, RA 100-250 Dec>3      0.367          0.613      9.317
+6               S shadow 15000 km, ln(1+B)      0.583          0.653     37.617
+7                  S test dates, published      0.883          1.317     53.317
+8         CONTROL shadow 15000 km, ln(1+S)      0.000          1.116     37.617
+  90% interval contains the truth: shadow 0.83 dates 0.87

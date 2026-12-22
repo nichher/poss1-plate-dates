@@ -31,7 +31,7 @@ Solano et al. (2022, arXiv:2206.00907) took the images from the ESO copy of the 
 * The Earth-shadow test stays inconclusive. XE524 is not in the shadow at the altitudes tested.
 * All 340 compared values: `old_vs_new_values.csv`.
 
-With the moved stars (main README), at least 7,535 entries (7.0%) are ordinary stars.
+With the moved stars (main README), at least 7,535 entries (6.98%) are ordinary stars. They are concentrated: 48% of them are on XE524, and most of the moved stars are at high declination, so the share does not carry over to other parts of the list.
 
 ## Limits
 * A lower bound: patches with fewer than four such stars, and stars fainter than G = 19.5, are missed.

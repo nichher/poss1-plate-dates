@@ -4,7 +4,7 @@ The STScI (DSS) and SuperCOSMOS scans of the POSS-I red plates were made from tw
 
 1. **About 82 of every 100 marks on the public list are on both copies** (81-84), after removing known ordinary stars.
 2. **About 17 of every 100 are on one copy only.** In a pixel check of 373 of them, 356 (95%) show nothing on the second copy, where a typical mark should have stood out at about 31 sigma. That is what flaws, dust or scan errors of one copy look like. A small share of real marks lost in copying cannot be ruled out.
-3. **"On both copies" is not proof of light from the sky.** Both copies come from one shared intermediate positive, so a flaw there shows on both.
+3. **"On both copies" is not proof of light from the sky.** Both copies come from one shared intermediate positive, so a flaw there shows on both. That copying was proposed as the source of such marks by Hambly & Blair (2024, [arXiv:2402.00497](https://arxiv.org/abs/2402.00497)).
 4. **A figure of about 40% unconfirmed (49,139 of 122,820 rows) is mostly missing coverage.** The second scan stops short of the plate edge. Where it covers, about 19% are unconfirmed.
 5. **We find no dip in Earth's shadow and no significant rise at nuclear-test dates for marks on both copies.** The preregistered test compares both-copy with one-copy marks. A follow-up on both-copy counts alone, added after an outside review, agrees (section 5b). The date result is inconclusive, not a disproof.
 6. **The list's machine-learning probability hardly predicts whether a mark is on both copies:** 80-85% in every tenth, 85% in the highest and 84% in the lowest.
@@ -50,6 +50,8 @@ Counts: 99,763 clean rows = 98,549 covered by the second scan (81,332 on both co
 * **SVO probability:** 83, 83, 82, 81 and 84% from the lowest to the highest fifth.
 * **Place on the plate:** 79% near the centre, 84% at 2.5-2.8 deg.
 * **Crowded plates:** 72% on plates with up to 50 marks, 91% on plates with more than 400. So the plates with very many marks have them on the original or the shared positive.
+* **Plate to plate:** the one-copy share has a median of 19% over 608 plates, half of them between 12% and 27%. Four plates are above 95% and 22 below 5%. So 17% is an average, not a property of every plate.
+* **Southern edge:** below Dec 0, 29% are on one copy only (1,535 marks, 56 plates), against 14-21% elsewhere. We do not know why.
 * **Year:** 75% in 1953, 80-89% in the other years with more than 1,000 marks. Description only.
 * **The 5,399-row list (Solano et al. 2022):** 97.6%, because it was filtered on this same scan. The large list shows no sign of such a filter.
 
@@ -63,6 +65,8 @@ Counts: 99,763 clean rows = 98,549 covered by the second scan (81,332 on both co
 | inside the second scan | 76% | **19.2% (16.4-22.4)** |
 | beyond its edge | 24% | 94.8% |
 
+* On these 51 plates 37.3% of all rows are unconfirmed (0.762 x 19.2% + 0.238 x 94.8%). The 40.0% is for their whole list; the 51 plates are a random sample, not the whole.
+* `scanB_edges_51_plates.csv` has 57 rows. All four edges were measured on 51 plates, and only those are used. Six rows miss one edge, and three more plates failed completely.
 * Rows beyond the edge make up 61% of all their unconfirmed rows. Their own coverage check could not see this, because sources from neighbouring plates fill the area.
 * **Neighbouring plates:** keeping plates apart changes the figure by about one point (34.9% to 35.7% on 555 plates). That idea is not the explanation.
 * **Position errors above 5":** they explain 171 of about 34,000 unconfirmed rows, all on the 17 bad plates and mostly on XE296. Not the explanation either.
@@ -89,6 +93,9 @@ Effect = both-copy marks per one-copy mark, inside against outside. The one-side
 **Read by the rules fixed beforehand:**
 * **Shadow: no deficit.** p is above 0.05 and the lower limit is above 0.80. By the preregistered rule this counts against a 40% deficit, if at least half of the both-copy marks are the claimed kind of flash. If fewer are, the test cannot say.
 * **Nuclear-test dates: no excess.** By the preregistered rule this is inconclusive, not a disproof.
+* **How much rests on the model.** 1.52 is the slope of a model with sky position removed, extended to a plate fully in shadow. Without any adjustment, pooled over marks, the ratio is 1.10. An outside recomputation (Kitty, a second AI assistant, with its own code) got 1.52 and 0.97 as well, and 1.10-1.53 with other reasonable definitions. None shows a deficit, but the size is not to be trusted.
+* **What could hide a deficit.** One-copy marks are also scarcer in the shadow (0.79, not significant). If that is a real plate effect, it could hide a 40% deficit when half or fewer of the both-copy marks are flashes. Both-copy marks alone (1.19, lower limit 0.86) do not lean on that control.
+* **The original authors' region** (RA 100-250, Dec > 3) is the one place where the ratio leans their way: 0.69, p 0.13 on 10 shadow plates. That is too few to decide. Earlier tests here also left a hint there (`results/shadow_round4/`), and no unused red plate reaches the shadow in that region.
 * **The shadow ratio went the other way (1.52).** This is not claimed as an effect. It was not a planned outcome, both kinds of marks contribute (0.79 and 1.19) and neither is significant alone. The likely reading is that plates differ in the number of copy flaws in ways the test does not model, so the ratio carries extra scatter.
 * The 90% ranges held the true value in only 83-87% of simulated runs, so they are somewhat too narrow. The p-values do not depend on them.
 * False alarms on 150 shuffles were 2.7% (shadow) and 8.0% (dates) for a nominal 5%; a separate 1,000-run simulation gave 3.9% for dates.
@@ -139,9 +146,10 @@ The same review said that the checksum of `test_windows.csv` belongs to an empty
 
 ## 7. Limits
 
+* We only went one way: marks found on our scan, looked up on the other. Marks that exist only on the second copy were not counted, so we cannot compare the flaw rates of the two copies.
 * The share is for this list only. It does not say how many both-copy marks are real light.
 * "Absent" was checked on pixels for a sample, not for all 17,217.
 * A mark counted as present may differ in shape between the copies; we did not test that.
 
 ## Files
-Every row's status by list id is in `prereg/second_copy/copy2_status_v2.csv.gz`; counts per plate are in `prereg/second_copy/per_plate_counts_v2.csv`. Here: test output, measured edges of the second scan on 51 plates, and the blind eye check.
+The matching code is in `matching_code/`, as it was run. It uses local paths and large downloads, so it documents the method and does not run as is. Every split of the both-copy share, with its controls and sample sizes, is in `fractions_all_splits.csv`. Every row's status by list id is in `prereg/second_copy/copy2_status_v2.csv.gz`; counts per plate are in `prereg/second_copy/per_plate_counts_v2.csv`. Here: test output, measured edges of the second scan on 51 plates, and the blind eye check.

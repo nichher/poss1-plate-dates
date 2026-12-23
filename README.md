@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25549665-blue)](https://doi.org/10.5281/zenodo.25549665)
 
-**Short version.** For about 470 of the 635 POSS-I plates in the public SVO list `vanish-bruehl26` (471 plates, about 80% of the 107,875 transients), the published UT start time is **one day early**. The time of day is UT, but the date is the local "night of" date at Palomar. Five more plates have a wrong month or year. This repository is an **independent confirmation** of the correction that D. Doherty already published in VASCO catalogue v2.0.0 (`NEW_UT`, 2026-12-10). It adds per-plate evidence from asteroids recorded on the plates, and it reruns Bruehl & Villarroel (2025) with corrected dates. On correct UT dates their pre-specified ±1-day nuclear-test window is no longer significant (RR 1.20, 95% CI 0.90–1.61, p ≈ 0.2, against the published RR 1.45, p = 0.008). The association is much weaker and fragile. It is not disproved. At least 7% of the list are ordinary stars: 4,840 listed at the wrong position and 2,695 that moved ("Misplaced ordinary stars" and "Moved stars" below). Separately, a test of the geostationary belt on 52 POSS-I plates finds no sign of flashes from objects there ("Geostationary-belt test (60 plates)" below).
+**Short version.** For about 470 of the 635 POSS-I plates in the public SVO list `vanish-bruehl26` (471 plates, about 80% of the 107,875 transients), the published UT start time is **one day early**. The time of day is UT, but the date is the local "night of" date at Palomar. Five more plates have a wrong month or year. This repository is an **independent confirmation** of corrections published earlier by J. Omps (2026-10-15) and D. Doherty (VASCO catalogue v2.0.0, `NEW_UT`, 2026-12-10), after a note by R. P. Burke (2026-08-20). It adds per-plate evidence from asteroids recorded on the plates, and it reruns Bruehl & Villarroel (2025) with corrected dates. On correct UT dates their pre-specified ±1-day nuclear-test window is no longer significant (RR 1.20, 95% CI 0.90–1.61, p ≈ 0.2, against the published RR 1.45, p = 0.008). The association is much weaker and fragile. It is not disproved. At least 7% of the list are ordinary stars: 4,840 listed at the wrong position and 2,695 that moved ("Misplaced ordinary stars" and "Moved stars" below). Separately, a test of the geostationary belt on 52 POSS-I plates finds no sign of flashes from objects there ("Geostationary-belt test (60 plates)" below).
 
 > **Version 1.0.1 corrects five plate dates** (XE098, XE128, XE217, XE498, XE603) and withdraws our statement that Doherty's v2.0.0 has typos on them. v2.0.0 was right and we were wrong. Found by GitHub user [anthonymerx](https://github.com/nichher/poss1-plate-dates/issues/1). No conclusion changes. See "Corrections" below.
 
@@ -40,12 +40,16 @@ GitHub user [anthonymerx](https://github.com/nichher/poss1-plate-dates/issues/1)
 
 **Also changed.** XE389 now starts at 06:36 UT, the logged time, not the DSS time of 07:00 (same date): asteroid 40431 left its trail there. The observing-calendar test no longer counts two nights that exist only as misprints in VI/25.
 
-## Credit: the correction came first from Doherty's v2.0.0
+## Credit: others corrected the dates first
 
-D. Doherty's public repository `dca-doherty/VASCO-ML` released `vasco_catalog_v2.0.0.csv` on 2026-12-10. Its `NEW_UT` column "replaces the plate observation times of v1.x with corrected values", and its README says that date-based analyses should use the v2.0.0 times. That is the earlier fix, and it should be cited as such. This repository does not claim to have found the error first.
+* **Justin Omps** published corrected times on 2026-10-15 ([Zenodo, 10.5281/zenodo.23405424](https://doi.org/10.5281/zenodo.23405424); version 1.1: 10.5281/zenodo.23420179). He finds 472 of the 635 plates exactly one day early, checks 31 asteroids at the corrected positions, and tests for an Earth-shadow deficit within plates (observed/expected 0.98, 90% range 0.90 to 1.31).
+* **Ryan P. Burke** described the header's date convention earlier still, in a note dated 2026-08-20 ([historical-plate-transient-analysis](https://github.com/RyanPBurke/historical-plate-transient-analysis)), as credited by Omps.
+* **D. Doherty** released `vasco_catalog_v2.0.0.csv` in `dca-doherty/VASCO-ML` on 2026-12-10. Its `NEW_UT` column "replaces the plate observation times of v1.x with corrected values", and its README says that date-based analyses should use the v2.0.0 times.
+
+Please cite these for the correction. Until 2026-12-23 this section credited only Doherty as the first: we had not found the work of Omps and Burke. That was our omission. This repository does not claim to have found the error first.
 
 What this repository adds:
-* independent evidence for the direction and mechanism of the offset, plate by plate, led by asteroid positions;
+* a further independent check of the direction and mechanism of the offset, plate by plate, with our own asteroid checks and code;
 * a per-plate table that agrees with `NEW_UT` on the date of all 635 plates (since version 1.0.1; see "Corrections");
 * the quantified effect on the Bruehl & Villarroel (2025) result, which used the old times.
 
@@ -440,7 +444,7 @@ We also tried older plates from Germany (Hamburg 1 m reflector, 1913-1939). The 
 * That the VASCO transients are or are not real, or are or are not related to nuclear tests, satellites or anything else. The claims are about the date labels, about which entries are ordinary stars or appear on only one glass copy, and about how the published statistics depend on these.
 * That the association has been disproved or explained away. Corrected dates make it much weaker and fragile, and a residual excess remains under some nulls.
 * That the original authors made a careless error. The date convention is not documented in the DSS header, and the SVO list inherited it.
-* That the one-day offset was first found here. Doherty's v2.0.0 correction came first.
+* That the one-day offset was first found here. Burke, Omps and Doherty came first (see "Credit").
 * Asteroid evidence covers 27 SVO plates: 24 for the night-date rule and 3 with a wrong month or year. The others rest on the VI/25 log. The asteroids support the night-date rule without exception so far, but the log and the DSS header both contain misprints, as the five corrected plates show.
 * That no POSS-I transient is a glint from an orbiting object. The belt test covers only stationary or nearly stationary orbits on the belt plates, with our own candidate lists, down to about a quarter of the VASCO transient density.
 * Not peer reviewed. AI-assisted, with the conclusions reviewed by me.
@@ -484,6 +488,8 @@ Please follow each source's terms and acknowledgement requests. Requires Python 
 
 * Bruehl & Villarroel 2025, Sci Rep 15:34125 (nuclear-test association)
 * Doherty 2026, arXiv:2604.00056, and `VASCO-ML` v2.0.0 (corrected times)
+* Omps 2026, Zenodo 10.5281/zenodo.23405424 (corrected times, within-plate Earth-shadow test)
+* Burke 2026, github.com/RyanPBurke/historical-plate-transient-analysis (header date convention)
 * Watters et al. 2026, arXiv:2601.21946 (PASA)
 * Cann 2026, arXiv:2604.04950 (geomagnetic activity)
 * Villarroel et al. 2026 (response), arXiv:2602.15171

@@ -118,7 +118,7 @@ assert set(rp.index) == set(P.index) and len(sup) == 462
 assert (pd.to_datetime(rp.svo_published_time_utc.reindex(P.index)) == pd.to_datetime(P.t_old)).all()
 P["t_repo"] = [Time(t).iso for t in rp.corrected_time_utc.reindex(P.index)]
 TIMES = ["t_old", "t_new", "t_repo"]
-print("corrected (repo) times shift", int(rp.shift_days.sum()), "plates; superseded set shifts", len(sup))
+print("corrected (repo) times shift", int((rp.shift_days == 1).sum()), "plates by +1 day and change the month or year of", int((~rp.shift_days.isin([0, 1])).sum()), "; superseded set shifts", len(sup))
 
 # ------------------------------------------------------------------ geometry (umbra at geostationary distance)
 pal = EarthLocation(lat=33.3563 * u.deg, lon=-116.8648 * u.deg, height=1712 * u.m)

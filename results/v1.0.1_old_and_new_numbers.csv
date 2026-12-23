@@ -1,0 +1,52 @@
+block,number,version_1.0.0,version_1.0.1
+plate dates,XE098 UT start,1955-03-17 11:15,1955-05-17 07:15
+plate dates,XE128 UT start,1955-02-14 09:14,1953-02-14 09:14
+plate dates,XE217 UT start,1952-08-22 05:32,1950-05-16 05:03
+plate dates,XE498 UT start,1954-04-01 08:48,1954-06-01 04:48
+plate dates,XE603 UT start,1953-01-01 08:43,1954-01-01 08:43
+plate dates,XE389 UT start (same date),1951-06-28 07:00,1951-06-28 06:36
+plate dates,plates shifted by exactly +1 day,474,471
+plate dates,transients on those plates,88478,87633
+plate dates,plates given another month or year (transients),0,5 (1041)
+plate dates,plates left as published,161,159
+plate dates,plates with the same calendar date as v2.0.0,630,635
+plate dates,plates within 30 min of v2.0.0,625,630
+"nuclear, corrected dates",days with a transient,309,308
+"nuclear, corrected dates",RR +-1 day (95% CI),1.195 (0.892-1.601),1.200 (0.896-1.607)
+"nuclear, corrected dates",chi2 p,0.236,0.226
+"nuclear, corrected dates",Mann-Whitney p,0.217,0.208
+"nuclear, corrected dates",day shuffle p,0.138,0.134
+"nuclear, corrected dates",block shuffle p 30/60/90 d,0.199/0.192/0.203,0.195/0.189/0.200
+"nuclear, corrected dates",calendar-shift p,0.211,0.209
+"nuclear, corrected dates",RR (p) 1 day after a test,1.142 (0.58),1.146 (0.57)
+"nuclear, corrected dates",RR (p) 2 days after a test,1.682 (0.0099),1.688 (0.0095)
+"nuclear, corrected dates","season-matched p, 2-15 d",0.075,0.059
+"nuclear, corrected dates","season-matched p, 2-30 d",0.034,0.031
+"nuclear, corrected dates","season-matched p, shift 5-60 d",0.088,0.053
+"nuclear, corrected dates","post hoc window 0..+2: RR, chi2 p, shift p","1.382, 0.023, 0.070","1.388, 0.022, 0.072"
+"nuclear, night-of label","RR, chi2 p, shift p","1.388, 0.0215, 0.069","1.393, 0.0201, 0.071"
+"negative binomial, corrected dates","p, dispersion estimated, file's cloud column",0.316,0.277
+"negative binomial, corrected dates","p, dispersion estimated, NOAA cloud",0.325,0.285
+"negative binomial, corrected dates","IRR, dispersion fixed at 1",1.49,1.52
+"negative binomial, corrected dates","p, window only, dispersion estimated",0.550,0.551
+schedule only,"night-of: nights, RR, p, shift p","313, 1.361, 0.030, 0.085","311, 1.372, 0.026, 0.081"
+schedule only,"UT: days, RR, p, shift p","314, 1.173, 0.288, 0.233","312, 1.182, 0.266, 0.224"
+date convention,runs in night order / in scan order,12 / 216 (635 plates),10 / 210 (630 plates)
+strict-date trace,UT-dated among the 74 plates outside the strict list,72,"71, plus XE603 (wrong year)"
+"concentration, corrected","leave one plate or day out, p",0.23-0.30,0.22-0.29
+"concentration, corrected","mean-count ratio, none / five plates removed",1.31 / 0.99,1.31 / 0.99
+plate properties,"window ratio (p), published dates, adjusted",1.17 (0.070),1.17 (0.076)
+plate properties,"window ratio (p), corrected dates, adjusted",1.12 (0.27),1.11 (0.28)
+plate properties,"Moon altitude: rho, Holm p","0.13, 0.0097","0.13, 0.0104"
+Kp,"OR per unit with year (p), corrected dates",0.99 (0.88),0.98 (0.71)
+"probability-weighted 2026 test, corrected","full list: ratio, p, shift p","1.54, 0.087, 0.150","1.53, 0.091, 0.159"
+"probability-weighted 2026 test, corrected","without XE524, p",0.041,0.044
+"probability-weighted 2026 test, corrected","without misplaced stars, p",0.060,0.067
+"probability-weighted 2026 test, corrected","without misplaced and moved stars, p",0.063,0.070
+"probability-weighted 2026 test, corrected","without moved stars, p",0.091,0.095
+two glass copies,"test dates: nights, ratio, p (preregistered statistic)","301, 0.969, 0.587","300, 0.983, 0.545"
+two glass copies,"test dates, both-copy marks, adjusted: ratio, p","1.093, 0.201","1.100, 0.209"
+two glass copies,"shadow 15000 km: ratio, p","1.523, 0.990","1.522, 0.990"
+"Earth shadow, corrected","in shadow at GEO, observed / rotation null",310 / 329,310 / 329
+"Earth shadow, corrected","pooled test at GEO, all tables of shadow_recheck",-,identical files
+"Earth shadow, corrected","region, 18 altitudes: planned p; rank p (RA bins), moved stars in / out",0.120; 0.064 / 0.103,0.115; 0.064 / 0.103

@@ -1,5 +1,7 @@
 # Are the marks on both glass copies? (added 2026-12-22)
 
+> **Version 1.0.1 (2026-12-22):** five plate dates were corrected after the preregistered run (see "Corrections" in the main README). The numbers here are those of the registered run and its frozen inputs. Rerun with the corrected dates: test dates 0.98 (p 0.54) instead of 0.97 (0.59), adjusted both-copy counts 1.10 (0.21) instead of 1.09 (0.20), shadow unchanged. No reading changes. `results/v1.0.1_old_and_new_numbers.csv`
+
 The STScI (DSS) and SuperCOSMOS scans of the POSS-I red plates were made from two different glass copies. A mark on only one copy most likely was not on the original plate.
 
 1. **About 82 of every 100 marks on the public list are on both copies** (81-84), after removing known ordinary stars.

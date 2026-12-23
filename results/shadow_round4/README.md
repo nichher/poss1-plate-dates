@@ -1,5 +1,7 @@
 # Earth-shadow round 4: checking an outside review of round 3 by recomputing (2026-12-21)
 
+> **Version 1.0.1 (2026-12-22):** five plate dates were corrected after these runs (see "Corrections" in the main README). The text and tables here are the originals. Rerun with the corrected dates, the headline values are the same to two digits (rank test in the region, RA bins: 0.064 with and 0.103 without the moved stars). `results/v1.0.1_old_and_new_numbers.csv`
+
 The reviewer is a second AI system ("Kitty" below) that Nick Hernandez uses alongside Claude. It read only the public repository.
 
 Public list only (635 plates; corrected times, mid-exposure). Plan written before computing: `plan.md`. "Region" = plates centred at RA 100-250, Dec > 3. "In / out" = with / without the 2,695 moved stars. No count from a new plate was opened.

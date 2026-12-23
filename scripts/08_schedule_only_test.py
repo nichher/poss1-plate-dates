@@ -27,6 +27,11 @@ hdr = lines[0].rstrip("\n").split("\t")
 V = pd.DataFrame([l.rstrip("\n").split("\t") for l in lines[3:]], columns=hdr)
 V["MLP"] = pd.to_numeric(V.MLP, errors="coerce"); V = V[V.MLP <= 937]
 V["Obs"] = pd.to_datetime(V.Obs.str.strip(), errors="coerce")
+# two misprinted nights in VI/25 (wrong year, wrong month; see script 14): XE128 = MLP 129, XE098 = MLP 99
+for mlp, printed, right in ((129, "1955-02-13", "1953-02-13"), (99, "1955-03-16", "1955-05-16")):
+    k = V.MLP == mlp
+    assert (V.Obs[k] == pd.Timestamp(printed)).all()
+    V.loc[k, "Obs"] = pd.Timestamp(right)
 V["de"] = V["_DEB1950"].astype(float)
 north_nights = set(V[~(V.de + 3.3 < 0)].Obs.dropna())
 

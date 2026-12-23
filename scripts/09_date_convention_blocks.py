@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Descriptive / exploratory. Which plates carry a UT date and which a night-of date in the SVO/DSS times?
 
-Sorts the 635 plates by VI/25 night date and lists the runs of the date convention (shift_days 0 = SVO date is already
+Leaves out the five plates whose DSS date has a wrong month or year (shift_days not 0 or 1), sorts the other 630 by VI/25 night date and lists the runs of the date convention (shift_days 0 = SVO date is already
 the UT date; 1 = SVO date is the night-of date). Lists plates that break a block. If the DSS headers from 07 are
 present, also cross-tabulates the convention against DSS scan order (PLATEID), plate grade and SCANNUM.
 
@@ -15,6 +15,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import *
 
 P = pd.read_csv(os.path.join(DATA, "plate_times_corrected.csv"))
+W = P[~P.shift_days.isin([0, 1])]
+print(f"left out, wrong month or year in the DSS date: {', '.join(W.plate)}")
+P = P[P.shift_days.isin([0, 1])].copy()
 P["night"] = pd.to_datetime(P.vi25_night_date)
 P = P.sort_values(["night", "plate"]).reset_index(drop=True)
 P["convention"] = np.where(P.shift_days.astype(int) == 1, "night-of date (UT date = +1 day)", "UT date (correct)")

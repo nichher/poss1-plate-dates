@@ -1,5 +1,7 @@
 # Misplaced ordinary stars in the public list (2026-12-22)
 
+> **Version 1.0.1 (2026-12-22):** the corrected-date rows below were rerun after five plate dates were corrected (see "Corrections" in the main README; before: p 0.24, and 0.087 / 0.041 / 0.060 / 0.063). `old_vs_new_values.csv` still holds the version 1.0.0 values. None of the five plates has a misplaced star. `results/v1.0.1_old_and_new_numbers.csv`
+
 **At least 4,840 of the 107,875 entries (4.5%) of `vanish-bruehl26` are ordinary stars listed at the wrong position.** They sit on 17 of the 635 plates. 3,618 of them are on XE524, the plate with the most entries (87% of its 4,166). The next are XE296 (442 of 752), XE500 (303 of 407), XE414 (82) and XE292 (59).
 
 ![Eight entries from XE524: at the listed position the later photo is empty, and the star sits a few arcseconds away](vanished_stars_still_there.png)
@@ -19,15 +21,15 @@ Solano et al. (2022, arXiv:2206.00907) took the images from the ESO copy of the 
 | result | full list | without XE524 | without all misplaced stars | also without the 2,695 moved stars |
 |---|---|---|---|---|
 | nuclear tests, any entry that day, published dates | RR 1.45, p 0.008 | same | same | same |
-| nuclear tests, any entry that day, corrected dates | RR 1.20, p 0.24 | same | same | same |
+| nuclear tests, any entry that day, corrected dates | RR 1.20, p 0.23 | same | same | same |
 | mean entries per day, in / out of window, published dates | 1.60 | 1.67 | 1.63 | 1.61 |
 | mean entries per day, in / out of window, corrected dates | 1.31 | 1.38 | 1.33 | 1.32 |
 | probability-weighted 2026 test, published dates | p 0.025 | p 0.005 | p 0.007 | p 0.007 |
-| **probability-weighted 2026 test, corrected dates** | **p 0.087** | **p 0.041** | **p 0.060** | **p 0.063** |
+| **probability-weighted 2026 test, corrected dates** | **p 0.091** | **p 0.044** | **p 0.067** | **p 0.070** |
 | Earth-shadow ratio at geosynchronous altitude, all sky | 0.58 | 0.60 | 0.60 | 0.62 |
 
 * The main nuclear-test result does not change. XE524 lies outside the test window under every date convention, so removing it raises count-based ratios slightly.
-* One secondary test moves towards the published claim. On corrected dates it crosses 0.05 only if XE524 alone is removed, and its calendar-shift p stays at 0.11 to 0.15.
+* One secondary test moves towards the published claim. On corrected dates it crosses 0.05 only if XE524 alone is removed, and its calendar-shift p stays at 0.12 to 0.17.
 * The Earth-shadow test stays inconclusive. XE524 is not in the shadow at the altitudes tested.
 * All 340 compared values: `old_vs_new_values.csv`.
 

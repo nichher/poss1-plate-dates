@@ -37,8 +37,8 @@ def counts_by_date(times, n):
     d = pd.to_datetime(times, format="ISO8601").dt.normalize()
     return pd.Series(n.values, index=d.values).groupby(level=0).sum().reindex(days, fill_value=0)
 
-NSHIFT = int(P.shift_days.sum())
-CORR = f"corrected UT dates ({NSHIFT} plates +1 day)"
+NSHIFT, NERR = int((P.shift_days == 1).sum()), int((~P.shift_days.isin([0, 1])).sum())
+CORR = f"corrected UT dates ({NSHIFT} plates +1 day, {NERR} plates wrong month or year)"
 variants = {
     "published (SVO) dates": P.svo_published_time_utc,
     CORR: P.corrected_time_utc,

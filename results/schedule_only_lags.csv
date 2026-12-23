@@ -1,15 +1,15 @@
 day_label,lag_days,RR
-night-of date (VI/25 Obs),-3,1.352
-night-of date (VI/25 Obs),-2,1.127
-night-of date (VI/25 Obs),-1,1.352
-night-of date (VI/25 Obs),0,1.127
-night-of date (VI/25 Obs),1,1.659
-night-of date (VI/25 Obs),2,1.127
-night-of date (VI/25 Obs),3,1.127
-UT date (night-of date + 1 day),-3,1.123
-UT date (night-of date + 1 day),-2,1.347
-UT date (night-of date + 1 day),-1,1.123
-UT date (night-of date + 1 day),0,1.347
-UT date (night-of date + 1 day),1,1.123
-UT date (night-of date + 1 day),2,1.653
-UT date (night-of date + 1 day),3,1.123
+night-of date (VI/25 Obs),-3,1.361
+night-of date (VI/25 Obs),-2,1.135
+night-of date (VI/25 Obs),-1,1.361
+night-of date (VI/25 Obs),0,1.135
+night-of date (VI/25 Obs),1,1.671
+night-of date (VI/25 Obs),2,1.135
+night-of date (VI/25 Obs),3,1.135
+UT date (night-of date + 1 day),-3,1.131
+UT date (night-of date + 1 day),-2,1.357
+UT date (night-of date + 1 day),-1,1.131
+UT date (night-of date + 1 day),0,1.357
+UT date (night-of date + 1 day),1,1.131
+UT date (night-of date + 1 day),2,1.665
+UT date (night-of date + 1 day),3,1.131

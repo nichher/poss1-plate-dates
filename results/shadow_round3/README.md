@@ -1,5 +1,7 @@
 # Earth-shadow round 3: power, altitude, ML threshold, plate quality, and the 2026 nuclear test (2026-12-21)
 
+> **Version 1.0.1 (2026-12-22):** five plate dates were corrected after these runs (XE098, XE128, XE217, XE498, XE603; see "Corrections" in the main README). The text and tables here are the originals. Rerun with the corrected dates, no reading changes: the probability-weighted nuclear test goes from ratio 1.54, p 0.087 to 1.53, p 0.091, and the regional shadow test over 18 altitudes from p 0.120 to 0.115. None of the five plates touches the shadow at 20,000 km or above. `results/v1.0.1_old_and_new_numbers.csv`
+
 > **Corrected on 2026-12-21; read this first.** Points 4 and 5 below, the "leans mildly towards a deficit" remark in section A, the p-values without RA matching in section B and the "Consequence" ratios in section D are superseded. The text below is left as first published. New numbers: `results/shadow_round4/README.md`.
 >
 > An outside review by another AI system, checked here by recomputing, found one error and two weak points in our round 3 notes.

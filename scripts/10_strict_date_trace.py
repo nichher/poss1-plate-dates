@@ -22,7 +22,7 @@ strict = set(pd.to_datetime(pd.read_csv(SF).obs_date).dt.date)
 P = pd.read_csv(os.path.join(DATA, "plate_times_corrected.csv"))
 P["svo_date"] = pd.to_datetime(P.svo_published_time_utc).dt.date
 out = P[~P.svo_date.isin(strict)].copy()
-out["convention"] = out.shift_days.map({0: "UT date (correct)", 1: "night-of date"})
+out["convention"] = out.shift_days.map({0: "UT date (correct)", 1: "night-of date"}).fillna("wrong month or year")
 out[["plate", "year", "svo_date", "vi25_night_date", "shift_days", "convention", "n_transients"]].sort_values(["svo_date", "plate"]) \
     .to_csv(os.path.join(RES, "doherty_strict_dates_trace.csv"), index=False)
 ut = P[P.shift_days == 0]

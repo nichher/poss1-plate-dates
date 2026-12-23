@@ -1,6 +1,6 @@
 # POSS-I plate dates in the VASCO / SVO transient list
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25536090-blue)](https://doi.org/10.5281/zenodo.25536090)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25549665-blue)](https://doi.org/10.5281/zenodo.25549665)
 
 **Short version.** For about 470 of the 635 POSS-I plates in the public SVO list `vanish-bruehl26` (471 plates, about 80% of the 107,875 transients), the published UT start time is **one day early**. The time of day is UT, but the date is the local "night of" date at Palomar. Five more plates have a wrong month or year. This repository is an **independent confirmation** of the correction that D. Doherty already published in VASCO catalogue v2.0.0 (`NEW_UT`, 2026-12-10). It adds per-plate evidence from asteroids recorded on the plates, and it reruns Bruehl & Villarroel (2025) with corrected dates. On correct UT dates their pre-specified ±1-day nuclear-test window is no longer significant (RR 1.20, 95% CI 0.90–1.61, p ≈ 0.2, against the published RR 1.45, p = 0.008). The association is much weaker and fragile. It is not disproved. At least 7% of the list are ordinary stars: 4,840 listed at the wrong position and 2,695 that moved ("Misplaced ordinary stars" and "Moved stars" below). Separately, a test of the geostationary belt on 52 POSS-I plates finds no sign of flashes from objects there ("Geostationary-belt test (60 plates)" below).
 

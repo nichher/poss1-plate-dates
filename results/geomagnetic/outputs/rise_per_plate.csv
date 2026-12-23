@@ -1,0 +1,5 @@
+model,rise_plates,rise_nights,quiet_plates,ratio,lo95,hi95,p
+"log count, no controls",62,24,442,1.203,0.94,1.54,0.142
+"log count, controls",62,24,442,0.718,0.511,1.008,0.056
+"negative binomial, no controls",62,24,442,1.307,0.743,2.297,0.353
+"negative binomial, controls",62,24,442,0.864,0.536,1.394,0.549

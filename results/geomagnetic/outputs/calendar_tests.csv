@@ -1,0 +1,9 @@
+days,outcome,z,p_nominal,z_scores_0to4,z_without_kp8_9,p_without_kp8_9,z_within_year,z_within_year_month,sd_of_z_when_kp_is_shifted,p_kp_shifted_two_sided,share_of_10_60_day_shifts_as_negative,p_months_shuffled_within_year_one_sided,rate_0to4d_after_storm,rate_other,z_0to4d
+"near-full-moon bins dropped, as published",published transient days,-3.3913,0.0007,-3.118,-2.8159,0.0049,-1.8887,-2.9326,1.944,0.0741,0.0784,0.2664,12.5749,18.5057,-3.6989
+"all 2,718 days",published transient days,-4.1791,0.0,-3.8593,-3.7039,0.0002,-2.7553,-3.9762,2.2242,0.0556,0.0882,0.1789,9.1698,14.5833,-4.3666
+"near-full-moon bins dropped, as published","plate log, evening date",-3.4058,0.0007,-3.1161,-2.8257,0.0047,-1.9082,-2.9859,1.9317,0.0695,0.0882,0.2039,12.7459,18.6207,-3.6493
+"all 2,718 days","plate log, evening date",-4.2536,0.0,-3.8805,-3.7779,0.0002,-2.838,-4.0924,2.2213,0.0462,0.0882,0.1314,9.2317,14.6739,-4.3774
+"near-full-moon bins dropped, as published","transient days, corrected dates",-2.1174,0.0342,-2.1579,-1.6437,0.1002,-0.5068,-1.4689,1.9675,0.3008,0.2451,0.6822,12.5749,17.7011,-3.2275
+"all 2,718 days","transient days, corrected dates",-3.1242,0.0018,-3.1075,-2.7473,0.006,-1.5466,-2.8101,2.2416,0.1782,0.1667,0.5212,9.3556,14.221,-3.93
+"near-full-moon bins dropped, as published","plate log, UT date",-1.972,0.0486,-2.0786,-1.4841,0.1378,-0.3584,-1.3481,1.9362,0.3335,0.2451,0.7021,12.8315,17.8161,-3.1213
+"all 2,718 days","plate log, UT date",-2.9899,0.0028,-3.036,-2.6012,0.0093,-1.4058,-2.7038,2.2152,0.1955,0.1961,0.5387,9.5415,14.3116,-3.8314

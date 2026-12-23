@@ -1,0 +1,98 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,amsmath}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\usepackage{xcolor,titlesec}
+\titlespacing*{\section}{0pt}{7pt plus 2pt}{3pt}
+\titleformat*{\section}{\large\bfseries}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\newcommand{\Kp}{\textit{Kp}}
+\title{\vspace{-1.4cm}\Large\bfseries The storm trend in POSS-I transient days is in the observing log}
+\author{Nicholas Hernandez\\[1pt]\small Independent researcher, ORCID \href{https://orcid.org/0009-0006-0642-0016}{0009-0006-0642-0016}}
+\date{\small 23 December 2026. Not peer reviewed.}
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+\begin{abstract}\noindent
+Star-like marks that appear on only one epoch of the 1950s Palomar sky survey (``transients'') have been reported on fewer days after geomagnetic storms: 17.4\% of quiet days but 2.4\% of days at \Kp\ 8--9 (arXiv:2604.04950). We reproduce those numbers exactly. The same fall appears when transients are ignored and only the plate log is used: trend $Z=-3.41$, against $-3.39$ for transient days. The two agree because 635 of 644 northern survey plates are in the transient list, each with at least one entry, so a ``transient day'' is a day on which a plate was taken. Per plate, we find no evidence for a storm effect: the number of entries changes by $-2.3$\% per \Kp\ unit (95\% interval $-7.9$ to $+3.6$\%). A fall of 20\% after \Kp\,$\geq5$ would probably have been seen. Smaller effects cannot be excluded, and \Kp\ 8--9 cannot be tested.
+\end{abstract}
+
+\section{The claim}
+Bruehl \& Villarroel (2025) counted 107,875 transients on red plates of the first Palomar Observatory Sky Survey (POSS-I). Cann (2026a) combined their daily counts with the planetary geomagnetic index \Kp. Days were grouped by the highest \Kp\ on that day and the two days before, and a day was scored 1 if it had any transient. The share of such days falls with \Kp\ (Cochran--Armitage $Z=-3.391$, $p=0.0007$). The paper concludes that storms suppress the transients and that plate defects are ruled out as their main source. Cann (2026b) builds on this result.
+
+A day can score 1 only if Palomar took a plate. We therefore ask two questions. Does the observing log show the same trend by itself? And do plates taken after storms carry fewer transients?
+
+\section{Data and methods}
+\textbf{Log.} The survey's plate log (VizieR VI/25) has 937 fields, of which 644 are not wholly south of the equator, taken on 313 nights. The public transient list covers 635 of them, on 309 nights. The other nine are both pole fields, five from November--December 1949, one from 1951 and one from 1953. The smallest number of entries on a listed plate is 1.
+
+\textbf{Dates.} In the published list, 471 of the 635 plates carry the local evening date, one day before the UT date, and five have a wrong month or year. Burke, Omps and Doherty reported the date error before us. We give every result for the published dates and for corrected UT dates.
+
+\textbf{Days.} We use the 2,039 days that remain after the two lunar-phase bins near full Moon are dropped, as in the original. Class scores of 0, 5, 6, 7 and 8.5 return the published $Z$. Nominal $p$ values assume independent days, which these are not, so we also move the whole \Kp\ record along the calendar by every step of 30 days or more.
+
+\textbf{Plates.} The main test regresses the logarithm of entries per plate on the highest 3-hourly \Kp\ in the 72 hours to the end of the exposure. It controls for year, season, Galactic latitude, declination, field altitude, seeing, exposure time, and the Moon's phase and altitude. Errors are clustered by night. We wrote this test down in our notes before running it, but did not register it publicly. The variants were added later.
+
+\section{The log alone gives the trend}
+\begin{table}[h!]\centering\small
+\caption{\textbf{Transient days and plate days give the same trend.} Rates are the share of days scored 1. ``Plate days'' use the log only and no transient data. RR is the relative risk within one day of a nuclear test (Section 5), on all 2,718 days.}\label{t}
+\begin{tabular}{lcccc}\toprule
+ & \multicolumn{2}{c}{Dates as published} & \multicolumn{2}{c}{Corrected UT dates}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Highest \Kp\ (days in class) & Transient days & Plate days & Transient days & Plate days\\\midrule
+Below 5 (1,170) & 203, 17.4\% & 205, 17.5\% & 188, 16.1\% & 189, 16.2\%\\
+5 (456) & 53, 11.6\% & 54, 11.8\% & 59, 12.9\% & 61, 13.4\%\\
+6 (259) & 38, 14.7\% & 37, 14.3\% & 40, 15.4\% & 41, 15.8\%\\
+7 (113) & 13, 11.5\% & 14, 12.4\% & 12, 10.6\% & 12, 10.6\%\\
+8--9 (41) & 1, 2.4\% & 1, 2.4\% & 2, 4.9\% & 2, 4.9\%\\\midrule
+Trend $Z$ (nominal $p$) & $-3.39$ (0.0007) & $-3.41$ (0.0007) & $-2.12$ (0.034) & $-1.97$ (0.049)\\
+\quad without \Kp\ 8--9 & $-2.82$ (0.005) & $-2.83$ (0.005) & $-1.64$ (0.10) & $-1.48$ (0.14)\\
+\quad within years & $-1.89$ & $-1.91$ & $-0.51$ & $-0.36$\\
+\quad within calendar months & $-2.93$ & $-2.99$ & $-1.47$ & $-1.35$\\
+$p$ from moving the \Kp\ record & 0.07 & 0.07 & 0.30 & 0.33\\\midrule
+Nuclear-test window, RR (95\% interval) & 1.45 (1.10--1.90) & 1.37 (1.04--1.81) & 1.20 (0.90--1.61) & 1.18 (0.88--1.58)\\\bottomrule
+\end{tabular}\end{table}
+
+Table~\ref{t} and Figure~\ref{f}a show the result. In every class the transient days and the plate days differ by at most two. The published trend is therefore a property of the observing calendar, whatever the transients are.
+
+\textbf{\Kp\ 8--9.} The 41 days in this class form 13 episodes. Only one of the days had a survey plate on published dates (62 entries), and two on corrected dates (62 and 175 entries; the median plate below \Kp\ 5 has 129). About six plate days would be expected at the average rate. The other 39 or 40 days had no survey plate, so they are not days on which transients were looked for and not found.
+
+\textbf{Why does the log have a trend?} We cannot say for certain. The survey slowed in 1956--57 (2.7\% and 0.8\% of days had a plate, against 18.6\% in 1954) as storms became more common, and removing differences between years roughly halves the trend. A trend within single months remains, in the log as in the transients. Storms tend to recur every 27 days and dark nights every 29.5, so chance alignment is easy: shifted \Kp\ records give $Z$ a spread of 1.9 instead of 1. The trend also depends on the window. On corrected dates it is stronger when \Kp\ is taken over five days ($-3.59$ for transient days, $-3.49$ for plate days). The log lists accepted plates only, so we cannot rule out that observers lost some storm nights to a bright sky.
+
+\begin{figure}[t]\centering\includegraphics[width=.93\linewidth]{../figure1.pdf}
+\caption{\textbf{The fall is in the plate log, and entries per plate stay level.} (a) Published dates, 2,039 days; bars are 95\% Wilson intervals. (b) All 635 listed plates at corrected times; the scatter within a class is only to separate the dots.}\label{f}\end{figure}
+
+\section{No evidence for a change per plate}
+On the 635 plates (309 nights) the main test gives a ratio of 0.977 per \Kp\ unit (0.921 to 1.036, $p=0.43$). Our first coding of this test, with slightly different controls, gave 0.984 (0.928 to 1.042). Moving the \Kp\ record gives an effect as large in 49\% of cases. The 224 plates taken within 72 hours of \Kp\,$\geq5$ have 1.02 times the entries of the other 411 (0.87 to 1.19), and the 103 plates after \Kp\,$\geq6$ have 0.94 times (0.79 to 1.11).
+
+\textbf{Variants.} We ran 390 overlapping versions: \Kp\ during the exposure and over 24, 48, 72 and 120 hours; log-linear, negative binomial and rank models; with and without controls; only plates above Galactic latitude $30^\circ$ or $50^\circ$; without 7,535 entries known to be ordinary stars; per square degree; without \Kp\ 8--9; without the ten most extreme plates; and with published dates. All plates in the list are red plates. Five versions reach $p<0.05$ (smallest 0.022), all towards fewer entries. Four of the five use the published dates, and four have no controls. Most count ratios lie slightly below 1 (median 0.978). A fall of a few per cent per \Kp\ unit is thus allowed by the data, but not shown. None of 96 storm-against-quiet comparisons reaches $p<0.05$.
+
+\textbf{What could have been seen?} We put artificial drops into the storm plates and redrew whole nights. A 20\% drop after \Kp\,$\geq5$ is detected 80\% of the time, a 30\% drop almost always, and a 10\% drop 25\% of the time. If entries per plate followed the published class rates, the ratio would be 0.88 per \Kp\ unit, outside our interval, and the test would detect it 90\% of the time.
+
+\section{Related results with the same unit}
+\textbf{Nuclear tests.} Bruehl \& Villarroel (2025) also score days. Watters et al.\ (2026) first showed that the observing dates alone give a similar association with nuclear tests. On corrected dates the relative risk is 1.20 for transient days and 1.18 for plate days, and neither is significant (Table~\ref{t}). Per plate, those taken within one day of a test have 1.08 times the entries of the others (0.90 to 1.31, $p=0.39$; 98 of 633 plates). This does not exclude a moderate effect, and some season-matched versions of the daily test in our repository give $p$ of 0.03 to 0.06.
+
+\textbf{The later rise.} Cann (2026b) reports 3.09 times as many transients per day on days 25--45 after six isolated storms. We reproduce this ratio. On corrected dates it is 3.13, made up of 2.39 times as many plates per day and 1.31 times as many entries per plate. The per-plate part is not significant (1.20 in the log model without controls, 0.94 to 1.54; 0.72 with controls, 0.51 to 1.01).
+
+\section{What stands, and limits}
+The published tables can be rebuilt from public data, which made this check possible. The author raised the airglow objection himself and tested it: star counts and plate depth do not follow \Kp\ (Cann 2026c). We do not dispute that. He recognised that the lunar pattern comes from the observing schedule and removed it, and he published a preregistered prediction that failed. He also asks for tests at other observatories, which is the right next step.
+
+Our result has limits. An effect below about 20\% at \Kp\ 5--7 could be missed. If only a small share of the entries were real flashes, even their complete loss in storms could be missed too. \Kp\ 8--9 cannot be tested with two plates. A flat count per plate does not show what the entries are: it agrees with plate defects and missed stars, and does not prove either. A useful new test would count transients per plate or per hour of exposure, with nights as the unit, in an archive with many plates from severe storms.
+
+An earlier check in our own repository (script 13) was only an approximation of the published method. It put the trend down to the survey's pace from year to year, which is incomplete. This note replaces it.
+
+\section*{Data, code and AI use}
+\small Code, outputs, all variants and the list of the 41 days: \url{https://github.com/nichher/poss1-plate-dates}, folder \texttt{results/geomagnetic}. Inputs: VizieR VI/25; the daily file of Bruehl \& Villarroel (2025), from D.\ Doherty's public repository; \Kp\ from GFZ Potsdam (CC BY 4.0). This work was prepared with an AI assistant (Claude, Anthropic), which wrote and ran the code and drafted the text. A second script, also written with the assistant but sharing no code with the first, reproduces the main numbers.
+
+\section*{References}
+\footnotesize\setlength{\parskip}{1pt}
+Bruehl S., Villarroel B., 2025, Sci.\ Rep.\ 15, 34125, \href{https://doi.org/10.1038/s41598-025-21620-3}{doi:10.1038/s41598-025-21620-3}.\\
+Burke R.\ P., 2026, \url{https://github.com/RyanPBurke/historical-plate-transient-analysis}.\\
+Cann K., 2026a, \href{https://arxiv.org/abs/2604.04950}{arXiv:2604.04950}; 2026b, \href{https://arxiv.org/abs/2604.06234}{arXiv:2604.06234}; 2026c, \href{https://arxiv.org/abs/2604.16470}{arXiv:2604.16470}.\\
+Doherty D., 2026, VASCO catalogue v2.0.0, \url{https://github.com/dca-doherty/VASCO-ML}.\\
+Hernandez N., 2026, POSS-I plate dates, \href{https://doi.org/10.5281/zenodo.25549665}{doi:10.5281/zenodo.25549665}.\\
+Matzka J.\ et al., 2021, Space Weather 19, e2020SW002641, \href{https://doi.org/10.1029/2020SW002641}{doi:10.1029/2020SW002641}.\\
+Omps J., 2026, \href{https://doi.org/10.5281/zenodo.23405424}{doi:10.5281/zenodo.23405424}.\\
+Palomar Observatory, 1960, POSS Plate Data, \href{https://cdsarc.cds.unistra.fr/viz-bin/cat/VI/25}{VizieR VI/25}.\\
+Watters W.\ A.\ et al., 2026, \href{https://arxiv.org/abs/2601.21946}{arXiv:2601.21946}, accepted by PASA.
+\end{document}

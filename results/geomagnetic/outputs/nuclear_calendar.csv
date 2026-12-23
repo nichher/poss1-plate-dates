@@ -1,0 +1,5 @@
+outcome,rr,lo,hi,chi2_p,calendar_shift_p
+published transient days,1.447,1.103,1.898,0.008,0.049
+"plate log, evening date",1.372,1.041,1.807,0.026,0.081
+"transient days, corrected dates",1.2,0.896,1.607,0.226,0.209
+"plate log, UT date",1.182,0.882,1.582,0.266,0.224

@@ -1,0 +1,41 @@
+days,outcome,kp_class,n_days,n_positive,percent
+"near-full-moon bins dropped, as published",published transient days,Kp <5,1170,203,17.4
+"near-full-moon bins dropped, as published",published transient days,Kp 5,456,53,11.6
+"near-full-moon bins dropped, as published",published transient days,Kp 6,259,38,14.7
+"near-full-moon bins dropped, as published",published transient days,Kp 7,113,13,11.5
+"near-full-moon bins dropped, as published",published transient days,Kp 8-9,41,1,2.4
+"all 2,718 days",published transient days,Kp <5,1491,203,13.6
+"all 2,718 days",published transient days,Kp 5,615,54,8.8
+"all 2,718 days",published transient days,Kp 6,407,38,9.3
+"all 2,718 days",published transient days,Kp 7,154,13,8.4
+"all 2,718 days",published transient days,Kp 8-9,51,1,2.0
+"near-full-moon bins dropped, as published","plate log, evening date",Kp <5,1170,205,17.5
+"near-full-moon bins dropped, as published","plate log, evening date",Kp 5,456,54,11.8
+"near-full-moon bins dropped, as published","plate log, evening date",Kp 6,259,37,14.3
+"near-full-moon bins dropped, as published","plate log, evening date",Kp 7,113,14,12.4
+"near-full-moon bins dropped, as published","plate log, evening date",Kp 8-9,41,1,2.4
+"all 2,718 days","plate log, evening date",Kp <5,1491,205,13.7
+"all 2,718 days","plate log, evening date",Kp 5,615,54,8.8
+"all 2,718 days","plate log, evening date",Kp 6,407,37,9.1
+"all 2,718 days","plate log, evening date",Kp 7,154,14,9.1
+"all 2,718 days","plate log, evening date",Kp 8-9,51,1,2.0
+"near-full-moon bins dropped, as published","transient days, corrected dates",Kp <5,1170,188,16.1
+"near-full-moon bins dropped, as published","transient days, corrected dates",Kp 5,456,59,12.9
+"near-full-moon bins dropped, as published","transient days, corrected dates",Kp 6,259,40,15.4
+"near-full-moon bins dropped, as published","transient days, corrected dates",Kp 7,113,12,10.6
+"near-full-moon bins dropped, as published","transient days, corrected dates",Kp 8-9,41,2,4.9
+"all 2,718 days","transient days, corrected dates",Kp <5,1491,193,12.9
+"all 2,718 days","transient days, corrected dates",Kp 5,615,61,9.9
+"all 2,718 days","transient days, corrected dates",Kp 6,407,40,9.8
+"all 2,718 days","transient days, corrected dates",Kp 7,154,12,7.8
+"all 2,718 days","transient days, corrected dates",Kp 8-9,51,2,3.9
+"near-full-moon bins dropped, as published","plate log, UT date",Kp <5,1170,189,16.2
+"near-full-moon bins dropped, as published","plate log, UT date",Kp 5,456,61,13.4
+"near-full-moon bins dropped, as published","plate log, UT date",Kp 6,259,41,15.8
+"near-full-moon bins dropped, as published","plate log, UT date",Kp 7,113,12,10.6
+"near-full-moon bins dropped, as published","plate log, UT date",Kp 8-9,41,2,4.9
+"all 2,718 days","plate log, UT date",Kp <5,1491,194,13.0
+"all 2,718 days","plate log, UT date",Kp 5,615,63,10.2
+"all 2,718 days","plate log, UT date",Kp 6,407,41,10.1
+"all 2,718 days","plate log, UT date",Kp 7,154,12,7.8
+"all 2,718 days","plate log, UT date",Kp 8-9,51,2,3.9

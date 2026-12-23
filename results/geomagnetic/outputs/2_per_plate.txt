@@ -1,0 +1,90 @@
+main variant and other models, 72 h
+     sample     count  kp_window_h                          model  plates  nights  effect_per_kp_unit    lo95   hi95      p
+all plates as listed           72         log count, no controls     635     309              0.9867  0.9141 1.0651 0.7323
+all plates as listed           72            log count, controls     635     309              0.9765  0.9207 1.0357 0.4292
+all plates as listed           72 negative binomial, no controls     635     309              0.9656  0.9032 1.0322 0.3033
+all plates as listed           72    negative binomial, controls     635     309              0.9779  0.9227 1.0364 0.4505
+all plates as listed           72                ranks, controls     635     309             -0.0361 -0.1095 0.0373 0.3350
+
+variants: 390 (they overlap heavily and are not independent). Ratio per Kp unit (without rank models) 0.890 to 1.056; p < 0.05 in 5 (smallest 0.0218)
+by window: smallest p, range of ratio
+                   p      lo      hi
+kp_window_h                        
+0            0.2117  0.9036  1.0412
+24           0.0916  0.9037  1.0192
+48           0.1008  0.8902  1.0104
+72           0.0483  0.9327  1.0563
+120          0.0218  0.9164  1.0380
+         sample                  count  kp_window_h                          model  plates  nights  effect_per_kp_unit   lo95   hi95      p
+     all plates              as listed          120 negative binomial, no controls     635     309              0.9260 0.8584 0.9990 0.0471
+published dates              as listed          120 negative binomial, no controls     635     309              0.9164 0.8501 0.9878 0.0225
+published dates without ordinary stars           72    negative binomial, controls     635     309              0.9432 0.8900 0.9996 0.0483
+published dates without ordinary stars          120 negative binomial, no controls     635     309              0.9212 0.8588 0.9881 0.0218
+published dates      per square degree          120         log count, no controls     581     294              0.9452 0.8964 0.9968 0.0375
+median ratio per Kp unit over the count models: 0.978  share below 1: 0.84
+main variant: ratio 0.9765, share of shifted Kp records with an effect as large: 0.49
+Spearman, plates: [-0.022, 0.583]  nights: [-0.045, 0.427]
+
+storm against quiet plates, 72 h, as listed
+     count  kp_window_h   storm                          model  storm_plates  storm_nights  quiet_plates  ratio   lo95   hi95      p
+as listed           72 Kp >= 5         log count, no controls           224           111           411 1.0757 0.8861 1.3058 0.4608
+as listed           72 Kp >= 5            log count, controls           224           111           411 1.0158 0.8680 1.1887 0.8452
+as listed           72 Kp >= 5 negative binomial, no controls           224           111           411 0.9776 0.8050 1.1872 0.8191
+as listed           72 Kp >= 5    negative binomial, controls           224           111           411 0.9893 0.8497 1.1518 0.8897
+as listed           72 Kp >= 6         log count, no controls           103            49           411 0.9586 0.7474 1.2295 0.7394
+as listed           72 Kp >= 6            log count, controls           103            49           411 0.9359 0.7870 1.1131 0.4540
+as listed           72 Kp >= 6 negative binomial, no controls           103            49           411 0.8273 0.6488 1.0549 0.1263
+as listed           72 Kp >= 6    negative binomial, controls           103            49           411 0.8722 0.7317 1.0397 0.1271
+as listed           72 Kp >= 7         log count, no controls            22            14           411 0.7977 0.4293 1.4823 0.4746
+as listed           72 Kp >= 7            log count, controls            22            14           411 1.0639 0.7713 1.4675 0.7059
+as listed           72 Kp >= 7 negative binomial, no controls            22            14           411 0.8463 0.5165 1.3865 0.5075
+as listed           72 Kp >= 7    negative binomial, controls            22            14           411 1.0207 0.7422 1.4038 0.8996
+variants 96, p < 0.05 in 0, smallest 0.092
+Empty DataFrame
+Columns: [count, kp_window_h, storm, model, storm_plates, storm_nights, quiet_plates, ratio, lo95, hi95, p]
+Index: []
+
+class, plates, nights, median count: [('<5', 411, 198, 129.0), ('5', 121, 62, 159.0), ('6', 81, 35, 128.0), ('7', 20, 12, 134.0), ('8-9', 2, 2, 118.5)]
+plate  corrected_time_utc  n_transients
+XE103 1952-05-27 09:25:12           175
+XE343 1951-09-26 04:40:12            62
+
+                                         injected  chance_of_p_below_0_05
+        0% fewer entries on plates after Kp >= 5                   0.032
+       10% fewer entries on plates after Kp >= 5                   0.252
+       15% fewer entries on plates after Kp >= 5                   0.550
+       20% fewer entries on plates after Kp >= 5                   0.795
+       25% fewer entries on plates after Kp >= 5                   0.918
+       30% fewer entries on plates after Kp >= 5                   0.997
+       35% fewer entries on plates after Kp >= 5                   0.997
+       40% fewer entries on plates after Kp >= 5                   1.000
+       50% fewer entries on plates after Kp >= 5                   1.000
+Table 1 pattern of arXiv:2604.04950, slope on Kp                   0.897
+Table 1 pattern put into the real counts: ratio per Kp unit 0.879, p 4.6e-05
+drop detectable with 80% power from the standard error: 20%
+
+nuclear window, entries per plate inside / outside
+           dates                  count                          model  plates  window_plates  ratio  lo95  hi95     p
+corrected dates              as listed         log count, no controls     633             98  1.099 0.851 1.419 0.470
+corrected dates              as listed            log count, controls     633             98  1.085 0.901 1.305 0.389
+corrected dates              as listed negative binomial, no controls     633             98  1.049 0.814 1.352 0.712
+corrected dates              as listed    negative binomial, controls     633             98  1.046 0.858 1.276 0.655
+corrected dates without ordinary stars         log count, no controls     633             98  1.057 0.815 1.372 0.675
+corrected dates without ordinary stars            log count, controls     633             98  1.071 0.890 1.288 0.470
+corrected dates without ordinary stars negative binomial, no controls     633             98  1.051 0.816 1.354 0.699
+corrected dates without ordinary stars    negative binomial, controls     633             98  1.059 0.886 1.265 0.531
+published dates              as listed         log count, no controls     633            115  1.208 0.977 1.495 0.081
+published dates              as listed            log count, controls     633            115  1.110 0.937 1.315 0.227
+published dates              as listed negative binomial, no controls     633            115  1.052 0.842 1.314 0.658
+published dates              as listed    negative binomial, controls     633            115  1.004 0.833 1.211 0.965
+published dates without ordinary stars         log count, no controls     633            115  1.178 0.947 1.466 0.140
+published dates without ordinary stars            log count, controls     633            115  1.103 0.932 1.305 0.256
+published dates without ordinary stars negative binomial, no controls     633            115  1.063 0.857 1.319 0.579
+published dates without ordinary stars    negative binomial, controls     633            115  1.021 0.864 1.205 0.809
+
+days 25-45 after isolated storms, entries per plate
+                          model  rise_plates  rise_nights  quiet_plates  ratio  lo95  hi95     p
+        log count, no controls           62           24           442  1.203 0.940 1.540 0.142
+           log count, controls           62           24           442  0.718 0.511 1.008 0.056
+negative binomial, no controls           62           24           442  1.307 0.743 2.297 0.353
+   negative binomial, controls           62           24           442  0.864 0.536 1.394 0.549

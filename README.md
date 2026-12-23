@@ -222,9 +222,10 @@ Doherty's `VASCO-ML` repository (README and `STATISTICAL_METHODS.md`, pinned com
 * **Pre-stated family**: Spearman correlation of transients per plate with 12 plate properties, Holm-corrected. The strongest by far is **|Galactic latitude|** (ρ = +0.55, Holm p < 1e-4); star density (SAO stars on the plate) is the same effect (ρ = −0.43). Median transients per plate rise from 36 at |b| < 10° to 200 at |b| > 60°. Year (ρ = +0.16) and Moon altitude at mid-exposure (ρ = +0.13) are weak but survive Holm. Seeing, exposure, plate grade, scan order, local hour, Sun altitude, Moon illumination and field altitude do not. A latitude dependence is expected for any search for sources with no catalogue counterpart, since crowded fields suppress such candidates; it is reported here as a property of the list, not as a new discovery.
 * **Confound check.** Plate-level regression of log(transients) on the window indicator: published dates ×1.22 (p 0.043) raw, ×1.17 (p 0.076) adjusted for the properties and year; corrected dates ×1.11 (p 0.36) raw, ×1.11 (p 0.28) adjusted. The plate properties neither create nor hide the window effect. The date labelling moves it more than any covariate does.
 
-### 6. Geomagnetic activity (post hoc, approximate)
+### 6. Geomagnetic activity
 
-`scripts/13_kp_year_check.py` → `results/kp_year_check.csv`. Cann 2026 (arXiv:2604.04950) reports a Kp dose-response for transient days; in an approximation of that method (not Cann's pipeline), the Kp association disappears once calendar year is controlled for (Kp OR per unit 0.92, p 0.13 published; 0.98, p 0.71 corrected), consistent with survey intensity varying with the solar cycle.
+Cann 2026 (arXiv:2604.04950) reports fewer transient days after geomagnetic storms. The plate log alone gives the same trend (Z -3.41 against -3.39), and per plate we find no evidence for a storm effect (-2.3% per Kp unit, 95% CI -7.9 to +3.6).
+Paper, code, all variants and limits: [`results/geomagnetic/`](results/geomagnetic/README.md). It replaces our earlier approximate check (`scripts/13_kp_year_check.py`), which put the trend down to calendar year alone.
 
 ## Geostationary-belt test (60 plates)
 

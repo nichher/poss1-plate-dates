@@ -1,0 +1,10 @@
+survey plates 644, evenings 313, listed plates 635
+evenings with a survey plate that are published transient days (as evening or next day): 310 of 313
+days kept: 2039
+published transient days   days [1184, 443, 252, 119, 41] positive [201, 53, 37, 12, 1] trend z -3.27 | nuclear window relative risk 1.45
+plate log, evening date    days [1184, 443, 252, 119, 41] positive [203, 54, 36, 13, 1] trend z -3.28 | nuclear window relative risk 1.37
+corrected transient days   days [1184, 443, 252, 119, 41] positive [193, 60, 40, 12, 2] trend z -2.10 | nuclear window relative risk 1.20
+plate log, UT date         days [1184, 443, 252, 119, 41] positive [194, 62, 41, 12, 2] trend z -1.95 | nuclear window relative risk 1.18
+geometric mean entries, plates after Kp >= 5 / other plates: 1.08 (95% by redrawing nights 0.89 to 1.30)
+geometric mean entries, plates in nuclear window / other plates: 1.10 (95% by redrawing nights 0.84 to 1.40)
+rank correlation of entries and Kp (72 h) within years: -0.006, p 0.89 (nights shuffled within years)

@@ -1,0 +1,80 @@
+survey fields in the log 937, not wholly southern 644, in the public list 635
+nights with a survey plate 313, with a listed plate 309
+fewest list entries on any plate: 1
+
+ kp_class                                  Kp <5          Kp 5          Kp 6          Kp 7     Kp 8-9
+outcome                                                                                             
+plate log, UT date               189/1170 16.2%  61/456 13.4%  41/259 15.8%  12/113 10.6%  2/41 4.9%
+plate log, evening date          205/1170 17.5%  54/456 11.8%  37/259 14.3%  14/113 12.4%  1/41 2.4%
+published transient days         203/1170 17.4%  53/456 11.6%  38/259 14.7%  13/113 11.5%  1/41 2.4%
+transient days, corrected dates  188/1170 16.1%  59/456 12.9%  40/259 15.4%  12/113 10.6%  2/41 4.9%
+
+all 2,718 days
+ outcome                                  published transient days  plate log, evening date  transient days, corrected dates  plate log, UT date
+z                                                         -4.1791                  -4.2536                          -3.1242             -2.9899
+p_nominal                                                  0.0000                   0.0000                           0.0018              0.0028
+z_scores_0to4                                             -3.8593                  -3.8805                          -3.1075             -3.0360
+z_without_kp8_9                                           -3.7039                  -3.7779                          -2.7473             -2.6012
+p_without_kp8_9                                            0.0002                   0.0002                           0.0060              0.0093
+z_within_year                                             -2.7553                  -2.8380                          -1.5466             -1.4058
+z_within_year_month                                       -3.9762                  -4.0924                          -2.8101             -2.7038
+sd_of_z_when_kp_is_shifted                                 2.2242                   2.2213                           2.2416              2.2152
+p_kp_shifted_two_sided                                     0.0556                   0.0462                           0.1782              0.1955
+share_of_10_60_day_shifts_as_negative                      0.0882                   0.0882                           0.1667              0.1961
+p_months_shuffled_within_year_one_sided                    0.1789                   0.1314                           0.5212              0.5387
+rate_0to4d_after_storm                                     9.1698                   9.2317                           9.3556              9.5415
+rate_other                                                14.5833                  14.6739                          14.2210             14.3116
+z_0to4d                                                   -4.3666                  -4.3774                          -3.9300             -3.8314
+
+near-full-moon bins dropped, as published
+ outcome                                  published transient days  plate log, evening date  transient days, corrected dates  plate log, UT date
+z                                                         -3.3913                  -3.4058                          -2.1174             -1.9720
+p_nominal                                                  0.0007                   0.0007                           0.0342              0.0486
+z_scores_0to4                                             -3.1180                  -3.1161                          -2.1579             -2.0786
+z_without_kp8_9                                           -2.8159                  -2.8257                          -1.6437             -1.4841
+p_without_kp8_9                                            0.0049                   0.0047                           0.1002              0.1378
+z_within_year                                             -1.8887                  -1.9082                          -0.5068             -0.3584
+z_within_year_month                                       -2.9326                  -2.9859                          -1.4689             -1.3481
+sd_of_z_when_kp_is_shifted                                 1.9440                   1.9317                           1.9675              1.9362
+p_kp_shifted_two_sided                                     0.0741                   0.0695                           0.3008              0.3335
+share_of_10_60_day_shifts_as_negative                      0.0784                   0.0882                           0.2451              0.2451
+p_months_shuffled_within_year_one_sided                    0.2664                   0.2039                           0.6822              0.7021
+rate_0to4d_after_storm                                    12.5749                  12.7459                          12.5749             12.8315
+rate_other                                                18.5057                  18.6207                          17.7011             17.8161
+z_0to4d                                                   -3.6989                  -3.6493                          -3.2275             -3.1213
+
+trend z for other Kp windows
+ kp_days_before  published transient days  plate log, evening date  transient days, corrected dates  plate log, UT date
+           0-0                     -1.19                    -1.26                            -0.88               -0.88
+           0-1                     -1.72                    -1.96                            -1.08               -1.00
+           0-2                     -3.39                    -3.41                            -2.12               -1.97
+           0-3                     -3.16                    -3.02                            -3.49               -3.36
+           0-4                     -4.11                    -4.05                            -3.59               -3.49
+           1-3                     -3.34                    -3.31                            -3.36               -3.18
+
+days with a survey plate 305, of these with a listed plate 301; trend z -1.35, p 0.18
+Kp 8-9: 41 days in 13 separate episodes; days with a survey plate: 1 (evening date), 2 (UT date)
+expected number of plate days among 41 at the rate of all other days: 6.4 (evening date), 6.2 (UT date)
+
+year, % of days with highest Kp (day and 2 before) >= 5, % of days with a survey plate (UT date)
+1949 27.9 14.0
+1950 51.8 11.2
+1951 65.2 11.2
+1952 59.0 8.2
+1953 40.5 17.5
+1954 23.8 18.6
+1955 26.3 14.0
+1956 47.0 2.7
+1957 58.5 0.8
+
+nuclear window (within 1 day of a test), all days: relative risk (95% CI), chi-square p, share of calendar shifts with as high a ratio
+                        outcome    rr    lo    hi  chi2_p  calendar_shift_p
+       published transient days 1.447 1.103 1.898   0.008             0.049
+        plate log, evening date 1.372 1.041 1.807   0.026             0.081
+transient days, corrected dates 1.200 0.896 1.607   0.226             0.209
+             plate log, UT date 1.182 0.882 1.582   0.266             0.224
+
+rise after 6 isolated storms: 126 days against 2150 quiet days, 601 of which have Kp >= 5
+    dates  entries_per_day  entries_per_quiet_day  ratio  p_wilcoxon  plates_per_day_ratio  entries_per_plate_ratio
+published         103.2222                33.4098 3.0896      0.0007                2.2411                   1.3786
+corrected         107.2302                34.2846 3.1276      0.0007                2.3935                   1.3067

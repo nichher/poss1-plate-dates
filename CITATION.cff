@@ -1,16 +1,15 @@
 cff-version: 1.2.0
 message: "If you use these corrections, tables or scripts, please cite this repository."
 title: "Checks of the VASCO/SVO POSS-I transient list: plate dates, misplaced and moving stars, second glass copies, and Earth-shadow and nuclear-test-date tests"
-version: "1.0.1"
+version: "1.1.0"
 type: software
 authors:
   - family-names: Hernandez
     given-names: Nicholas
     orcid: "https://orcid.org/0009-0006-0642-0016"
 repository-code: "https://github.com/nichher/poss1-plate-dates"
-doi: 10.5281/zenodo.25549665
 license: MIT
-date-released: "2026-12-22"
+date-released: "2026-12-29"
 abstract: >-
   Independent checks of the public list of 107,875 short-lived star-like marks on 1950s Palomar (POSS-I) plates (SVO
   "vanish-bruehl26"). (1) The published UT dates of 471 of 635 plates are one day early, with asteroid evidence, and five more have a wrong month or year; this

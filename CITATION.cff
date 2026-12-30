@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use these corrections, tables or scripts, please cite this repository."
 title: "Checks of the VASCO/SVO POSS-I transient list: plate dates, misplaced and moving stars, second glass copies, and Earth-shadow and nuclear-test-date tests"
 version: "1.1.0"
+doi: 10.5281/zenodo.25771228
 type: software
 authors:
   - family-names: Hernandez
